@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+*.zip
+*.md
+.DS_Store
