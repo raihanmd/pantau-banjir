@@ -62,3 +62,13 @@ angka tanpa sumber, dan klaim realtime. Data ini snapshot, bukan feed langsung.
   peta yang tidak tertutup sheet.
 - Sheet bisa ditarik, diketuk, dan dioperasikan papan ketik (Enter, panah naik/turun) dengan
   `aria-expanded` yang mengikuti state.
+
+### Detail perilaku mobile
+
+- Pegangan sheet menempel di atas sheet, jadi tetap bisa ditarik walau daftar desa sedang digulir.
+- Daftar panjang (desa, klaster, kecamatan) ikut scroll sheet, bukan kotak scroll bersarang.
+- Saat halaman digulir ke dokumen di bawah peta, sheet fixed disembunyikan dengan `visibility:hidden`
+  agar tidak menutupi daftar dan panel metode, dan tidak ikut masuk urutan fokus.
+- Label provinsi kehilangan baris luas/klaster saat kamera zoom jauh (`view.w > 0.62 x lebar peta`)
+  agar nama provinsi tidak bertumpuk di layar sempit.
+- Pesan muat/gagal berada di atas sheet (`z-index 30`) supaya umpan balik selalu terlihat.
