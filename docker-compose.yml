@@ -1,7 +1,14 @@
 services:
-  web:
-    build: .
-    image: pantau-genangan-jawa:latest
+  pantau-banjir:
+    image: ghcr.io/raihanmd/pantau-banjir:latest
     ports:
-      - "8080:80"
+      - "4928:80"
     restart: unless-stopped
+    healthcheck:
+      # Image hanya berisi nginx + busybox, tidak ada node/python.
+      # Situs dilayani di port 80 di dalam container.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

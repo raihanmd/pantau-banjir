@@ -20,7 +20,7 @@ laporan, dan panel stasiun tinggi muka air. Ini versi full aplikasi
   - Data stasiun tinggi muka air tertanam di `index.html`.
 - `Dockerfile` : image nginx (Alpine) yang menyajikan situs di port 80.
 - `nginx.conf` : konfigurasi server statis (gzip, cache aset, fallback).
-- `docker-compose.yml` : jalan pintas menjalankan container di port 8080.
+- `docker-compose.yml` : jalankan image hasil CI di port 4928 (container port 80).
 - `.github/workflows/docker.yml` : CI/CD GitHub Actions ke GHCR.
 
 ## Jalankan lokal tanpa Docker
@@ -38,11 +38,17 @@ docker run -d --name pantau-genangan -p 8080:80 pantau-genangan-jawa
 # buka http://localhost:8080
 ```
 
-Atau dengan Compose:
+Atau dengan Compose (menarik image hasil CI, tanpa perlu source):
 
 ```bash
-docker compose up -d --build
+docker compose pull
+docker compose up -d
+# buka http://localhost:4928
 ```
+
+Port container selalu **80** (nginx). Port host diatur di `docker-compose.yml`
+(`"4928:80"`), ubah angka kirinya sesuai kebutuhan. Healthcheck memakai `wget`
+karena image tidak punya node/python.
 
 ## CI/CD (GitHub Actions ke GHCR)
 
