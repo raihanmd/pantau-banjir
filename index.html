@@ -112,9 +112,8 @@
     font-size:10.5px;color:var(--ink-3);white-space:nowrap;pointer-events:none;
     background:rgba(246,244,239,.85);padding:2px 8px;border-radius:4px}
 
-  .controls{position:absolute;top:14px;left:14px;z-index:4;width:min(340px,calc(100% - 84px));
-    background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);
-    padding:14px;box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .controls{position:static;width:auto;background:none;border:0;border-radius:0;
+    padding:0 0 14px;margin:0 0 2px;box-shadow:none}
   .controls h1{font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
   .controls .sub{font-size:12px;color:var(--ink-2);margin:0 0 12px;line-height:1.45}
   .controls .sub b{color:var(--ink);font-weight:600}
@@ -140,7 +139,7 @@
   .layer-switch button:hover{color:var(--ink)}
   .layer-switch button.active{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);font-weight:600}
 
-  .legend{position:absolute;left:14px;bottom:34px;z-index:4;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:11px 13px;min-width:216px;box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .legend{position:static;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:11px 13px;min-width:0;margin:0 0 4px}
   .legend .lg-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px}
   .legend .item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);padding:3px 0}
   .legend .sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid var(--line-2)}
@@ -275,29 +274,42 @@
   footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7;max-width:92ch}
   footer strong{color:var(--ink-2)}
 
-  #controlsToggle{display:none}
+  .map-head{display:none}
+  .sheet-handle{display:none}
   @media (max-width:900px){
-    .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;overflow:visible}
-    .map-wrap{height:44dvh;min-height:280px;max-height:420px}
-    .sidebar{height:auto;border-left:0;border-top:1px solid var(--line);overflow:visible}
-    .controls{width:min(310px,calc(100% - 72px));padding:11px;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain}
-    .controls h1{font-size:14.5px}
-    .controls.open~.legend{display:none}
-    .controls .sub{display:none}
-    .controls .field{margin-bottom:8px}
-    #controlsToggle{display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;min-height:2.5rem}
-    #controlsToggle::after{content:"▾";font-size:11px}
-    .controls.open #controlsToggle::after{content:"▴"}
-    .controls:not(.open) .collapsible{display:none}
-    .legend{bottom:12px;left:12px;padding:8px 10px;min-width:0;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
-    .legend .lg-title{width:100%;margin-bottom:2px}
-    .legend .item{padding:0}
-    .legend .item b{margin-left:2px}
-    .legend .lg-note{display:none}
-    .legend .item.mob-hide{display:none}
+    /* Peta penuh, panel jadi bottom sheet dengan tiga snap point. */
+    .app{display:block;height:100dvh;overflow:hidden;position:relative}
+    .map-wrap{position:absolute;inset:0;height:auto;min-height:0;max-height:none}
+    .sidebar{position:fixed;left:0;right:0;bottom:0;width:auto;height:140px;max-height:none;
+      border-left:0;border-top:1px solid var(--line-2);border-radius:16px 16px 0 0;
+      box-shadow:0 -4px 16px rgba(27,36,34,.14);z-index:20;overflow:hidden;
+      transition:height 220ms cubic-bezier(.16,1,.3,1);
+      padding-bottom:env(safe-area-inset-bottom)}
+    .sidebar.sh-half{height:46dvh;overflow-y:auto}
+    .sidebar.sh-full{height:70dvh;overflow-y:auto}
+    .sidebar.sheet-dragging{transition:none}
+    .map-head{display:flex;flex-direction:column;gap:1px;position:absolute;top:0;left:0;right:0;
+      z-index:5;padding:10px 16px 9px;background:var(--paper);border-bottom:1px solid var(--line)}
+    .map-head h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+    .map-head p{font-size:11.5px;color:var(--ink-3);margin:0}
+    .sheet-handle{display:block;width:100%;background:none;border:0;padding:9px 16px 7px;
+      min-height:36px;cursor:grab;touch-action:none;text-align:center}
+    .sheet-handle:active{cursor:grabbing}
+    .sheet-bar{display:block;width:44px;height:4px;border-radius:999px;background:var(--line-2);margin:0 auto 6px}
+    .sheet-hint{display:block;font-size:11.5px;color:var(--ink-3)}
+    .side-inner{padding:0 16px 28px}
+    .controls{padding:6px 0 12px}
+    .controls h1{display:none}
+    .sidebar.sh-peek .controls{padding-top:0}
+    .controls .sub{display:block;margin:8px 0 10px}
+    .sidebar.sh-peek .controls .sub{display:none}
+    .controls .field{margin-bottom:10px}
+    .legend{display:block;margin:10px 0 14px}
+    .legend .item.mob-hide{display:flex}
+    .zoomctl{top:62px;right:14px}
+    .focus-back{bottom:auto;top:62px;left:14px;right:auto}
     .count-chip{display:none}
     .map-attr{display:none}
-    .focus-back{bottom:auto;top:150px;right:12px}
     .kec-list{grid-template-columns:1fr}
     .panels{grid-template-columns:1fr}
   }
@@ -313,6 +325,10 @@
 
 <div class="app">
   <div class="map-wrap" id="mapwrap">
+    <header class="map-head">
+      <h1>Pantau Genangan Pulau Jawa</h1>
+      <p>Snapshot GFM 2 Des 2026</p>
+    </header>
     <svg id="map" viewBox="0 0 1000 336" preserveAspectRatio="xMidYMid meet" role="group" tabindex="0" aria-describedby="mapDesc" aria-label="Peta interaktif enam provinsi di Pulau Jawa. Tekan Tab untuk mencapai poligon provinsi lalu Enter untuk membukanya. Saat peta terfokus, tombol panah menggeser tampilan dan tombol plus atau minus mengubah zoom. Seluruh isi peta tersedia setara sebagai teks: ringkasan dan daftar provinsi di panel kanan, serta daftar kecamatan di bawah peta."></svg>
     <p class="sr-only" id="mapDesc">Alternatif teks peta: Pulau Jawa terdiri dari 6 provinsi dan 2.153 kecamatan. Total kandidat genangan satelit pada pengamatan terakhir adalah 31.090,75 hektare dalam 11.067 klaster: 200 kecamatan berstatus Kandidat genangan satelit, 304 kecamatan hanya Sinyal lemah, 1.644 tidak terdeteksi, dan 5 belum teramati. Genangan terluas berada di Jawa Tengah, 22.281,71 hektare. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya sebagai daftar teks; pilih kecamatan untuk membuka daftar klaster dan daftar desa atau kelurahannya sebagai teks. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna.</p>
 
@@ -324,9 +340,21 @@
       <button type="button" id="zreset" aria-label="Kembali ke tampilan seluruh Pulau Jawa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
     </div>
 
+
+    <div class="count-chip" id="countChip" aria-live="polite"><b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b>, klik provinsi untuk membuka poligonnya</div>
+    <button type="button" class="focus-back hidden" id="focusBack">← Semua provinsi</button>
+    <div class="map-attr">Deteksi: Copernicus EMS GFM (Sentinel-1) · Batas wilayah: COD-AB Indonesia (HDX)</div>
+    <div class="tip" id="tooltip" role="status"></div>
+  </div>
+
+  <aside class="sidebar" id="sidebar" tabindex="-1" aria-label="Panel status dan detail kecamatan">
+    <div class="side-inner">
+    <button type="button" class="sheet-handle" id="sheetHandle" aria-controls="controlsPanel summaryView" aria-expanded="false">
+      <span class="sheet-bar" aria-hidden="true"></span>
+      <span class="sheet-hint" id="sheetHint">Tarik atau ketuk untuk membuka panel</span>
+    </button>
     <div class="controls" id="controlsPanel">
       <h1>Pantau Genangan Pulau Jawa</h1>
-      <button type="button" id="controlsToggle" aria-expanded="false">Cari &amp; filter peta</button>
       <p class="sub"><b>Klik satu provinsi</b> untuk memuat kecamatan dan genangannya. Kandidat piksel air Sentinel-1 dari Copernicus GFM, snapshot 2 Desember 2026, bukan banjir terverifikasi lapangan dan bukan realtime.</p>
       <div class="field">
         <label id="layerLabel">Tampilkan di peta</label>
@@ -388,15 +416,6 @@
       <div class="lg-note hidden" data-note="lap">Pin rust adalah lokasi banjir yang dilaporkan berita terverifikasi: 39 titik di 22 kecamatan, dari Tugu dan Semarang Selatan (Kota Semarang) sampai Padaherang (Pangandaran). Sebagian laporan justru <b style="color:var(--muted)">tidak tertangkap satelit</b>, lihat panel Batas bukti.</div>
       <div class="lg-note hidden" data-note="both">Kedua layer bersama: poligon biru air adalah kandidat satelit, pin rust adalah laporan lapangan. Ukuran pin menyesuaikan level zoom: makin dalam masuk ke kecamatan, makin kecil pinnya di layar agar tidak menutupi poligon, dengan batas minimum 16px agar tetap terbaca dan area kliknya tetap nyaman disentuh.</div>
     </div>
-
-    <div class="count-chip" id="countChip" aria-live="polite"><b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b>, klik provinsi untuk membuka poligonnya</div>
-    <button type="button" class="focus-back hidden" id="focusBack">← Semua provinsi</button>
-    <div class="map-attr">Deteksi: Copernicus EMS GFM (Sentinel-1) · Batas wilayah: COD-AB Indonesia (HDX)</div>
-    <div class="tip" id="tooltip" role="status"></div>
-  </div>
-
-  <aside class="sidebar" id="sidebar" tabindex="-1" aria-label="Panel status dan detail kecamatan">
-    <div class="side-inner">
       <div id="summaryView">
         <div class="side-head">
           <h2>Status pengamatan terakhir</h2>
@@ -504,6 +523,32 @@ map.setAttribute("viewBox","0 0 "+W+" "+H);
 var FULL={x:0,y:0,w:W,h:H};
 var view={x:0,y:0,w:W,h:H};
 function applyView(){ map.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h); updateLapScale(); }
+/* Di layar potret, konten Jawa (rasio 2,92:1) akan jadi pita tipis bila
+   dipaksa muat penuh. Kamera overview mobile karena itu mengisi tinggi
+   layar dan memotong horizontal, lalu pengguna menggeser peta. */
+var MOBILE_OVERVIEW_ZOOM=2.2;
+function overviewView(){
+  var full={x:FULL.x,y:FULL.y,w:FULL.w,h:FULL.h};
+  if(!isMobile()) return full;
+  var w=map.clientWidth||0, h=map.clientHeight||0;
+  if(!w||!h) return full;
+  var ar=w/h;
+  var vw,vh;
+  if(ar>=1.2){
+    /* Lanskap: utamakan seluruh lebar pulau. */
+    vw=FULL.w; vh=vw/ar;
+  } else {
+    /* Potret: perbesar Pulau Jawa, pengguna menggeser untuk wilayah lain. */
+    vw=FULL.w/MOBILE_OVERVIEW_ZOOM; vh=vw/ar;
+  }
+  if(vw>FULL.w){ vw=FULL.w; vh=vw/ar; }
+  var v={x:FULL.x+(FULL.w-vw)/2,y:FULL.y+(FULL.h-vh)/2,w:vw,h:vh};
+  /* Geser isi ke tengah area peta yang tidak tertutup header dan sheet. */
+  var box=visibleMapBox();
+  v.y+=(h/2-(box.top+box.bottom)/2)*(v.h/h);
+  return v;
+}
+function resetOverview(){ view=overviewView(); applyView(); }
 function geomPath(g){
   var d="";
   function ring(r){ for(var i=0;i<r.length;i++){ d+=(i===0?"M":"L")+X(r[i][0]).toFixed(1)+" "+Y(r[i][1]).toFixed(1); } d+="Z"; }
@@ -942,7 +987,10 @@ function updateLapScale(){
     if(f._hit) f._hit.setAttribute("r",hitR);
   });
 }
-window.addEventListener("resize",function(){ updateLapScale(); });
+window.addEventListener("resize",function(){
+  updateLapScale();
+  if(!isMobile()) setSheet("peek");
+});
 
 /* ---------- Tooltip ---------- */
 function moveTip(ev){
@@ -1073,6 +1121,11 @@ function setViewTo(bbox,padFrac){
   var ar=wrap.clientWidth/Math.max(1,wrap.clientHeight);
   if(nw/nh<ar){ var tw=nh*ar; nx-=(tw-nw)/2; nw=tw; } else { var th=nw/ar; ny-=(th-nh)/2; nh=th; }
   view={x:nx,y:ny,w:nw,h:nh};
+  if(isMobile()){
+    /* Pusatkan isi di area peta yang tidak tertutup header dan sheet. */
+    var fullH=map.clientHeight||1, box=visibleMapBox();
+    view.y+=(fullH/2-(box.top+box.bottom)/2)*(view.h/fullH);
+  }
   applyView(); sizeDesaLabels();
 }
 function resetFocusVisuals(){
@@ -1162,6 +1215,7 @@ function activateProvince(name,kecData,genData){
   filterProv=name;
   applyLayer(); applyFilters(); refreshGenDims();
   updateCountChip(); updateBackBtn();
+  if(isMobile()) setSheet("half");
   showProvDetail(name);
 }
 function closeProvince(){
@@ -1171,7 +1225,7 @@ function closeProvince(){
   activeProv=null; provBBox=null;
   setSelProv("");
   gProv.style.display=""; gProvLabel.style.display="";
-  view={x:FULL.x,y:FULL.y,w:FULL.w,h:FULL.h}; applyView();
+  resetOverview();
   document.getElementById("provFilter").value="";
   filterProv="";
   applyLayer(); updateCountChip(); updateBackBtn();
@@ -1202,8 +1256,8 @@ function focusKec(key,scroll){
   selPath.setAttribute("d",geomPath(f.geometry));
   applyLayer(); applyFilters(); refreshGenDims();
   updateBackBtn();
+  if(scroll&&isMobile()) setSheet("half");
   showKecDetail(f);
-  if(scroll&&window.innerWidth<=900) document.getElementById("sidebar").scrollIntoView({behavior:"smooth"});
 }
 var lastDragEnd=0;
 map.addEventListener("click",function(){ if(Date.now()-lastDragEnd<80) return; if(focusedKey) unfocusKec(); });
@@ -1234,7 +1288,7 @@ document.getElementById("zout").addEventListener("click",function(){ zoomBy(1.65
 document.getElementById("zreset").addEventListener("click",function(){
   if(focusedKey) unfocusKec();
   else if(activeProv) closeProvince();
-  else { view={x:FULL.x,y:FULL.y,w:FULL.w,h:FULL.h}; applyView(); }
+  else { resetOverview(); }
 });
 /* Geser dan zoom peta dengan papan ketik saat peta terfokus */
 map.addEventListener("keydown",function(ev){
@@ -1323,21 +1377,124 @@ searchInput.addEventListener("input",function(){
 document.addEventListener("click",function(ev){
   if(!searchRes.contains(ev.target)&&ev.target!==searchInput) searchRes.classList.remove("show");
 });
-var controlsPanel=document.getElementById("controlsPanel"), controlsToggle=document.getElementById("controlsToggle");
-controlsToggle.addEventListener("click",function(){
-  var open=controlsPanel.classList.toggle("open");
-  controlsToggle.setAttribute("aria-expanded",open?"true":"false");
+/* ---------- Bottom sheet (mobile) ---------- */
+var sheetEl=document.getElementById("sidebar"),
+    sheetHandle=document.getElementById("sheetHandle"),
+    sheetHint=document.getElementById("sheetHint");
+var sheetState="peek", sheetDrag=null;
+function isMobile(){ return window.innerWidth<=900; }
+function sheetHeights(){
+  var vh=window.innerHeight;
+  return {
+    peek:Math.max(132,Math.min(156,Math.round(vh*0.165))),
+    half:Math.round(vh*0.46),
+    full:Math.round(vh*0.70)
+  };
+}
+function headHeight(){
+  var head=document.querySelector(".map-head");
+  return head&&isMobile()?head.getBoundingClientRect().height:0;
+}
+function sheetHeightFor(state){
+  var vh=window.innerHeight;
+  if(state==="half") return Math.round(vh*0.46);
+  if(state==="full") return Math.round(vh*0.70);
+  return Math.max(132,Math.min(156,Math.round(vh*0.165)));
+}
+function visibleBoxFor(state){
+  var h=map.clientHeight||1;
+  var top=headHeight();
+  var bottom=Math.max(top+140,h-sheetHeightFor(state));
+  return {top:top,bottom:bottom,w:map.clientWidth||1};
+}
+function visibleMapBox(){ return visibleBoxFor(sheetState); }
+function visibleMapHeight(){ var b=visibleMapBox(); return b.bottom-b.top; }
+function setSheet(state,opts){
+  opts=opts||{};
+  var prevState=sheetState;
+  var prevBox=visibleBoxFor(prevState);
+  sheetState=state;
+  if(!isMobile()){
+    sheetEl.classList.remove("sh-peek","sh-half","sh-full");
+    sheetEl.style.height="";
+    sheetHandle.setAttribute("aria-expanded","false");
+    return;
+  }
+  sheetEl.classList.remove("sh-peek","sh-half","sh-full");
+  sheetEl.classList.add("sh-"+state);
+  sheetEl.style.height="";
+  sheetHandle.setAttribute("aria-expanded",state==="peek"?"false":"true");
+  sheetHint.textContent=state==="peek"?"Ketuk atau tarik untuk membuka panel":
+                        state==="half"?"Ketuk untuk memperluas panel":
+                        "Ketuk untuk menutup panel";
+  if(opts.keepScroll!==true) sheetEl.scrollTop=0;
+  /* Jaga isi peta tetap di tengah area yang terlihat saat tinggi sheet berubah. */
+  if(prevState!==state){
+    var newBox=visibleBoxFor(state);
+    var delta=(prevBox.top+prevBox.bottom)/2-(newBox.top+newBox.bottom)/2;
+    if(delta){
+      view.y+=delta*(view.h/(map.clientHeight||1));
+      applyView();
+    }
+  }
+}
+function sheetCycle(dir){
+  var order=["peek","half","full"], i=order.indexOf(sheetState);
+  i=Math.max(0,Math.min(order.length-1,i+(dir||1)));
+  setSheet(order[i]);
+}
+sheetHandle.addEventListener("keydown",function(ev){
+  if(ev.key==="ArrowUp"||ev.key==="ArrowRight"){ ev.preventDefault(); sheetCycle(1); }
+  else if(ev.key==="ArrowDown"||ev.key==="ArrowLeft"){ ev.preventDefault(); sheetCycle(-1); }
 });
+sheetHandle.addEventListener("click",function(ev){
+  /* Klik keyboard (detail 0) saja; klik pointer ditangani pointerup. */
+  if(ev.detail===0) sheetCycle(1);
+});
+sheetHandle.addEventListener("pointerdown",function(ev){
+  if(!isMobile()) return;
+  sheetDrag={y:ev.clientY,h:sheetEl.getBoundingClientRect().height,moved:false,id:ev.pointerId};
+  sheetEl.classList.add("sheet-dragging");
+  try{ sheetHandle.setPointerCapture(ev.pointerId); }catch(e){}
+});
+sheetHandle.addEventListener("pointermove",function(ev){
+  if(!sheetDrag) return;
+  var dy=sheetDrag.y-ev.clientY;
+  if(Math.abs(dy)>4) sheetDrag.moved=true;
+  var hh=sheetHeights();
+  var nh=Math.max(hh.peek-24,Math.min(hh.full+24,sheetDrag.h+dy));
+  sheetEl.style.height=nh+"px";
+});
+function endSheetDrag(){
+  if(!sheetDrag) return;
+  var moved=sheetDrag.moved; sheetDrag=null;
+  sheetEl.classList.remove("sheet-dragging");
+  var cur=sheetEl.getBoundingClientRect().height;
+  sheetEl.style.height="";
+  if(!moved){ sheetCycle(1); return; }
+  var hh=sheetHeights(), best="peek", bd=1e9;
+  ["peek","half","full"].forEach(function(k){
+    var d=Math.abs(hh[k]-cur); if(d<bd){ bd=d; best=k; }
+  });
+  setSheet(best);
+}
+sheetHandle.addEventListener("pointerup",endSheetDrag);
+sheetHandle.addEventListener("pointercancel",endSheetDrag);
 
 /* ---------- Sidebar: ringkasan & provinsi ---------- */
 var summaryView=document.getElementById("summaryView"), detailView=document.getElementById("detailView");
 function showSummary(){
   detailView.classList.add("hidden"); summaryView.classList.remove("hidden");
 }
+function scrollSheetContent(el){
+  if(!isMobile()){ sheetEl.scrollTop=0; return; }
+  var base=sheetEl.getBoundingClientRect().top;
+  sheetEl.scrollTop+=el.getBoundingClientRect().top-base-6;
+}
 function showDetail(html){
   summaryView.classList.add("hidden"); detailView.classList.remove("hidden");
   detailView.innerHTML=html;
-  document.getElementById("sidebar").scrollTop=0;
+  if(isMobile()) scrollSheetContent(detailView); else sheetEl.scrollTop=0;
   var h=detailView.querySelector("h2");
   if(h){ h.setAttribute("tabindex","-1"); if(lastInputKeyboard) h.focus({preventScroll:true}); }
 }
@@ -1351,7 +1508,7 @@ function renderProvList(){
       "<span class='rt'><span class='ha'>"+fmtHa(p.luas_kandidat_ha)+" ha</span><br/><span class='lb'>"+fmtInt(p.jumlah_klaster)+" klaster</span></span><span class='chev' aria-hidden='true'>›</span>";
     b.addEventListener("click",function(){
       openProvince(p.provinsi,{scroll:true});
-      if(window.innerWidth<=900) document.getElementById("mapwrap").scrollIntoView({behavior:"smooth"});
+      if(isMobile()) setSheet("half");
     });
     box.appendChild(b);
   });
@@ -1403,7 +1560,7 @@ function renderKecList(){
       "<span class='rt'><b>"+fmtHa(e.luas_tergenang_ha)+" ha</b><br/>likelihood "+(e.likelihood_median==null?"-":e.likelihood_median+"%")+"</span>";
     b.addEventListener("click",function(){
       openProvince(e.provinsi,{focusKey:keyKec(e),scroll:false});
-      document.getElementById("mapwrap").scrollIntoView({behavior:"smooth"});
+      if(isMobile()) setSheet("half");
     });
     li.appendChild(b); ul.appendChild(li);
   });
@@ -1801,7 +1958,8 @@ fetchJSON("assets/provinsi.json").then(function(d){
 }).catch(function(err){
   showLoading("<b>Gagal memuat data peta.</b><br/>"+esc(err.message||"Periksa koneksi lalu muat ulang halaman."));
 });
-applyView();
+setSheet("peek");
+resetOverview();
 })();
 </script>
 </body>

@@ -48,3 +48,17 @@ Dial: **ENERGY 1 / RHYTHM 2 / MOTION 1**
 
 Gradient latar, glassmorphism, glow, dot grid, badge kapsul dekoratif, ikon dekoratif,
 angka tanpa sumber, dan klaim realtime. Data ini snapshot, bukan feed langsung.
+
+## Mobile (lebar 900px ke bawah)
+
+- Peta penuh 100dvh. Panel jadi bottom sheet tiga snap point: 140px (peek), 46dvh (half),
+  70dvh (full). Alasan: peta adalah konten utama, panel tidak boleh menutupi peta selamanya.
+- Peek menampilkan judul dan pemilih layer. Half menampilkan filter dan legenda milik sheet.
+  Full menyisakan 30dvh peta supaya wilayah yang sedang dibaca tetap terlihat.
+- Header tipis 53px memuat nama produk dan tanggal snapshot. Legenda dan filter tidak lagi
+  mengambang di atas peta, karena overlay itulah yang dulu menutup 63% peta.
+- Kamera overview: potret memakai zoom 2,2x lebar pulau (peta terbaca, geser untuk wilayah
+  lain), lanskap memuat lebar penuh. Kamera fit provinsi dan kecamatan dipusatkan ke area
+  peta yang tidak tertutup sheet.
+- Sheet bisa ditarik, diketuk, dan dioperasikan papan ketik (Enter, panah naik/turun) dengan
+  `aria-expanded` yang mengikuti state.
