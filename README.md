@@ -1,9 +1,9 @@
 # Pantau Genangan Pulau Jawa
 
 Situs statis peta pantau genangan se-Pulau Jawa: poligon provinsi, kecamatan,
-klaster genangan satelit, batas desa/kelurahan, kartu berita kejadian, pin
-laporan, dan panel stasiun tinggi muka air. Ini versi full aplikasi
-(satu berkas `index.html` plus data di `assets/`), dikemas siap Docker.
+klaster genangan satelit, batas desa/kelurahan, kartu berita kejadian, dan pin
+laporan. Ini versi full aplikasi (satu berkas `index.html` plus data di
+`assets/`), dikemas siap Docker.
 
 ## Isi repo
 
@@ -17,7 +17,7 @@ laporan, dan panel stasiun tinggi muka air. Ini versi full aplikasi
   - `index-kec.json` : indeks dan ringkasan per kecamatan.
   - `berita.json` : kartu berita kejadian per kecamatan.
   - `laporan.json` : titik laporan terpetakan.
-  - Data stasiun tinggi muka air tertanam di `index.html`.
+- `DESIGN.md` : arah visual (tema terang, palet, dial ENERGY/RHYTHM/MOTION).
 - `Dockerfile` : image nginx (Alpine) yang menyajikan situs di port 80.
 - `nginx.conf` : konfigurasi server statis (gzip, cache aset, fallback).
 - `docker-compose.yml` : jalankan image hasil CI di port 4928 (container port 80).

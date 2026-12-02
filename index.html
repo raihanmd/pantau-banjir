@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f6f4ef" />
 <link rel="icon" href="data:," />
 <title>Pantau Genangan Pulau Jawa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,292 +12,284 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0d141d; --panel:#15202d; --card:#1d2a3a; --card-2:#26374c;
-    --border:rgba(255,255,255,.13); --border-strong:rgba(255,255,255,.26);
-    --text:#f7fafc; --muted:#c6d2e0; --faint:#a9bccd;
-    --kand:#6fc7de; --kand-tx:#abe2f2; --kand-bg:rgba(111,199,222,.16);
-    --lemah:#9fb4b6; --lemah-tx:#c9d8d9;
-    --aman:#8fc9a6; --aman-tx:#c2e6cf; --aman-bg:rgba(143,201,166,.15);
-    --siaga:#eec25e; --siaga-tx:#f7e2a4; --siaga-bg:rgba(238,194,94,.14);
-    --awas:#f07f6d; --awas-tx:#fabfb2; --awas-bg:rgba(240,127,109,.14);
-    --belum-tx:#c6d2e0; --belum-bg:rgba(255,255,255,.08);
-    --peringatan:#ffa04d;
-    --lap:#93bce0;
-    --sel:#ffcf6e;
-    --radius:10px;
+    /* Kertas, tinta, garis: peta adalah konten, panel kanan adalah dokumen. */
+    --paper:#f6f4ef; --surface:#fffefb; --surface-2:#f1eee7;
+    --line:#ded8cc; --line-2:#c4bcab;
+    --ink:#1b2422; --ink-2:#4a5251; --ink-3:#5f6765;
+    /* Satu aksen interaktif. Warna lain di bawah khusus makna data. */
+    --accent:#0f5f6e; --accent-wash:#e4eff0;
+    --kand:#1f7fa8; --kand-tx:#12556d; --kand-bg:#e6f0f4;
+    --lemah:#8a6f3f; --lemah-tx:#6b5322; --lemah-bg:#f3edde;
+    --lapor:#a14a21; --lapor-tx:#803818; --lapor-bg:#f8ece5;
+    --belum-tx:#5f6765; --belum-bg:#edebe5;
+    --warn:#8a5a12; --warn-bg:#f7edd8;
+    --radius:8px;
+    /* Alias token lama agar markup dan skrip yang sudah ada tetap terpakai. */
+    --bg:var(--paper); --panel:var(--surface); --card:#f4f1ea; --card-2:#ece8de;
+    --border:var(--line); --border-strong:var(--line-2);
+    --text:var(--ink); --muted:var(--ink-2); --faint:var(--ink-3);
+    --sel:var(--accent); --peringatan:var(--lapor); --lap:var(--lapor);
+    --siaga-tx:var(--warn); --siaga-bg:var(--warn-bg);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);
+  body{margin:0;background:var(--paper);color:var(--ink);
     font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   button,select,input{font:inherit;color:inherit}
-  button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.5rem}
   .hidden{display:none!important}
-  /* Aksesibilitas: fokus papan ketik selalu terlihat jelas di semua kontrol */
+  /* Fokus papan ketik: satu aksen, selalu terlihat di semua kontrol. */
   :focus{outline:none}
-  :focus-visible{outline:3px solid var(--sel);outline-offset:2px;border-radius:4px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
   #map:focus-visible{outline-offset:-3px}
-  #map path[tabindex]:focus-visible,#map g[tabindex]:focus-visible{outline:none;stroke:var(--sel);stroke-width:2.6px}
-  #map g[tabindex]:focus-visible path.lap-pin{stroke:var(--sel);stroke-width:1.6px}
+  #map path[tabindex]:focus-visible,#map g[tabindex]:focus-visible{outline:none;stroke:var(--accent);stroke-width:2.6px}
+  #map g[tabindex]:focus-visible path.lap-pin{stroke:var(--accent);stroke-width:1.6px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .skip-links{position:fixed;top:0;left:0;z-index:60;width:0;height:0}
-  .skip-links a{position:fixed;top:-120px;left:8px;background:var(--sel);color:#191104;font-weight:700;font-size:13px;padding:10px 16px;border-radius:0 0 10px 10px;text-decoration:none}
-  .skip-links a:focus-visible{top:0;outline-color:#191104}
+  .skip-links a{position:fixed;top:-120px;left:8px;background:var(--accent);color:#fff;font-weight:600;font-size:13px;padding:10px 16px;border-radius:0 0 8px 8px;text-decoration:none}
+  .skip-links a:focus-visible{top:0;outline-offset:0}
   .a11y-scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-  .kbd-note{font-size:12.5px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin:0}
-  .kbd-note b{color:var(--text)}
+  .kbd-note{font-size:12.5px;display:block;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin:0}
+  .kbd-note summary{font-weight:600;color:var(--ink);cursor:pointer}
+  .kbd-note p{margin:6px 0 0;line-height:1.5}
+  .kbd-note b{color:var(--ink)}
 
-  .app{display:flex;height:100dvh;overflow:hidden}
-  .map-wrap{position:relative;flex:1 1 auto;min-width:0}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) 384px;height:100dvh;overflow:hidden}
+  .map-wrap{position:relative;min-width:0}
   #map{position:absolute;inset:0;width:100%;height:100%;display:block;
-    background:radial-gradient(120% 95% at 50% 38%,#1e3049 0%,#13202f 72%);
-    touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    background:var(--paper);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
   #map.dragging{cursor:grabbing}
-  #map path.prov-path{stroke:rgba(255,255,255,.52);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}
-  #map path.prov-path:hover{stroke:#efe9db;stroke-width:1.8px}
-  #map text.prov-label{fill:#f7f4ec;text-anchor:middle;pointer-events:none;font-weight:600;
-    paint-order:stroke;stroke:rgba(9,10,12,.88);stroke-width:3.5px;vector-effect:non-scaling-stroke}
-  #map text.prov-sub{fill:#dcdce1;text-anchor:middle;pointer-events:none;
-    paint-order:stroke;stroke:rgba(9,10,12,.88);stroke-width:3px;vector-effect:non-scaling-stroke}
-  #map path.kec-path{stroke:rgba(232,244,251,.42);stroke-width:.9px;vector-effect:non-scaling-stroke;cursor:pointer}
-  #map path.kec-path.dim{opacity:.13}
-  #map path.kec-path.focus-dim{opacity:.15}
+  #map path.prov-path{stroke:#7d8a85;stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}
+  #map path.prov-path:hover{stroke:var(--ink);stroke-width:1.8px}
+  #map text.prov-label{fill:var(--ink);text-anchor:middle;pointer-events:none;font-weight:600;
+    paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;vector-effect:non-scaling-stroke}
+  #map text.prov-sub{fill:var(--ink-2);text-anchor:middle;pointer-events:none;
+    paint-order:stroke;stroke:var(--paper);stroke-width:3px;vector-effect:non-scaling-stroke}
+  #map path.kec-path{stroke:rgba(63,83,80,.42);stroke-width:.9px;vector-effect:non-scaling-stroke;cursor:pointer}
+  #map path.kec-path.dim{opacity:.14}
+  #map path.kec-path.focus-dim{opacity:.16}
   .overlay-path{fill:none;pointer-events:none;vector-effect:non-scaling-stroke}
-  #hovPath{stroke:rgba(255,255,255,.65);stroke-width:1.3px}
-  #selPath{stroke:#f2e7cd;stroke-width:1.8px}
-  /* Provinsi terpilih: wilayahnya diterangi dan digaris tegas mengelilingi
-     seluruh batasnya — tidak digelapkan. Isi terang di bawah layer
-     kecamatan, halo + garis amber di lapisan paling atas. */
-  #selProvFill{fill:rgba(150,215,240,.09);pointer-events:none}
-  #selProvGlow{fill:none;stroke:rgba(255,207,110,.30);stroke-width:6.5px;vector-effect:non-scaling-stroke;pointer-events:none}
-  #selProvPath{fill:none;stroke:var(--sel);stroke-width:2.4px;vector-effect:non-scaling-stroke;pointer-events:none}
-  #map path.genangan-path{fill:rgba(111,199,222,.44);stroke:rgba(196,236,248,.92);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}
-  #map path.genangan-path:hover{fill:rgba(111,199,222,.62)}
-  #map path.genangan-path.dim{opacity:.07}
-  #map path.genangan-path.lemah{fill:rgba(168,184,186,.27);stroke:rgba(205,216,217,.62)}
-  #map path.genangan-path.lemah:hover{fill:rgba(168,184,186,.44)}
-  #map path.genangan-path.sel-gen{fill:rgba(240,200,120,.5);stroke:#f0c878;stroke-width:1.6px}
+  #hovPath{stroke:rgba(27,36,34,.7);stroke-width:1.3px}
+  #selPath{stroke:var(--accent);stroke-width:1.8px}
+  /* Provinsi terpilih: wilayah diterangi, bukan digelapkan. Isi tipis di bawah
+     layer kecamatan, cincin aksen di lapisan paling atas. */
+  #selProvFill{fill:rgba(15,95,110,.09);pointer-events:none}
+  #selProvGlow{fill:none;stroke:rgba(15,95,110,.22);stroke-width:6.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+  #selProvPath{fill:none;stroke:var(--accent);stroke-width:2.4px;vector-effect:non-scaling-stroke;pointer-events:none}
+  #map path.genangan-path{fill:rgba(31,127,168,.40);stroke:rgba(18,85,109,.55);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}
+  #map path.genangan-path:hover{fill:rgba(31,127,168,.58)}
+  #map path.genangan-path.dim{opacity:.08}
+  #map path.genangan-path.lemah{fill:rgba(138,111,63,.26);stroke:rgba(107,83,34,.5)}
+  #map path.genangan-path.lemah:hover{fill:rgba(138,111,63,.42)}
+  #map path.genangan-path.sel-gen{fill:rgba(161,74,33,.38);stroke:var(--lapor);stroke-width:1.6px}
   #map g.lap-grp{cursor:pointer}
-  #map path.lap-pin{fill:rgba(52,84,116,.96);stroke:rgba(198,226,248,.95);stroke-width:.9px;vector-effect:non-scaling-stroke}
-  #map g.lap-grp:hover path.lap-pin{fill:rgba(74,110,146,.98);stroke:#eaf5fd}
-  #map circle.lap-dot{fill:#e8f3fc;pointer-events:none}
-  #map circle.lap-ring{fill:none;stroke:#d9d2c4;stroke-width:1.8px;vector-effect:non-scaling-stroke;pointer-events:none;display:none}
+  #map path.lap-pin{fill:var(--lapor);stroke:var(--surface);stroke-width:1.3px;vector-effect:non-scaling-stroke}
+  #map g.lap-grp:hover path.lap-pin{fill:var(--lapor-tx);stroke:var(--ink)}
+  #map circle.lap-dot{fill:var(--surface);pointer-events:none}
+  #map circle.lap-ring{fill:none;stroke:var(--accent);stroke-width:1.8px;vector-effect:non-scaling-stroke;pointer-events:none;display:none}
   #map g.lap-grp.sel circle.lap-ring{display:block}
-  #map g.lap-grp.dim{opacity:.12}
-  #map path.desa-path{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.52);stroke-width:.8px;vector-effect:non-scaling-stroke;cursor:pointer}
-  #map path.desa-path:hover{fill:rgba(255,255,255,.11)}
-  #map path.desa-path.has-gen{fill:rgba(111,199,222,.15)}
-  #map path.desa-path.has-laporan{fill:rgba(147,188,224,.17)}
-  #map path.desa-path.desa-sel{fill:rgba(217,210,196,.13);stroke:#d9d2c4;stroke-width:1.6px}
-  #map text.desa-label{fill:#e8e4da;text-anchor:middle;dominant-baseline:middle;pointer-events:none;
-    paint-order:stroke;stroke:rgba(9,10,12,.88);stroke-width:3px;vector-effect:non-scaling-stroke;font-weight:500}
+  #map g.lap-grp.dim{opacity:.45}
+  #map path.desa-path{fill:rgba(31,127,168,.06);stroke:rgba(63,83,80,.4);stroke-width:.8px;vector-effect:non-scaling-stroke;cursor:pointer}
+  #map path.desa-path:hover{fill:rgba(31,127,168,.14)}
+  #map path.desa-path.has-gen{fill:rgba(31,127,168,.16)}
+  #map path.desa-path.has-laporan{fill:rgba(161,74,33,.18)}
+  #map path.desa-path.desa-sel{fill:rgba(161,74,33,.14);stroke:var(--lapor);stroke-width:1.6px}
+  #map text.desa-label{fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none;
+    paint-order:stroke;stroke:var(--paper);stroke-width:3px;vector-effect:non-scaling-stroke;font-weight:500}
 
-  .map-loading{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(10,17,26,.55);backdrop-filter:blur(2px)}
-  .map-loading .ml-box{background:rgba(21,32,45,.96);border:1px solid var(--border-strong);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--muted);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-  .map-loading .ml-box b{color:var(--text)}
+  .map-loading{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(246,244,239,.82)}
+  .map-loading .ml-box{background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:16px 20px;font-size:13.5px;color:var(--ink-2);box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .map-loading .ml-box b{color:var(--ink)}
 
-  .zoomctl{position:absolute;top:12px;right:12px;z-index:4;display:flex;flex-direction:column;gap:4px}
+  .zoomctl{position:absolute;top:14px;right:14px;z-index:4;display:flex;flex-direction:column;gap:6px}
   .zoomctl button{width:40px;height:40px;min-height:40px;display:grid;place-items:center;
-    background:rgba(29,42,58,.95);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);padding:0}
-  .zoomctl button:hover{border-color:var(--border-strong);background:var(--card-2)}
+    background:var(--surface);border:1px solid var(--line-2);border-radius:6px;cursor:pointer;color:var(--ink);padding:0;
+    box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .zoomctl button:hover{background:var(--surface-2)}
   .zoomctl svg{width:16px;height:16px}
-  .map-attr{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;z-index:3;
-    font-size:10.5px;color:#aebdd0;white-space:nowrap;pointer-events:none}
+  .map-attr{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:3;
+    font-size:10.5px;color:var(--ink-3);white-space:nowrap;pointer-events:none;
+    background:rgba(246,244,239,.85);padding:2px 8px;border-radius:4px}
 
-  .controls{position:absolute;top:12px;left:12px;z-index:4;width:min(330px,calc(100% - 76px));
-    background:rgba(21,32,45,.93);border:1px solid var(--border);border-radius:var(--radius);
-    padding:12px;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  .controls h1{font-size:15px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
-  .controls h1 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kand);margin-right:7px;vertical-align:2px}
-  .controls .sub{font-size:12px;color:var(--muted);margin:0 0 10px}
-  .controls .sub b{color:var(--text);font-weight:600}
-  .field{margin-bottom:8px}
+  .controls{position:absolute;top:14px;left:14px;z-index:4;width:min(340px,calc(100% - 84px));
+    background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);
+    padding:14px;box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .controls h1{font-size:16.5px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+  .controls .sub{font-size:12px;color:var(--ink-2);margin:0 0 12px;line-height:1.45}
+  .controls .sub b{color:var(--ink);font-weight:600}
+  .field{margin-bottom:10px}
   .field:last-child{margin-bottom:0}
-  .field label{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
-  .input,.select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13.5px;outline:none}
-  .input:focus,.select:focus{border-color:var(--border-strong);box-shadow:0 0 0 2px rgba(255,255,255,.08)}
-  .input::placeholder{color:var(--faint)}
-  .select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+  .field label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+  .input,.select{width:100%;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:7px 10px;font-size:13.5px;outline:none}
+  .input:hover,.select:hover{border-color:var(--ink-3)}
+  .input:focus-visible,.select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .input::placeholder{color:var(--ink-3)}
+  .select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6765' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .search-results{display:none;margin-top:6px;max-height:216px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+  .search-results{display:none;margin-top:6px;max-height:216px;overflow:auto;border:1px solid var(--line-2);border-radius:6px;background:var(--surface)}
   .search-results.show{display:block}
-  .search-results button{display:flex;width:100%;text-align:left;gap:8px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--border);padding:8px 10px;cursor:pointer;min-height:2.75rem}
+  .search-results button{display:flex;width:100%;text-align:left;gap:8px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;min-height:2.75rem}
   .search-results button:last-child{border-bottom:0}
-  .search-results button:hover{background:var(--card-2)}
-  .search-results .nm{font-weight:500;font-size:13px}
-  .search-results .meta{color:var(--muted);font-size:12px;margin-left:auto;text-align:right;white-space:nowrap}
-  .search-results .none{padding:10px;color:var(--muted);font-size:13px}
-  .layer-switch{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:3px}
-  .layer-switch button{flex:1 1 0;min-height:2.75rem;border:0;background:transparent;border-radius:6px;padding:5px 4px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
-  .layer-switch button:hover{color:var(--text)}
-  .layer-switch button.active{background:var(--card-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-strong);font-weight:600}
+  .search-results button:hover{background:var(--surface-2)}
+  .search-results .nm{font-weight:600;font-size:13px}
+  .search-results .meta{color:var(--ink-2);font-size:12px;margin-left:auto;text-align:right;white-space:nowrap}
+  .search-results .none{padding:10px;color:var(--ink-2);font-size:13px}
+  .layer-switch{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:3px}
+  .layer-switch button{flex:1 1 0;min-height:2.5rem;border:0;background:transparent;border-radius:4px;padding:5px 4px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .layer-switch button:hover{color:var(--ink)}
+  .layer-switch button.active{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);font-weight:600}
 
-  .legend{position:absolute;left:12px;bottom:28px;z-index:4;background:rgba(21,32,45,.93);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-width:210px;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  .legend .lg-title{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
-  .legend .item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:2px 0}
-  .legend .sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.18)}
+  .legend{position:absolute;left:14px;bottom:34px;z-index:4;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:11px 13px;min-width:216px;box-shadow:0 1px 2px rgba(27,36,34,.08)}
+  .legend .lg-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px}
+  .legend .item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);padding:3px 0}
+  .legend .sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid var(--line-2)}
   .legend .pin-sw{flex:none;display:block;margin:0 1px}
-  .legend .item b{color:var(--text);font-weight:500;margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px}
-  .legend .lg-note{font-size:11.5px;color:var(--faint);margin-top:7px;line-height:1.45;max-width:300px}
-  .count-chip{position:absolute;right:12px;bottom:28px;z-index:4;background:rgba(21,32,45,.93);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);backdrop-filter:blur(10px)}
-  .count-chip b{color:var(--text);font-family:"IBM Plex Mono",monospace;font-weight:600}
-  .focus-back{position:absolute;right:12px;bottom:66px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:rgba(29,42,58,.96);border:1px solid var(--border-strong);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);box-shadow:0 10px 26px rgba(0,0,0,.5)}
-  .focus-back:hover{background:var(--card-2)}
-  .tip{position:absolute;z-index:5;display:none;pointer-events:none;background:#1d2a3a;color:var(--text);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.55);min-width:216px;max-width:264px}
+  .legend .item b{color:var(--ink);font-weight:600;margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .legend .lg-note{font-size:11.5px;color:var(--ink-3);margin-top:8px;line-height:1.5;max-width:300px}
+  .count-chip{position:absolute;right:14px;bottom:34px;z-index:4;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink-2)}
+  .count-chip b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .focus-back{position:absolute;right:14px;bottom:76px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(27,36,34,.1)}
+  .focus-back:hover{background:var(--surface-2)}
+  .tip{position:absolute;z-index:5;display:none;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;box-shadow:0 4px 10px rgba(27,36,34,.12);min-width:216px;max-width:264px}
   .tip.show{display:block}
   .tip .t-name{font-weight:600;font-size:13.5px}
-  .tip .t-loc{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .tip .t-loc{color:var(--ink-2);font-size:12px;margin-bottom:6px}
   .tip .t-grid{display:grid;grid-template-columns:auto auto;gap:1px 14px;font-size:12px}
-  .tip .t-grid span{color:var(--faint)}
-  .tip .t-grid b{font-weight:500;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .tip .t-grid span{color:var(--ink-3)}
+  .tip .t-grid b{font-weight:600;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:12px}
 
-  .sidebar{flex:0 0 392px;width:392px;height:100%;background:var(--panel);border-left:1px solid var(--border);overflow-y:auto;overscroll-behavior:contain}
-  .side-inner{padding:18px 18px 28px}
-  .side-head h2{font-size:17px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
-  .side-head p{margin:0;color:var(--muted);font-size:13px}
-  .side-head p b{color:var(--text);font-weight:600}
-  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
-  .stat .v{font-size:20px;font-weight:600;font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em;line-height:1.15}
-  .stat .v.sm{font-size:16px;padding-top:3px}
-  .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
-  .stat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:2px}
-  .section-title{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:22px 0 10px}
-  .note{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--muted)}
-  .note b{color:var(--text);font-weight:600}
-  .note a{color:#a5d0f5}
-  .loc-note{border:1px solid rgba(255,160,77,.45);background:rgba(255,160,77,.10);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--muted);margin-top:14px}
-  .loc-note b{color:var(--text)}
-  .prio-list{display:flex;flex-direction:column;gap:6px}
-  .prio{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;cursor:pointer;min-height:3rem}
-  .prio:hover{border-color:var(--border-strong);background:var(--card-2)}
-  .prio .rank{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:12px;width:18px;flex:none}
-  .prio .who{flex:1 1 auto;min-width:0}
-  .prio .who .nm{font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prio .who .lc{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prio .rt{text-align:right;flex:none}
+  .sidebar{min-width:0;height:100%;background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain}
+  .side-inner{padding:22px 20px 32px}
+  .side-head h2{font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .side-head p{margin:0;color:var(--ink-2);font-size:13px}
+  .side-head p b{color:var(--ink);font-weight:600}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;border-top:1px solid var(--line)}
+  .stat{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+  .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .stat:nth-child(even){padding-left:12px}
+  .stat .v{font-size:19px;font-weight:600;font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em;line-height:1.2}
+  .stat .v.sm{font-size:15px;padding-top:2px}
+  .stat .l{font-size:12px;color:var(--ink-2);margin-top:3px}
+  .stat .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:2px}
+  .section-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink);margin:26px 0 10px;letter-spacing:0}
+  .section-title::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+  .note{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:var(--ink-2)}
+  .note b{color:var(--ink);font-weight:600}
+  .note a{color:var(--accent)}
+  .loc-note{border:1px solid #e5cfa8;border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:var(--radius);padding:12px 14px;font-size:13px;color:#4a3a1c;margin-top:14px}
+  .loc-note b{color:var(--ink)}
+  .prio-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .prio{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;cursor:pointer;min-height:3rem;overflow:hidden}
+  .prio:hover{background:var(--surface-2)}
+  .prio .rank{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);font-size:12px;width:18px;flex:none}
+  .prio .who{flex:1 1 auto;min-width:0;overflow:hidden}
+  .prio .who .nm{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prio .who .lc{display:block;color:var(--ink-2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prio .rt{text-align:right;flex:none;white-space:nowrap}
   .prio .rt .ha{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--kand-tx)}
-  .prio .rt .lb{font-size:11px;color:var(--faint)}
-  .prio .chev{color:var(--faint);flex:none;font-size:15px}
-  .back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted);margin-bottom:14px;min-height:2.75rem}
-  .back-btn:hover{color:var(--text);border-color:var(--border-strong)}
-  .detail-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .prio .rt .lb{font-size:11px;color:var(--ink-3)}
+  .prio .chev{color:var(--ink-3);flex:none;font-size:15px}
+  .back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink-2);margin-bottom:14px;min-height:2.75rem}
+  .back-btn:hover{color:var(--ink);background:var(--surface-2)}
+  .detail-card{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:18px 16px}
   .detail-card h2{font-size:19px;margin:0 0 2px;letter-spacing:-.01em;font-weight:600}
-  .detail-card .loc{color:var(--muted);font-size:13px}
+  .detail-card .loc{color:var(--ink-2);font-size:13px}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
-  .badge.kand{background:var(--kand-bg);color:var(--kand-tx);border-color:rgba(111,199,222,.5)}
-  .badge.lemah{background:rgba(159,180,182,.16);color:var(--lemah-tx);border-color:rgba(159,180,182,.5)}
-  .badge.aman{background:var(--aman-bg);color:var(--aman-tx);border-color:rgba(143,201,166,.45)}
-  .badge.belum{background:var(--belum-bg);color:var(--belum-tx);border-color:var(--border-strong)}
-  table.detail{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-  table.detail th,table.detail td{padding:8px 2px;border-bottom:1px solid var(--border);vertical-align:top}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2)}
+  .badge.kand{background:var(--kand-bg);color:var(--kand-tx);border-color:#a9c6d3}
+  .badge.lemah{background:var(--lemah-bg);color:var(--lemah-tx);border-color:#cfbc98}
+  .badge.nihil{background:var(--belum-bg);color:var(--belum-tx);border-color:var(--line-2)}
+  .badge.belum{background:var(--belum-bg);color:var(--belum-tx);border-color:var(--line-2)}
+  table.detail{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  table.detail th,table.detail td{padding:8px 2px;border-bottom:1px solid var(--line);vertical-align:top}
   table.detail tr:last-child th,table.detail tr:last-child td{border-bottom:0}
-  table.detail th{text-align:left;font-weight:400;color:var(--muted);width:56%}
-  table.detail td{text-align:right;font-weight:500;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  table.detail th{text-align:left;font-weight:400;color:var(--ink-2);width:56%}
+  table.detail td{text-align:right;font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
   table.detail td.txt{font-family:inherit;font-size:13px;font-weight:600}
-  .verdict{margin-top:14px;border-radius:var(--radius);padding:12px 14px;font-size:13px;border:1px solid var(--border);background:var(--card-2);color:var(--muted)}
-  .verdict strong{color:var(--text)}
-  .klaster-list{display:flex;flex-direction:column;gap:6px}
-  button.klaster-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:13px;cursor:pointer;min-height:2.75rem}
-  button.klaster-row:hover{border-color:var(--border-strong);background:var(--card-2)}
-  button.klaster-row.sel{border-color:rgba(240,200,120,.6);background:var(--card-2)}
-  .klaster-row .ksw{width:13px;height:13px;border-radius:3px;flex:none;background:rgba(111,199,222,.5);border:1px solid rgba(196,236,248,.85)}
-  .klaster-row .ksw.lemah{background:rgba(168,184,186,.28);border-color:rgba(205,216,217,.6)}
-  .klaster-row .kdesa{font-weight:500}
+  .verdict{margin-top:14px;border-radius:var(--radius);padding:12px 14px;font-size:13px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
+  .verdict strong{color:var(--ink)}
+  .klaster-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  button.klaster-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;font-size:13px;cursor:pointer;min-height:2.75rem}
+  button.klaster-row:hover{background:var(--surface-2)}
+  button.klaster-row.sel{background:var(--lapor-bg);box-shadow:inset 3px 0 0 var(--lapor)}
+  .klaster-row .ksw{width:13px;height:13px;border-radius:3px;flex:none;background:rgba(31,127,168,.5);border:1px solid rgba(18,85,109,.6)}
+  .klaster-row .ksw.lemah{background:rgba(138,111,63,.3);border-color:rgba(107,83,34,.55)}
+  .klaster-row .kdesa{font-weight:600}
   .klaster-row .kha{font-family:"IBM Plex Mono",monospace;font-weight:600}
-  .klaster-row .ksc{margin-left:auto;color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
-  .titik-note{color:var(--faint);font-size:12px;margin:8px 2px 0}
-  .desa-card{background:var(--card);border:1px solid var(--border-strong);border-radius:12px;padding:14px 16px;margin-top:12px}
+  .klaster-row .ksc{margin-left:auto;color:var(--ink-2);font-size:12px;text-align:right;white-space:nowrap}
+  .titik-note{color:var(--ink-3);font-size:12px;margin:8px 2px 0}
+  .desa-card{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;margin-top:12px}
   .desa-card h3{font-size:16px;margin:0 0 2px;font-weight:600;letter-spacing:-.01em}
-  .desa-card .dloc{color:var(--muted);font-size:12.5px}
-  .desa-card p{margin:10px 0 0;font-size:13px;color:var(--muted)}
-  .desa-card p b{color:var(--text)}
-  .news-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}
-  .news-body{padding:12px 14px}
-  .news-ket{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--peringatan);margin-bottom:5px}
-  .news-body h4{margin:0 0 5px;font-size:14px;line-height:1.4;font-weight:600}
-  .news-body h4 a{color:var(--text);text-decoration:none}
+  .desa-card .dloc{color:var(--ink-2);font-size:12.5px}
+  .desa-card p{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+  .desa-card p b{color:var(--ink)}
+  .news-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:10px}
+  .news-body{padding:13px 14px}
+  .news-ket{font-size:11.5px;font-weight:600;color:var(--lapor-tx);margin-bottom:5px}
+  .news-body h4{margin:0 0 5px;font-size:14px;line-height:1.45;font-weight:600}
+  .news-body h4 a{color:var(--ink);text-decoration:none}
   .news-body h4 a:hover{text-decoration:underline}
-  .news-body p{margin:0 0 8px;color:var(--muted);font-size:12.5px}
-  .news-meta{font-size:12px;color:var(--faint);margin-bottom:8px}
+  .news-body p{margin:0 0 8px;color:var(--ink-2);font-size:12.5px}
+  .news-meta{font-size:12px;color:var(--ink-3);margin-bottom:8px}
   .news-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}
   .news-top .news-ket{margin-bottom:0}
-  .news-date{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--kand-tx);background:var(--kand-bg);border-radius:6px;padding:2px 7px;white-space:nowrap}
-  .news-date.undated{color:var(--siaga-tx);background:var(--siaga-bg);font-family:"IBM Plex Sans",sans-serif}
-  .news-link{font-size:12.5px;font-weight:600;color:#a5d0f5;text-decoration:none}
+  .news-date{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--kand-tx);background:var(--kand-bg);border-radius:4px;padding:2px 7px;white-space:nowrap}
+  .news-date.undated{color:var(--warn);background:var(--warn-bg);font-family:"IBM Plex Sans",sans-serif}
+  .news-link{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
   .news-link:hover{text-decoration:underline}
-  .news-none{color:var(--muted);font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
-  .news-dates{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:12px;background:var(--card-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin:0 0 8px}
-  .news-dates span{color:var(--faint)}
-  .news-dates b{font-weight:600;color:var(--text)}
-  .news-dates b.nd-none{color:var(--siaga-tx);font-weight:500}
-  .news-others{font-size:12.5px;color:var(--muted);margin:0 0 8px}
-  .news-others a{color:#a5d0f5;font-weight:600;text-decoration:none}
+  .news-none{color:var(--ink-2);font-size:13px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .news-dates{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:0 0 8px}
+  .news-dates span{color:var(--ink-3)}
+  .news-dates b{font-weight:600;color:var(--ink)}
+  .news-dates b.nd-none{color:var(--warn);font-weight:500}
+  .news-others{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
+  .news-others a{color:var(--accent);font-weight:600;text-decoration:none}
   .news-others a:hover{text-decoration:underline}
 
-  .st-banner{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:10px}
-  .st-banner b{color:var(--text);font-weight:600}
-  .st-banner .stale{display:block;margin-top:5px;color:var(--peringatan);font-weight:600}
-  .st-list{display:flex;flex-direction:column;gap:6px}
-  .st-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
-  .st-top{display:flex;align-items:baseline;gap:8px}
-  .st-top .st-nm{font-weight:600;font-size:13.5px}
-  .st-top .st-sg{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pill{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--border)}
-  .pill.aman{background:var(--aman-bg);color:var(--aman-tx);border-color:rgba(143,201,166,.5)}
-  .pill.siaga{background:var(--siaga-bg);color:var(--siaga-tx);border-color:rgba(238,194,94,.5)}
-  .pill.awas{background:var(--awas-bg);color:var(--awas-tx);border-color:rgba(240,127,109,.5)}
-  .st-nums{display:flex;align-items:baseline;gap:14px;margin-top:6px;flex-wrap:wrap}
-  .st-tma{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;letter-spacing:-.02em}
-  .st-tma small{font-size:11.5px;color:var(--muted);font-weight:400}
-  .st-delta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
-  .st-meta{color:var(--faint);font-size:12px;margin-top:5px}
-  .st-meta b{color:var(--muted);font-weight:500}
-
-  .below{max-width:1220px;margin:0 auto;padding:26px 16px 48px}
-  .card2{background:var(--panel);border:1px solid var(--border);border-radius:12px}
-  .listcard{padding:18px}
-  .listcard h2{font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
-  .listcard p.sub{color:var(--muted);margin:6px 0 12px;font-size:13px}
-  .kec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-  .kec-list li{border-top:1px solid var(--border)}
-  .kec-list button{all:unset;display:flex;width:100%;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;min-height:2.75rem}
-  .kec-list button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-  .kec-list .dot{width:11px;height:11px;border-radius:3px;flex:none}
-  .kec-list .nm{font-weight:500;font-size:13.5px}
-  .kec-list .kb{color:var(--muted);font-size:12px}
-  .kec-list .rt{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
-  .kec-list .rt b{color:var(--text);font-family:"IBM Plex Mono",monospace;font-weight:600}
-  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-  .panel{padding:20px}
-  .panel h2{font-size:16px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
-  .panel h3{font-size:13.5px;font-weight:600;margin:16px 0 6px}
-  .panel p,.panel li{color:var(--muted);font-size:13.5px}
-  .panel p strong,.panel li strong{color:var(--text)}
+  .below{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+  .card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+  .listcard{padding:22px}
+  .listcard h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .listcard p.sub{color:var(--ink-2);margin:7px 0 14px;font-size:13.5px;max-width:78ch}
+  .kec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .kec-list li{border-top:1px solid var(--line)}
+  .kec-list button{all:unset;display:flex;width:100%;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;min-height:2.75rem;overflow:hidden}
+  .kec-list button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .kec-list .dot{width:10px;height:10px;border-radius:2px;flex:none}
+  .kec-list .nm{font-weight:600;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kec-list .kb{color:var(--ink-2);font-size:12px}
+  .kec-list .rt{margin-left:auto;text-align:right;font-size:12px;color:var(--ink-2);white-space:nowrap}
+  .kec-list .rt b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .panel{padding:22px}
+  .panel h2{font-size:17px;font-weight:600;margin:0 0 12px;letter-spacing:-.01em}
+  .panel h3{font-size:14px;font-weight:600;margin:20px 0 7px}
+  .panel p,.panel li{color:var(--ink-2);font-size:13.5px}
+  .panel p strong,.panel li strong{color:var(--ink)}
   .panel ul{margin:6px 0;padding-left:20px}
-  .panel li{margin:5px 0}
+  .panel li{margin:6px 0}
   .panel.full{grid-column:1/-1}
-  .panel.warn{border-top:3px solid var(--peringatan)}
-  .panel a{color:#a5d0f5}
-  footer{margin-top:22px;color:var(--faint);font-size:12.5px;line-height:1.65}
-  footer strong{color:var(--muted)}
+  .panel.warn{border-top:3px solid var(--lapor)}
+  .panel a{color:var(--accent)}
+  footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7;max-width:92ch}
+  footer strong{color:var(--ink-2)}
 
   #controlsToggle{display:none}
   @media (max-width:900px){
-    .app{flex-direction:column;height:auto;overflow:visible}
-    .map-wrap{flex:0 0 62dvh}
-    .sidebar{flex:1 1 auto;width:auto;height:auto;border-left:0;border-top:1px solid var(--border);overflow:visible}
-    .controls{width:min(300px,calc(100% - 64px));padding:10px}
-    .controls h1{font-size:14px}
+    .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;overflow:visible}
+    .map-wrap{height:44dvh;min-height:280px;max-height:420px}
+    .sidebar{height:auto;border-left:0;border-top:1px solid var(--line);overflow:visible}
+    .controls{width:min(310px,calc(100% - 72px));padding:11px;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain}
+    .controls h1{font-size:14.5px}
+    .controls.open~.legend{display:none}
     .controls .sub{display:none}
-    .controls .field{margin-bottom:6px}
-    #controlsToggle{display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;min-height:2.25rem}
+    .controls .field{margin-bottom:8px}
+    #controlsToggle{display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;min-height:2.5rem}
     #controlsToggle::after{content:"▾";font-size:11px}
     .controls.open #controlsToggle::after{content:"▴"}
     .controls:not(.open) .collapsible{display:none}
-    .legend{bottom:10px;left:10px;padding:8px 10px;min-width:0;max-width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+    .legend{bottom:12px;left:12px;padding:8px 10px;min-width:0;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
     .legend .lg-title{width:100%;margin-bottom:2px}
     .legend .item{padding:0}
     .legend .item b{margin-left:2px}
@@ -304,7 +297,7 @@
     .legend .item.mob-hide{display:none}
     .count-chip{display:none}
     .map-attr{display:none}
-    .focus-back{bottom:auto;top:142px;right:10px}
+    .focus-back{bottom:auto;top:150px;right:12px}
     .kec-list{grid-template-columns:1fr}
     .panels{grid-template-columns:1fr}
   }
@@ -314,7 +307,7 @@
 <body data-layer="satelit">
 
 <nav class="skip-links" aria-label="Lewati ke bagian halaman">
-  <a href="#sidebar">Lewati peta — ke panel status &amp; detail</a>
+  <a href="#sidebar">Lewati peta, ke panel status &amp; detail</a>
   <a href="#daftarTeks">Lewati ke daftar teks kecamatan</a>
 </nav>
 
@@ -332,9 +325,9 @@
     </div>
 
     <div class="controls" id="controlsPanel">
-      <h1><span class="live-dot" aria-hidden="true"></span>Pantau Genangan Pulau Jawa</h1>
+      <h1>Pantau Genangan Pulau Jawa</h1>
       <button type="button" id="controlsToggle" aria-expanded="false">Cari &amp; filter peta</button>
-      <p class="sub">Peta dibuka <b>per provinsi</b> agar ringan: <b>klik satu provinsi</b> untuk memuat poligon kecamatan dan genangannya di provinsi itu saja — dari total <b>2.153 kecamatan</b> se-Jawa — lalu klik kecamatan untuk fokus dan melihat batas desa/kelurahannya, dan klik poligon genangan untuk detail klasternya. Datanya kandidat genangan dari satelit <b>Copernicus GFM</b> (Sentinel-1) — <b>bukan</b> banjir terverifikasi lapangan dan <b>bukan</b> realtime — dipisah tegas dari stasiun tinggi muka air bergaya Pantau Banjir Semarang di panel kanan. Genangan digambar sebagai <b>poligon mengikuti bentuk pikselnya</b>, tanpa titik penanda.</p>
+      <p class="sub"><b>Klik satu provinsi</b> untuk memuat kecamatan dan genangannya. Kandidat piksel air Sentinel-1 dari Copernicus GFM, snapshot 2 Desember 2026, bukan banjir terverifikasi lapangan dan bukan realtime.</p>
       <div class="field">
         <label id="layerLabel">Tampilkan di peta</label>
         <div class="layer-switch" role="group" aria-labelledby="layerLabel">
@@ -344,7 +337,10 @@
         </div>
       </div>
       <div class="field collapsible">
-        <p class="kbd-note"><b>Navigasi papan ketik:</b> tekan <b>Tab</b> untuk berpindah antar kontrol, daftar teks, dan poligon di peta; <b>Enter</b> atau <b>Spasi</b> untuk memilih. Saat peta terfokus, tombol panah menggeser tampilan dan <b>+</b> / <b>−</b> mengubah zoom. Semua provinsi, kecamatan, klaster genangan, desa, dan laporan dapat dibuka dari daftar teks di panel kanan dan di bawah peta. Status wilayah selalu ditulis sebagai teks, tidak bergantung pada warna saja, dan halaman ini dapat dipahami tanpa gerakan atau animasi.</p>
+        <details class="kbd-note">
+          <summary>Navigasi papan ketik</summary>
+          <p><b>Tab</b> berpindah antar kontrol, daftar teks, dan poligon peta; <b>Enter</b> atau <b>Spasi</b> memilih. Saat peta terfokus, tombol panah menggeser tampilan dan <b>+</b> / <b>−</b> mengubah zoom. Semua isi peta tersedia sebagai teks di panel kanan dan di bawah peta.</p>
+        </details>
       </div>
       <div class="field collapsible">
         <label for="search">Cari kecamatan</label>
@@ -378,22 +374,22 @@
     </div>
 
     <div class="legend" role="group" aria-label="Legenda peta">
-      <div class="lg-title" id="lgTitle">Pulau Jawa — pilih provinsi</div>
-      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(111,199,222,.66);border-color:rgba(196,236,248,.9)"></span>Genangan terluas — Jawa Tengah <b>22.281,71 ha</b></div>
-      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(111,199,222,.38);border-color:rgba(196,236,248,.65)"></span>Genangan menengah — Jawa Barat <b>4.145,39 ha</b></div>
-      <div class="item mob-hide" data-lg="prov"><span class="sw" style="background:rgba(111,199,222,.17);border-color:rgba(196,236,248,.45)"></span>Genangan terkecil — DKI Jakarta <b>0,35 ha</b></div>
-      <div class="item hidden" data-lg="sat"><span class="sw" style="background:rgba(111,199,222,.45);border-color:rgba(196,236,248,.9)"></span>Poligon genangan GFM — bentuk piksel <b>31.090,75 ha</b></div>
-      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(168,184,186,.28);border-color:rgba(205,216,217,.6)"></span>Genangan sinyal lemah (saat fokus) <b>8.589 klaster</b></div>
-      <div class="item hidden" data-lg="lap"><svg class="pin-sw" width="13" height="17" viewBox="-8 -17.5 16 18.5" aria-hidden="true"><path d="M0 0 C-4.5 -6 -5.5 -8 -5.5 -11 A5.5 5.5 0 1 1 5.5 -11 C5.5 -8 4.5 -6 0 0 Z" fill="rgba(52,84,116,.96)" stroke="rgba(198,226,248,.95)"/><circle cx="0" cy="-11" r="2.2" fill="#e8f3fc"/></svg>Pin laporan banjir <b>39</b></div>
-      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(111,199,222,.42)"></span>Kecamatan kandidat genangan <b>200</b></div>
-      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(168,184,186,.30)"></span>Kecamatan sinyal lemah <b>304</b></div>
-      <div class="lg-note" data-note="prov">Tampilan awal hanya menggambar <b style="color:var(--muted)">6 provinsi</b> — tidak ada poligon kecamatan atau genangan yang dimuat. Warna provinsi makin pekat bila total genangan satelitnya makin luas. <b style="color:var(--muted)">Klik provinsi</b> untuk membuka seluruh poligon kecamatan dan genangannya; provinsi lain tetap tidak dimuat sampai diklik.</div>
-      <div class="lg-note hidden" data-note="sat">Bercak teal adalah poligon genangan mengikuti bentuk piksel GFM — tidak ada titik/lingkaran penanda. Klaster <b style="color:var(--muted)">Sinyal lemah</b> (kurang dari 3 piksel, likelihood median di bawah 50%, atau scene berumur lebih dari 3 hari) hanya tampil saat peta fokus ke kecamatannya, agar tampilan provinsi tidak dipenuhi sinyal kecil.</div>
-      <div class="lg-note hidden" data-note="lap">Pin biru-abu adalah lokasi banjir yang dilaporkan berita terverifikasi: 39 titik di 22 kecamatan — Tugu dan Semarang Selatan (Kota Semarang); Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, dan Kampung Laut (Cilacap); Banyumas, Sumpiuh, Kebasen, dan Kemranjen (Banyumas); Pulosari dan Moga (Pemalang); Cimanggis (Kota Depok); Cilandak dan Jagakarsa (Jakarta Selatan); Andir (Bandung); Blimbing, Klojen, dan Lowokwaru (Malang); serta Padaherang (Pangandaran). Sebagian laporan justru <b style="color:var(--muted)">tidak tertangkap satelit</b> — lihat panel Batas bukti.</div>
-      <div class="lg-note hidden" data-note="both">Kedua layer bersama: bercak teal/abu = kandidat satelit; pin biru-abu = laporan lapangan. Ukuran pin menyesuaikan level zoom: makin dalam masuk ke kecamatan, makin kecil pinnya di layar agar tidak menutupi poligon, dengan batas minimum 16px agar tetap terbaca dan area kliknya tetap nyaman disentuh. Di Kroya dan Bantarsari, desa yang disebut laporan juga punya klaster satelit pada scene 28 November; di Tugu keduanya berada di kelurahan yang sama tetapi tanggalnya berbeda (laporan 18 Nov, scene satelit 29 Nov).</div>
+      <div class="lg-title" id="lgTitle">Pulau Jawa, pilih provinsi</div>
+      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.62);border-color:rgba(18,85,109,.7)"></span>Genangan terluas, Jawa Tengah <b>22.281,71 ha</b></div>
+      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.4);border-color:rgba(18,85,109,.55)"></span>Genangan menengah, Jawa Barat <b>4.145,39 ha</b></div>
+      <div class="item mob-hide" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.2);border-color:rgba(18,85,109,.35)"></span>Genangan terkecil, DKI Jakarta <b>0,35 ha</b></div>
+      <div class="item hidden" data-lg="sat"><span class="sw" style="background:rgba(31,127,168,.45);border-color:rgba(18,85,109,.6)"></span>Poligon genangan GFM, bentuk piksel <b>31.090,75 ha</b></div>
+      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(138,111,63,.3);border-color:rgba(107,83,34,.5)"></span>Genangan sinyal lemah (saat fokus) <b>8.589 klaster</b></div>
+      <div class="item hidden" data-lg="lap"><svg class="pin-sw" width="13" height="17" viewBox="-8 -17.5 16 18.5" aria-hidden="true"><path d="M0 0 C-4.5 -6 -5.5 -8 -5.5 -11 A5.5 5.5 0 1 1 5.5 -11 C5.5 -8 4.5 -6 0 0 Z" fill="#a14a21" stroke="#fffefb"/><circle cx="0" cy="-11" r="2.2" fill="#fffefb"/></svg>Pin laporan banjir <b>39</b></div>
+      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(31,127,168,.42)"></span>Kecamatan kandidat genangan <b>200</b></div>
+      <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(138,111,63,.3)"></span>Kecamatan sinyal lemah <b>304</b></div>
+      <div class="lg-note" data-note="prov">Tampilan awal hanya menggambar <b style="color:var(--muted)">6 provinsi</b>, tidak ada poligon kecamatan atau genangan yang dimuat. Warna provinsi makin pekat bila total genangan satelitnya makin luas. <b style="color:var(--muted)">Klik provinsi</b> untuk membuka seluruh poligon kecamatan dan genangannya; provinsi lain tetap tidak dimuat sampai diklik.</div>
+      <div class="lg-note" data-note="sat">Poligon biru air adalah genangan mengikuti bentuk piksel GFM, tanpa titik penanda. Klaster <b style="color:var(--muted)">Sinyal lemah</b> (kurang dari 3 piksel, likelihood median di bawah 50%, atau scene berumur lebih dari 3 hari) hanya tampil saat peta fokus ke kecamatannya, agar tampilan provinsi tidak dipenuhi sinyal kecil.</div>
+      <div class="lg-note hidden" data-note="lap">Pin rust adalah lokasi banjir yang dilaporkan berita terverifikasi: 39 titik di 22 kecamatan, dari Tugu dan Semarang Selatan (Kota Semarang) sampai Padaherang (Pangandaran). Sebagian laporan justru <b style="color:var(--muted)">tidak tertangkap satelit</b>, lihat panel Batas bukti.</div>
+      <div class="lg-note hidden" data-note="both">Kedua layer bersama: poligon biru air adalah kandidat satelit, pin rust adalah laporan lapangan. Ukuran pin menyesuaikan level zoom: makin dalam masuk ke kecamatan, makin kecil pinnya di layar agar tidak menutupi poligon, dengan batas minimum 16px agar tetap terbaca dan area kliknya tetap nyaman disentuh.</div>
     </div>
 
-    <div class="count-chip" id="countChip" aria-live="polite"><b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b> — klik provinsi untuk membuka poligonnya</div>
+    <div class="count-chip" id="countChip" aria-live="polite"><b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b>, klik provinsi untuk membuka poligonnya</div>
     <button type="button" class="focus-back hidden" id="focusBack">← Semua provinsi</button>
     <div class="map-attr">Deteksi: Copernicus EMS GFM (Sentinel-1) · Batas wilayah: COD-AB Indonesia (HDX)</div>
     <div class="tip" id="tooltip" role="status"></div>
@@ -404,7 +400,7 @@
       <div id="summaryView">
         <div class="side-head">
           <h2>Status pengamatan terakhir</h2>
-          <p>Berdasarkan <b>51 scene</b> Sentinel-1 dalam jendela <b>19 November – 2 Desember 2026</b>. Scene terbaru melintas <b>30 November 2026 pukul 17.49 WIB</b> — run 2 Desember tidak membawa scene baru, dan 159 kecamatan turun dari Kandidat ke Sinyal lemah karena scene 28 November kini berumur 4 hari. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya — satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. Ini <b>kandidat genangan satelit</b>, bukan kepastian banjir di lapangan, dan <b>bukan data realtime</b>.</p>
+          <p>Berdasarkan <b>51 scene</b> Sentinel-1 dalam jendela <b>19 November – 2 Desember 2026</b>. Scene terbaru melintas <b>30 November 2026 pukul 17.49 WIB</b>, run 2 Desember tidak membawa scene baru, dan 159 kecamatan turun dari Kandidat ke Sinyal lemah karena scene 28 November kini berumur 4 hari. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. Ini <b>kandidat genangan satelit</b>, bukan kepastian banjir di lapangan, dan <b>bukan data realtime</b>.</p>
         </div>
         <div class="stat-grid">
           <div class="stat"><div class="v sm">30 Nov 2026</div><div class="l">scene GFM terbaru · pukul 17.49 WIB · Sentinel-1</div></div>
@@ -412,34 +408,26 @@
           <div class="stat"><div class="v">31.090,75 ha</div><div class="l">total piksel kandidat genangan pada pengamatan terakhir · 11.067 klaster</div></div>
           <div class="stat"><div class="v">2.153</div><div class="l">kecamatan dipantau · Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur</div></div>
           <div class="stat"><div class="v" style="color:var(--kand-tx)"><span class="dot" style="background:var(--kand)"></span>200</div><div class="l">kecamatan dengan kandidat genangan satelit</div></div>
-          <div class="stat"><div class="v" style="color:var(--lemah-tx)"><span class="dot" style="background:#94a3a5"></span>304</div><div class="l">kecamatan hanya sinyal lemah · 1.644 tidak terdeteksi · 5 belum teramati</div></div>
+          <div class="stat"><div class="v" style="color:var(--lemah-tx)"><span class="dot" style="background:var(--lemah)"></span>304</div><div class="l">kecamatan hanya sinyal lemah · 1.644 tidak terdeteksi · 5 belum teramati</div></div>
         </div>
 
-        <h3 class="section-title">Pilih provinsi — klik untuk membuka poligonnya</h3>
+        <h3 class="section-title">Pilih provinsi, klik untuk membuka poligonnya</h3>
         <div class="prio-list" id="provList"></div>
         <p class="titik-note">Poligon kecamatan dan genangan hanya dimuat untuk provinsi yang dipilih; provinsi lain tidak digambar sama sekali sampai diklik.</p>
 
         <h3 class="section-title">Kandidat genangan terluas</h3>
         <div class="prio-list" id="prioList"></div>
 
-        <h3 class="section-title">Stasiun tinggi muka air — Kota Semarang</h3>
-        <div class="st-banner" id="stBanner" role="status"></div>
-        <div class="loc-note" style="margin:0 0 10px">
-          <b>Snapshot manual, bukan feed langsung.</b> Angka di bawah dibaca dari situs resmi <a href="https://pantaubanjir.semarangkota.go.id/" target="_blank" rel="noopener" style="color:#a5d0f5">Pantau Banjir Kota Semarang</a> pada <b>2 Desember 2026 pukul 01.32 WIB</b> (bacaan stasiun 1 Des 21.37 WIB – 2 Des 01.30 WIB) dan bisa sudah berubah. Situs itu tidak menyediakan API publik yang terdokumentasi, jadi halaman ini tidak memperbaruinya otomatis. Status dihitung dari ambang Siaga/Awas tiap stasiun, mengikuti mekanisme situs aslinya.
-        </div>
-        <div class="st-list" id="stList"></div>
-        <p class="titik-note">Wilayah Jawa lainnya <b style="color:var(--muted)">belum terhubung feed stasiun</b> — bukan berarti aman. Kandidat sumber berikutnya: FFWS BBWS Citarum (Wilayah Sungai Citarum) dan data terbuka BMKG; keduanya belum terhubung. Rincian ada di panel Metode &amp; sumber.</p>
-
         <h3 class="section-title">Laporan banjir terpetakan</h3>
         <div class="prio-list" id="lapList"></div>
-        <p class="titik-note">39 titik laporan dari berita terverifikasi SearXNG, terpetakan sebagai pin laporan di peta pada mode Laporan banjir / Keduanya: 3 titik di Kota Semarang (Tugu dan Semarang Selatan), 10 titik di Kabupaten Cilacap (Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut), 10 titik di Kabupaten Banyumas (Banyumas, Sumpiuh, Kebasen, Kemranjen), 5 titik di Kabupaten Pemalang (Pulosari dan Moga), 6 titik di Kota Malang (Blimbing, Klojen, Lowokwaru), 2 titik di Jakarta Selatan (Cilandak dan Jagakarsa), 1 titik di Kota Depok (Cimanggis), 1 titik di Andir, Bandung, dan 1 titik di Padaherang, Pangandaran — yang terakhir adalah genangan sawah, bukan banjir permukiman. Berita mencakup 35 kecamatan; 13 kecamatan berberita tanpa titik terpetakan (Sayung, Cilodong, dan 11 kecamatan/kemantren di Sleman dan Kota Yogyakarta dari laporan BNPB 1 Desember 2026) karena artikelnya tidak menyebut desa/kelurahan lokasi banjirnya. Klik titiknya di peta atau namanya di daftar untuk detail dan hubungannya ke klaster satelit.</p>
-        <p class="titik-note">Daftar di atas <b style="color:var(--muted)">digabung per artikel</b>: satu artikel yang memetakan beberapa desa atau kecamatan tampil satu baris — jumlah titiknya tetap 39, artikelnya tidak diulang. Di detail kecamatan, liputan beberapa media atas <b style="color:var(--muted)">kejadian yang sama</b> juga digabung menjadi satu kartu kejadian dengan tautan “Sumber lain”, dan tiap kartu memisahkan tanggal kejadian, tanggal terbit, dan tanggal scene satelit.</p>
+        <p class="titik-note">39 titik laporan dari berita terverifikasi SearXNG, terpetakan sebagai pin laporan di peta pada mode Laporan banjir / Keduanya: 3 titik di Kota Semarang (Tugu dan Semarang Selatan), 10 titik di Kabupaten Cilacap (Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut), 10 titik di Kabupaten Banyumas (Banyumas, Sumpiuh, Kebasen, Kemranjen), 5 titik di Kabupaten Pemalang (Pulosari dan Moga), 6 titik di Kota Malang (Blimbing, Klojen, Lowokwaru), 2 titik di Jakarta Selatan (Cilandak dan Jagakarsa), 1 titik di Kota Depok (Cimanggis), 1 titik di Andir, Bandung, dan 1 titik di Padaherang, Pangandaran, yang terakhir adalah genangan sawah, bukan banjir permukiman. Berita mencakup 35 kecamatan; 13 kecamatan berberita tanpa titik terpetakan (Sayung, Cilodong, dan 11 kecamatan/kemantren di Sleman dan Kota Yogyakarta dari laporan BNPB 1 Desember 2026) karena artikelnya tidak menyebut desa/kelurahan lokasi banjirnya. Klik titiknya di peta atau namanya di daftar untuk detail dan hubungannya ke klaster satelit.</p>
+        <p class="titik-note">Daftar di atas <b style="color:var(--muted)">digabung per artikel</b>: satu artikel yang memetakan beberapa desa atau kecamatan tampil satu baris, jumlah titiknya tetap 39, artikelnya tidak diulang. Di detail kecamatan, liputan beberapa media atas <b style="color:var(--muted)">kejadian yang sama</b> juga digabung menjadi satu kartu kejadian dengan tautan “Sumber lain”, dan tiap kartu memisahkan tanggal kejadian, tanggal terbit, dan tanggal scene satelit.</p>
 
         <div class="note" style="margin-top:14px">
-          <b>Cara membaca status.</b> <b>Kandidat genangan satelit</b> berarti GFM menemukan piksel air pada scene terakhir yang mengamati kecamatan itu, dengan likelihood dan ukuran klaster yang cukup. <b>Sinyal lemah</b> berarti pikselnya ada tetapi kecil, likelihood-nya rendah, atau scenenya sudah berumur lebih dari 3 hari. <b>Tidak terdeteksi</b> berarti tidak ada genangan yang tertangkap pada pengamatan terakhirnya — <b>bukan</b> jaminan bebas banjir, terutama untuk genangan drainase perkotaan yang singkat. Di peta, genangan digambar sebagai <b>poligon mengikuti bentuk pikselnya</b> — bukan blok warna satu kecamatan dan bukan titik penanda.
+          <b>Cara membaca status.</b> <b>Kandidat genangan satelit</b> berarti GFM menemukan piksel air pada scene terakhir yang mengamati kecamatan itu, dengan likelihood dan ukuran klaster yang cukup. <b>Sinyal lemah</b> berarti pikselnya ada tetapi kecil, likelihood-nya rendah, atau scenenya sudah berumur lebih dari 3 hari. <b>Tidak terdeteksi</b> berarti tidak ada genangan yang tertangkap pada pengamatan terakhirnya, <b>bukan</b> jaminan bebas banjir, terutama untuk genangan drainase perkotaan yang singkat. Di peta, genangan digambar sebagai <b>poligon mengikuti bentuk pikselnya</b>, bukan blok warna satu kecamatan dan bukan titik penanda.
         </div>
         <div class="loc-note">
-          <b>Cakupan run ini:</b> 2.153 kecamatan di seluruh 6 provinsi Pulau Jawa. Pada run 2 Desember 2026, Banten dan Jawa Barat tidak lagi memiliki kecamatan berstatus Kandidat — seluruh kecamatan tergenangnya (66 di Banten, 107 di Jawa Barat) turun ke Sinyal lemah karena scene pengamatnya berumur lebih dari 3 hari, bukan karena genangannya hilang. Kandidat terluas di DI Yogyakarta tetap Galur, Kulon Progo seluas 6,58 ha, sedangkan dua kecamatan di Kepulauan Seribu (DKI Jakarta) hanya berstatus sinyal lemah dari scene 21 November 2026 yang sudah berumur 11 hari — perlakukan sebagai petunjuk awal, bukan temuan.
+          <b>Cakupan run ini:</b> 2.153 kecamatan di seluruh 6 provinsi Pulau Jawa. Pada run 2 Desember 2026, Banten dan Jawa Barat tidak lagi memiliki kecamatan berstatus Kandidat, seluruh kecamatan tergenangnya (66 di Banten, 107 di Jawa Barat) turun ke Sinyal lemah karena scene pengamatnya berumur lebih dari 3 hari, bukan karena genangannya hilang. Kandidat terluas di DI Yogyakarta tetap Galur, Kulon Progo seluas 6,58 ha, sedangkan dua kecamatan di Kepulauan Seribu (DKI Jakarta) hanya berstatus sinyal lemah dari scene 21 November 2026 yang sudah berumur 11 hari, perlakukan sebagai petunjuk awal, bukan temuan.
         </div>
       </div>
 
@@ -451,23 +439,22 @@
 <main class="below" id="daftarTeks">
   <section class="card2 listcard" aria-label="Daftar kecamatan kandidat genangan terluas">
     <h2>Kecamatan kandidat genangan terluas</h2>
-    <p class="sub">200 kecamatan berstatus Kandidat genangan satelit, diurutkan dari yang terluas. Daftar teks ini setara dengan peta: klik nama kecamatan atau tekan Enter saat namanya terfokus untuk membuka provinsinya, fokus ke petanya, dan membuka detailnya. Daftar seluruh kecamatan per provinsi — termasuk yang tidak terdeteksi dan belum teramati — muncul di panel kanan setelah provinsinya dipilih.</p>
+    <p class="sub">200 kecamatan berstatus Kandidat genangan satelit, diurutkan dari yang terluas. Daftar teks ini setara dengan peta: klik nama kecamatan atau tekan Enter saat namanya terfokus untuk membuka provinsinya, fokus ke petanya, dan membuka detailnya. Daftar seluruh kecamatan per provinsi, termasuk yang tidak terdeteksi dan belum teramati, muncul di panel kanan setelah provinsinya dipilih.</p>
     <ul class="kec-list" id="kecList"></ul>
   </section>
 
   <div class="panels">
     <section class="card2 panel warn" aria-label="Batas bukti">
-      <h2>Batas bukti — baca sebelum menyimpulkan</h2>
+      <h2>Batas bukti, baca sebelum menyimpulkan</h2>
       <p><strong>Deteksi satelit bukan bukti banjir di lapangan.</strong> Yang tampil di peta ini adalah piksel yang ditandai produk Copernicus GFM sebagai air pada scene terakhir. Piksel itu terbukti ada di produk GFM; apakah semuanya banjir sungguhan di lapangan adalah pertanyaan terpisah.</p>
       <ul>
-        <li><strong>Tambak dan rob:</strong> pesisir utara Jawa dipenuhi tambak dan rutin tergenang rob (pasang air laut). Sebagian piksel kandidat — terutama di pantura Jawa Tengah dan Jawa Timur — bisa saja air tambak atau genangan pasang, bukan banjir sungai.</li>
+        <li><strong>Tambak dan rob:</strong> pesisir utara Jawa dipenuhi tambak dan rutin tergenang rob (pasang air laut). Sebagian piksel kandidat, terutama di pantura Jawa Tengah dan Jawa Timur, bisa saja air tambak atau genangan pasang, bukan banjir sungai.</li>
         <li><strong>Banjir singkat bisa terlewat:</strong> banjir drainase perkotaan di Jalan Hayam Wuruk, Wonodri (Semarang Selatan) pada 24 November 2026 dilaporkan setinggi betis sampai lutut, tetapi <strong>tidak tertangkap satelit</strong> pada scene 29 November. Status "Tidak terdeteksi" tidak berarti tidak pernah banjir.</li>
-        <li><strong>Tiga tanggal yang berbeda — jangan dicampur:</strong> tiap kartu berita dan laporan memisahkan <strong>tanggal kejadian</strong> (kapan banjirnya terjadi, disebut di isi artikel), <strong>tanggal diterbitkan</strong> (kapan artikelnya terbit), dan <strong>tanggal scene satelit</strong> (kapan satelit terakhir mengamati kecamatan itu). Contoh di Tugu, Kota Semarang: banjir Sungai Plumbon terjadi 18 November 2026, laporannya terbit 19 November 2026, sedangkan poligon satelit di kelurahan yang sama berasal dari scene 29 November 2026. Laporan itu mendukung bahwa lokasinya rawan, bukan membuktikan genangan pada tanggal scene. Bila sebuah artikel <strong>tidak menyebut tanggal kejadian</strong>, kartunya ditandai “Kejadian tidak disebut di artikel” dan artikel itu tidak dipakai memvalidasi tanggal scene — tanggalnya tidak dikarang dari tanggal terbit.</li>
+        <li><strong>Tiga tanggal yang berbeda, jangan dicampur:</strong> tiap kartu berita dan laporan memisahkan <strong>tanggal kejadian</strong> (kapan banjirnya terjadi, disebut di isi artikel), <strong>tanggal diterbitkan</strong> (kapan artikelnya terbit), dan <strong>tanggal scene satelit</strong> (kapan satelit terakhir mengamati kecamatan itu). Contoh di Tugu, Kota Semarang: banjir Sungai Plumbon terjadi 18 November 2026, laporannya terbit 19 November 2026, sedangkan poligon satelit di kelurahan yang sama berasal dari scene 29 November 2026. Laporan itu mendukung bahwa lokasinya rawan, bukan membuktikan genangan pada tanggal scene. Bila sebuah artikel <strong>tidak menyebut tanggal kejadian</strong>, kartunya ditandai “Kejadian tidak disebut di artikel” dan artikel itu tidak dipakai memvalidasi tanggal scene, tanggalnya tidak dikarang dari tanggal terbit.</li>
         <li><strong>Likelihood adalah keyakinan model, bukan kepastian:</strong> tiap klaster membawa likelihood median GFM. Klaster kecil (di bawah 3 piksel), likelihood median di bawah 50%, atau scene berumur lebih dari 3 hari ditandai <strong>Sinyal lemah</strong>.</li>
-        <li><strong>Laporan tanpa klaster di desanya:</strong> tanggul jebol di Ciwuni (Kesugihan) dan Tritih Lor (Jeruklegi) dilaporkan Espos.id pada 1 Desember 2026, tetapi kedua desa itu <strong>tidak memiliki klaster satelit</strong> pada scene 28 November — kandidat satelit di kedua kecamatan itu berada di desa lain. Laporan dan satelit saling melengkapi, bukan saling membuktikan.</li>
-        <li><strong>Laporan yang tidak tertangkap satelit sama sekali:</strong> banjir 29 November 2026 di Pulosari dan Moga (Pemalang) serta banjir 28 November 2026 di Cimanggis dan Cilodong (Depok) dilaporkan berita, tetapi keempat kecamatan itu berstatus <strong>Tidak terdeteksi satelit</strong> dengan cakupan pengamatan 98–100% — genangan singkatnya hanya tercatat dari laporan, bukan dari satelit. Pola yang sama berulang pada laporan 1 Desember 2026: genangan di Andir (Bandung), Cilandak dan Jagakarsa (Jakarta Selatan), serta Blimbing, Klojen, dan Lowokwaru (Malang) juga berstatus Tidak terdeteksi satelit dengan cakupan 100%.</li>
-        <li><strong>Status bisa turun tanpa genangan berubah:</strong> pada run 2 Desember 2026 tidak ada scene baru, tetapi 159 kecamatan turun dari Kandidat ke Sinyal lemah hanya karena scene 28 November 2026 berumur 4 hari — melewati ambang kesegaran 3 hari. Luas dan jumlah klasternya tidak berubah sama sekali; yang berubah adalah kekuatan buktinya.</li>
-        <li><strong>Stasiun bukan feed langsung:</strong> angka stasiun Semarang di halaman ini adalah snapshot manual 2 Desember 2026 (bacaan 1 Des 21.37 WIB – 2 Des 01.30 WIB) dari situs resminya. Jangan pakai angka itu sebagai kondisi saat ini tanpa memeriksa situs sumbernya.</li>
+        <li><strong>Laporan tanpa klaster di desanya:</strong> tanggul jebol di Ciwuni (Kesugihan) dan Tritih Lor (Jeruklegi) dilaporkan Espos.id pada 1 Desember 2026, tetapi kedua desa itu <strong>tidak memiliki klaster satelit</strong> pada scene 28 November, kandidat satelit di kedua kecamatan itu berada di desa lain. Laporan dan satelit saling melengkapi, bukan saling membuktikan.</li>
+        <li><strong>Laporan yang tidak tertangkap satelit sama sekali:</strong> banjir 29 November 2026 di Pulosari dan Moga (Pemalang) serta banjir 28 November 2026 di Cimanggis dan Cilodong (Depok) dilaporkan berita, tetapi keempat kecamatan itu berstatus <strong>Tidak terdeteksi satelit</strong> dengan cakupan pengamatan 98–100%, genangan singkatnya hanya tercatat dari laporan, bukan dari satelit. Pola yang sama berulang pada laporan 1 Desember 2026: genangan di Andir (Bandung), Cilandak dan Jagakarsa (Jakarta Selatan), serta Blimbing, Klojen, dan Lowokwaru (Malang) juga berstatus Tidak terdeteksi satelit dengan cakupan 100%.</li>
+        <li><strong>Status bisa turun tanpa genangan berubah:</strong> pada run 2 Desember 2026 tidak ada scene baru, tetapi 159 kecamatan turun dari Kandidat ke Sinyal lemah hanya karena scene 28 November 2026 berumur 4 hari, melewati ambang kesegaran 3 hari. Luas dan jumlah klasternya tidak berubah sama sekali; yang berubah adalah kekuatan buktinya.</li>
       </ul>
     </section>
 
@@ -479,42 +466,23 @@
         <li><strong>51 scene</strong> GFM, terbaru <strong>30 November 2026 pukul 17.49 WIB</strong> (10.49 UTC). Run 2 Desember tidak membawa scene baru; scene 18 November keluar dari jendela 14 hari.</li>
         <li><strong>11.067 klaster</strong>: 2.478 Kandidat genangan dan 8.589 Sinyal lemah.</li>
         <li>Total kandidat genangan <strong>31.090,75 ha</strong> di <strong>504 kecamatan</strong> (200 kandidat + 304 sinyal lemah).</li>
-        <li>Terluas: <strong>Kedungreja, Cilacap 2.840,09 ha</strong> (likelihood median 82%, scene 28 November 2026) — kini berstatus Sinyal lemah karena scenenya berumur 4 hari.</li>
-        <li>Cakupan: <strong>2.153 kecamatan</strong> di seluruh 6 provinsi Pulau Jawa — Banten, DKI Jakarta (46 kecamatan), Jawa Barat, Jawa Tengah, DI Yogyakarta (78 kecamatan), dan Jawa Timur. DKI Jakarta dan DI Yogyakarta diproses dalam run pelengkap terpisah pada jendela yang sama.</li>
-      </ul>
-      <h3>Mekanisme stasiun (meniru Pantau Banjir Semarang)</h3>
-      <ul>
-        <li>Situs <a href="https://pantaubanjir.semarangkota.go.id/" target="_blank" rel="noopener">Pantau Banjir Kota Semarang</a> bertumpu pada stasiun tinggi muka air: status <strong>Aman/Siaga/Awas</strong> dari ambang tiap stasiun, perubahan terakhir, dan waktu baca. Halaman ini meniru mekanisme itu dan <strong>memisahkannya</strong> dari kandidat satelit.</li>
-        <li>Snapshot 7 stasiun Semarang (dibaca 2 Des 2026 pukul 01.32 WIB; bacaan stasiun 1 Des 21.37 WIB – 2 Des 01.30 WIB, semua Aman) tercatat sebagai kartu stasiun di panel kanan. Tidak ditemukan dokumentasi API publik di situs itu, jadi belum ada pembaruan otomatis.</li>
-        <li>Kandidat adapter berikutnya: <strong>FFWS BBWS Citarum</strong> (curah hujan, tinggi muka air, status peringatan untuk Wilayah Sungai Citarum) dan <strong>data terbuka BMKG</strong> (prakiraan cuaca — hanya prakiraan, bukan bukti genangan). Keduanya <strong>belum terhubung</strong>.</li>
-        <li>Wilayah tanpa adapter stasiun tampil sebagai <strong>belum terhubung feed stasiun</strong>, bukan Aman.</li>
+        <li>Terluas: <strong>Kedungreja, Cilacap 2.840,09 ha</strong> (likelihood median 82%, scene 28 November 2026), kini berstatus Sinyal lemah karena scenenya berumur 4 hari.</li>
+        <li>Cakupan: <strong>2.153 kecamatan</strong> di seluruh 6 provinsi Pulau Jawa, Banten, DKI Jakarta (46 kecamatan), Jawa Barat, Jawa Tengah, DI Yogyakarta (78 kecamatan), dan Jawa Timur. DKI Jakarta dan DI Yogyakarta diproses dalam run pelengkap terpisah pada jendela yang sama.</li>
       </ul>
       <h3>Sumber</h3>
       <ul>
-        <li>Copernicus Emergency Management Service — Global Flood Monitoring (GFM), via STAC EODC.</li>
-        <li>Batas kecamatan dan desa/kelurahan: COD-AB Indonesia (HDX) — 2.153 kecamatan dan 25.377 desa/kelurahan; batas desa/kelurahan tampil untuk setiap kecamatan yang difokuskan, digambar sebagai partisi yang menempel pas pada batas kecamatannya dan dimuat per kabupaten saat pertama dibutuhkan.</li>
-        <li>Stasiun: Pantau Banjir Kota Semarang / SiPantau (Pemkot Semarang — Diskominfo dan BPBD), snapshot 2 Desember 2026.</li>
-        <li>Berita validasi dikumpulkan lewat pencarian SearXNG; hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Pencarian ini <strong>berjalan terus</strong>: dijalankan ulang pada setiap run pembaruan — <strong>tiap ±6 jam</strong>, terakhir 2 Desember 2026 — dan mengambil artikel terbaru yang lolos verifikasi. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan — daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya — tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan run ini: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja — genangan terluas — belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid.</li>
+        <li>Copernicus Emergency Management Service, Global Flood Monitoring (GFM), via STAC EODC.</li>
+        <li>Batas kecamatan dan desa/kelurahan: COD-AB Indonesia (HDX), 2.153 kecamatan dan 25.377 desa/kelurahan; batas desa/kelurahan tampil untuk setiap kecamatan yang difokuskan, digambar sebagai partisi yang menempel pas pada batas kecamatannya dan dimuat per kabupaten saat pertama dibutuhkan.</li>
+        <li>Berita validasi dikumpulkan lewat pencarian SearXNG; hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Pencarian ini <strong>berjalan terus</strong>: dijalankan ulang pada setiap run pembaruan, <strong>tiap ±6 jam</strong>, terakhir 2 Desember 2026, dan mengambil artikel terbaru yang lolos verifikasi. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan run ini: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja, genangan terluas, belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid.</li>
       </ul>
     </section>
   </div>
 
   <footer>
-    <strong>Pantau Genangan Pulau Jawa</strong> — prototipe penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Peta dimuat per provinsi: tampilan awal hanya menggambar 6 provinsi, dan poligon kecamatan/genangan satu provinsi hanya diunduh dan digambar setelah provinsi itu diklik. Data satelit adalah snapshot run GFM per 2 Desember 2026 (jendela 19 November – 2 Desember 2026, 51 scene; ID scene tercatat di data run). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi. Angka stasiun adalah snapshot manual dari situs Pantau Banjir Kota Semarang per 2 Desember 2026 (bacaan 1 Des 21.37 WIB – 2 Des 01.30 WIB).
+    <strong>Pantau Genangan Pulau Jawa</strong>, prototipe penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Peta dimuat per provinsi: tampilan awal hanya menggambar 6 provinsi, dan poligon kecamatan serta genangan satu provinsi hanya diunduh dan digambar setelah provinsi itu diklik. Data satelit adalah snapshot run GFM per 2 Desember 2026 (jendela 19 November – 2 Desember 2026, 51 scene; ID scene tercatat di data run). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi.
   </footer>
 </main>
 
-<script>
-var STASIUN = [
-  {"nama":"Mangkang Kulon","sungai":"Kali Plumbon","tma":41,"siaga":200,"awas":250,"delta":1,"jendela":"1 jam","tgl":"2 Des 2026","baca":"01.30"},
-  {"nama":"Tlogosari","sungai":"Sungai Tenggang","tma":10,"siaga":110,"awas":150,"delta":null,"jendela":null,"tgl":"1 Des 2026","baca":"23.57"},
-  {"nama":"Jembatan BKT","sungai":"Jembatan BKT","tma":112,"siaga":215,"awas":300,"delta":null,"jendela":null,"tgl":"1 Des 2026","baca":"21.37"},
-  {"nama":"Rowosari","sungai":"DAS Babon","tma":130,"siaga":300,"awas":350,"delta":-1,"jendela":"1 jam","tgl":"2 Des 2026","baca":"01.30"},
-  {"nama":"Jabungan","sungai":"DAS Babon","tma":84,"siaga":200,"awas":300,"delta":null,"jendela":null,"tgl":"1 Des 2026","baca":"23.12"},
-  {"nama":"Tugu Soeharto","sungai":"Tugu Soeharto","tma":114,"siaga":300,"awas":500,"delta":5,"jendela":"54 menit","tgl":"2 Des 2026","baca":"01.29"},
-  {"nama":"Mangunharjo","sungai":"Mangunharjo","tma":31,"siaga":250,"awas":300,"delta":1,"jendela":"1 jam","tgl":"2 Des 2026","baca":"01.30"}
-];
-</script>
 <script>
 (function(){
 "use strict";
@@ -580,17 +548,17 @@ function kbActivate(elm,label,fn){
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function fmtHa(v){ return (v==null?0:v).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function fmtInt(v){ return (v==null?0:v).toLocaleString("id-ID"); }
-function fmtPct(v){ return (v==null?"—":v.toLocaleString("id-ID",{maximumFractionDigits:0})+"%"); }
+function fmtPct(v){ return (v==null?"-":v.toLocaleString("id-ID",{maximumFractionDigits:0})+"%"); }
 var BULAN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 function fmtScene(iso){
-  if(!iso) return "—";
+  if(!iso) return "-";
   var d=new Date(iso); if(isNaN(d)) return iso;
   var wib=new Date(d.getTime()+7*3600*1000);
   var hh=String(wib.getUTCHours()).padStart(2,"0"), mm=String(wib.getUTCMinutes()).padStart(2,"0");
   return wib.getUTCDate()+" "+BULAN[wib.getUTCMonth()]+" "+wib.getUTCFullYear()+" · "+hh+"."+mm+" WIB";
 }
 function fmtTgl(iso){
-  if(!iso) return "—";
+  if(!iso) return "-";
   var p=String(iso).split("-"); if(p.length<3) return iso;
   return parseInt(p[2],10)+" "+BULAN[parseInt(p[1],10)-1]+" "+p[0];
 }
@@ -604,7 +572,7 @@ function tglBeritaValid(iso){
 }
 /* ---------- Tiga tanggal yang selalu dipisah ----------
    1) Tanggal KEJADIAN: disebut di isi artikel (deskripsi/keterangan).
-      Tanggal ini tidak disimpan sebagai field di data run — ia dibaca
+      Tanggal ini tidak disimpan sebagai field di data run, ia dibaca
       dari teks artikel itu sendiri. Bila artikel tidak menyebutnya,
       hasilnya null, kartu ditandai apa adanya, dan artikel itu tidak
       dipakai memvalidasi tanggal scene.
@@ -686,8 +654,8 @@ function kecLainUntukUrl(url,currentKey){
    - URL yang sama tidak pernah tampil dua kali (dedupe per URL).
    - Artikel yang sudah menjadi titik Laporan lapangan dilipat ke kartu
      laporan itu (dihitung sebagai folded), bukan diulang sebagai berita.
-   - Artikel-artikel berbeda yang meliput kejadian yang sama — desa yang
-     disebut beririsan dan tanggal kejadiannya berimpit — digabung jadi
+   - Artikel-artikel berbeda yang meliput kejadian yang sama, desa yang
+     disebut beririsan dan tanggal kejadiannya berimpit, digabung jadi
      SATU kartu kejadian; selain artikel utama, sisanya tampil sebagai
      tautan "Sumber lain", bukan kartu terpisah. */
 function newsGroupsFor(kecKey){
@@ -759,15 +727,15 @@ function provOfKey(key){ var e=idxByKey[key]; return e?e.provinsi:null; }
 
 /* ---------- Status ---------- */
 var STATUS_FILL={
-  "Kandidat genangan satelit":"rgba(111,199,222,.42)",
-  "Sinyal lemah satelit":"rgba(168,184,186,.30)",
-  "Tidak terdeteksi satelit":"rgba(196,220,238,.13)",
-  "Belum teramati":"rgba(196,220,238,.06)"
+  "Kandidat genangan satelit":"rgba(31,127,168,.42)",
+  "Sinyal lemah satelit":"rgba(138,111,63,.26)",
+  "Tidak terdeteksi satelit":"rgba(95,103,101,.10)",
+  "Belum teramati":"rgba(95,103,101,.05)"
 };
 function badgeClass(st){
   if(st==="Kandidat genangan satelit") return "kand";
   if(st==="Sinyal lemah satelit"||st==="Sinyal lemah") return "lemah";
-  if(st==="Tidak terdeteksi satelit") return "aman";
+  if(st==="Tidak terdeteksi satelit") return "nihil";
   return "belum";
 }
 
@@ -822,7 +790,7 @@ function clearGroup(g){ while(g.firstChild) g.removeChild(g.firstChild); }
 var MAX_PROV_HA=22281.71;
 function provFill(ha){
   var a=0.17+0.49*Math.sqrt(Math.max(0,ha)/MAX_PROV_HA);
-  return "rgba(111,199,222,"+a.toFixed(3)+")";
+  return "rgba(31,127,168,"+a.toFixed(3)+")";
 }
 function buildProv(){
   PROV.features.forEach(function(f){
@@ -836,7 +804,7 @@ function buildProv(){
     path.addEventListener("mouseleave",hideTip);
     var b=geomBBox(f.geometry); f._bbox=b;
     /* Label ditaruh di tengah poligon terbesar (daratan utama), bukan di
-       tengah bbox seluruh geometri — bbox DKI/Jawa Timur tertarik jauh ke
+       tengah bbox seluruh geometri, bbox DKI/Jawa Timur tertarik jauh ke
        Kepulauan Seribu / pulau-pulau timur sehingga labelnya jatuh di laut. */
     var lb=largestPolyBBox(f.geometry);
     var cx=(lb.x0+lb.x1)/2, cy=(lb.y0+lb.y1)/2;
@@ -906,27 +874,27 @@ function sizeDesaLabels(){
   for(var i=0;i<labels.length;i++) labels[i].setAttribute("font-size",fs.toFixed(2));
 }
 
-/* ---------- Penanda laporan: pin lokasi biru-abu yang tenang dengan
-   titik terang di kepalanya — menggantikan ubin belah ketupat lama.
+/* ---------- Penanda laporan: pin lokasi rust yang tenang dengan
+   titik terang di kepalanya, menggantikan ubin belah ketupat lama.
    Pin digambar dalam koordinat lokal dengan ujung runcing tepat di
    titik laporan (0,0) dan kepala di atasnya.
    Ukurannya DINAMIS BERTINGKAT menurut lebar pandang: ukuran target di
-   layar (px) diinterpolasi halus terhadap log(view.w) — tampilan luas
-   se-Jawa ±26px, provinsi ±20px, fokus kecamatan ±18px — lalu
+   layar (px) diinterpolasi halus terhadap log(view.w), tampilan luas
+   se-Jawa ±26px, provinsi ±20px, fokus kecamatan ±18px, lalu
    dikonversi ke satuan data lewat lebar elemen peta. Jadi makin dalam
    zoom, pin makin kecil di layar dan tidak lagi menutupi poligon
    kecamatan/desa; di tampilan luas pin sedikit lebih besar agar tetap
    terbaca. Ada LANTAI MINIMUM layar: setara fokus desa dan zoom lebih
-   dalam, tinggi pin tidak pernah turun di bawah 16px agar tetap
+   dalam, tinggi pin tidak pernah turun di bawah 22px agar tetap
    terbaca. Area klik adalah lingkaran tak terlihat di sekeliling
    kepala pin yang radiusnya disesuaikan tiap skala agar diameternya
-   di layar selalu ±34px (tidak pernah di bawah ±32px), supaya target
+   di layar selalu ±40px (tidak pernah di bawah ±36px), supaya target
    sentuh tetap nyaman walau pinnya mengecil. ---------- */
 var LAP_PIN_H=16.5; /* tinggi pin lokal: kepala y −16,5 … ujung 0 */
-var LAP_MIN_PX=16; /* lantai minimum tinggi pin di layar (px) */
-var LAP_HIT_PX=34; /* diameter area klik tak terlihat di layar (px) */
+var LAP_MIN_PX=22; /* lantai minimum tinggi pin di layar (px) */
+var LAP_HIT_PX=40; /* diameter area klik tak terlihat di layar (px) */
 function lapTargetPx(){
-  var anchors=[[1000,26],[400,23],[150,20],[60,18],[25,16.5],[10,16],[4,16]];
+  var anchors=[[1000,30],[400,27],[150,25],[60,23],[25,22],[10,22],[4,22]];
   var w=view.w, out;
   if(w>=anchors[0][0]) out=anchors[0][1];
   else{
@@ -1015,17 +983,17 @@ function showTipKec(ev,f){
 }
 function showTipGen(ev,f){
   var p=f.properties;
-  showTip("<div class='t-name'>Klaster genangan — "+esc(p.desa||"—")+"</div>"+
+  showTip("<div class='t-name'>Klaster genangan, "+esc(p.desa||"-")+"</div>"+
     "<div class='t-loc'>Kec. "+esc(p.kecamatan)+" · "+esc(p.kabupaten)+"</div>"+
     "<div class='t-grid'><span>Luas</span><b>"+fmtHa(p.luas_ha)+" ha</b>"+
     "<span>Piksel</span><b>"+fmtInt(p.piksel)+"</b>"+
-    "<span>Likelihood median</span><b>"+(p.likelihood_median==null?"—":p.likelihood_median+"%")+"</b>"+
+    "<span>Likelihood median</span><b>"+(p.likelihood_median==null?"-":p.likelihood_median+"%")+"</b>"+
     "<span>Tingkat bukti</span><b>"+esc(p.tingkat_bukti)+"</b>"+
     "<span>Scene</span><b>"+fmtScene(p.scene)+"</b></div>",ev);
 }
 function showTipLap(ev,f){
   var p=f.properties;
-  showTip("<div class='t-name'>Laporan banjir — "+esc(p.desa)+"</div>"+
+  showTip("<div class='t-name'>Laporan banjir, "+esc(p.desa)+"</div>"+
     "<div class='t-loc'>Kec. "+esc(p.kecamatan)+" · "+esc(p.kabupaten)+"</div>"+
     "<div class='t-grid'><span>Diterbitkan</span><b>"+fmtTgl(p.tanggal)+"</b>"+
     "<span>Sumber</span><b>"+esc(p.sumber)+"</b>"+
@@ -1042,20 +1010,23 @@ function layerVisible(){
 function applyLayer(){
   var v=layerVisible();
   var overview=!activeProv;
-  /* Pewarnaan provinsi: choropleth hanya pada mode satelit/keduanya */
+  /* Choropleth provinsi tetap tampil di semua layer saat tampilan awal,
+     supaya konteks genangan satelit tidak hilang ketika mode laporan dipilih.
+     Saat satu provinsi dibuka, warnanya jadi latar netral karena status
+     dipindahkan ke poligon kecamatan. */
   if(PROV) PROV.features.forEach(function(f){
-    f._path.setAttribute("fill",(v.sat&&overview)?f._fill:"rgba(205,226,240,.08)");
+    f._path.setAttribute("fill",overview?f._fill:"rgba(95,103,101,.09)");
   });
   gGen.style.display=(!overview&&v.sat)?"":"none";
   gGenLemah.style.display=(!overview&&v.sat&&focusedKey)?"":"none";
   gLap.style.display=v.lap?"":"none";
   document.getElementById("lgTitle").textContent=
-    overview?"Pulau Jawa — pilih provinsi":
-    layer==="satelit"?"Data satelit — pengamatan terakhir":
-    layer==="laporan"?"Laporan banjir — berita terverifikasi":"Data satelit + laporan banjir";
+    overview?"Pulau Jawa, pilih provinsi":
+    layer==="satelit"?"Data satelit, pengamatan terakhir":
+    layer==="laporan"?"Laporan banjir, berita terverifikasi":"Data satelit + laporan banjir";
   document.querySelectorAll("[data-lg]").forEach(function(n){
     var k=n.getAttribute("data-lg");
-    var show=(k==="prov"&&overview&&v.sat)||(k==="sat"&&!overview&&v.sat)||(k==="lap"&&v.lap);
+    var show=(k==="prov"&&overview)||(k==="sat"&&!overview&&v.sat)||(k==="lap"&&v.lap);
     n.classList.toggle("hidden",!show);
   });
   document.querySelectorAll("[data-note]").forEach(function(n){
@@ -1121,7 +1092,7 @@ function teardownProvince(){
 }
 function updateCountChip(){
   if(!activeProv){
-    countChip.innerHTML="<b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b> — klik provinsi untuk membuka poligonnya";
+    countChip.innerHTML="<b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b>, klik provinsi untuk membuka poligonnya";
     return;
   }
   var p=provFeatByName[activeProv].properties;
@@ -1287,7 +1258,7 @@ map.addEventListener("pointerdown",function(ev){
   /* JANGAN setPointerCapture di sini: capture yang dipasang sejak
      pointerdown menargetkan ulang event click ke elemen <svg> itu
      sendiri, sehingga klik pada path provinsi/kecamatan/genangan tidak
-     pernah sampai ke handler klik path — peta terlihat "tidak bisa
+     pernah sampai ke handler klik path, peta terlihat "tidak bisa
      dipencet". Capture baru dipasang setelah pointer terbukti bergerak
      (drag sungguhan), saat klik memang harus ditekan. */
   drag={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y,moved:false,id:ev.pointerId};
@@ -1392,7 +1363,7 @@ function renderPrio(){
   top.forEach(function(e,i){
     var b=document.createElement("button"); b.type="button"; b.className="prio";
     b.innerHTML="<span class='rank'>"+(i+1)+"</span><span class='who'><span class='nm'>"+esc(e.kecamatan)+"</span><br/><span class='lc'>"+esc(e.kabupaten)+" · "+esc(e.provinsi)+"</span></span>"+
-      "<span class='rt'><span class='ha'>"+fmtHa(e.luas_tergenang_ha)+" ha</span><br/><span class='lb'>likelihood "+(e.likelihood_median==null?"—":e.likelihood_median+"%")+"</span></span>";
+      "<span class='rt'><span class='ha'>"+fmtHa(e.luas_tergenang_ha)+" ha</span><br/><span class='lb'>likelihood "+(e.likelihood_median==null?"-":e.likelihood_median+"%")+"</span></span>";
     b.addEventListener("click",function(){ openProvince(e.provinsi,{focusKey:keyKec(e),scroll:true}); });
     box.appendChild(b);
   });
@@ -1416,29 +1387,9 @@ function renderLapList(){
     g.points.forEach(function(f){ if(kecNames.indexOf(f.properties.kecamatan)<0) kecNames.push(f.properties.kecamatan); });
     var b=document.createElement("button"); b.type="button"; b.className="prio";
     b.innerHTML="<span class='who'><span class='nm'>"+esc(desaList)+"</span><br/><span class='lc'>Kec. "+esc(kecNames.join(", "))+" · "+esc(p.kabupaten)+"</span></span>"+
-      "<span class='rt'><span class='ha' style='color:#a8c4de'>"+fmtTgl(p.tanggal)+"</span><br/><span class='lb'>"+esc(p.sumber)+(g.points.length>1?" · "+g.points.length+" titik, 1 artikel":"")+"</span></span>";
+      "<span class='rt'><span class='ha' style='color:var(--lapor-tx)'>"+fmtTgl(p.tanggal)+"</span><br/><span class='lb'>"+esc(p.sumber)+(g.points.length>1?" · "+g.points.length+" titik, 1 artikel":"")+"</span></span>";
     b.addEventListener("click",function(){ selectLap(g.first,true); });
     box.appendChild(b);
-  });
-}
-function renderStBanner(){
-  var n={"Awas":0,"Siaga":0,"Aman":0};
-  STASIUN.forEach(function(s){ n[s.tma>=s.awas?"Awas":(s.tma>=s.siaga?"Siaga":"Aman")]++; });
-  var ageH=(Date.now()-new Date("2026-12-02T01:30:00+07:00").getTime())/3600000;
-  var stale=ageH>1?"<span class='stale'>Peringatan data basi: bacaan snapshot ini berumur ±"+Math.floor(ageH)+" jam — bukan kondisi saat ini; periksa situs resmi untuk status terbaru.</span>":"";
-  document.getElementById("stBanner").innerHTML="<b>"+n.Awas+" Awas · "+n.Siaga+" Siaga · "+n.Aman+" Aman</b> — hitungan status "+STASIUN.length+" stasiun Kota Semarang, dibaca 1–2 Des 2026 pukul 21.37–01.30 WIB. Hitungan ini <b>terpisah</b> dari hitungan kecamatan kandidat satelit di atas dan waktu pembaruannya sendiri."+stale;
-}
-function renderStasiun(){
-  var box=document.getElementById("stList"); box.innerHTML="";
-  STASIUN.forEach(function(s){
-    var status=s.tma>=s.awas?"Awas":(s.tma>=s.siaga?"Siaga":"Aman");
-    var cls=status.toLowerCase();
-    var delta=s.delta==null?"perubahan tidak tercatat pada snapshot ini":(s.delta>0?"▲ +"+s.delta:s.delta<0?"▼ "+s.delta:"— 0")+" cm / "+esc(s.jendela);
-    var d=document.createElement("div"); d.className="st-card";
-    d.innerHTML="<div class='st-top'><span class='st-nm'>"+esc(s.nama)+"</span><span class='st-sg'>"+esc(s.sungai)+"</span><span class='pill "+cls+"'>"+status+"</span></div>"+
-      "<div class='st-nums'><span class='st-tma'>"+s.tma+" <small>cm</small></span><span class='st-delta'>"+delta+"</span></div>"+
-      "<div class='st-meta'>Ambang Siaga <b>"+s.siaga+" cm</b> · Awas <b>"+s.awas+" cm</b> · dibaca "+esc(s.tgl)+" pukul <b>"+s.baca+" WIB</b> (snapshot)</div>";
-    box.appendChild(d);
   });
 }
 function renderKecList(){
@@ -1448,8 +1399,8 @@ function renderKecList(){
   items.forEach(function(e){
     var li=document.createElement("li");
     var b=document.createElement("button"); b.type="button";
-    b.innerHTML="<span class='dot' style='background:rgba(111,199,222,.65)'></span><span><span class='nm'>"+esc(e.kecamatan)+"</span><br/><span class='kb'>"+esc(e.kabupaten)+" · "+esc(e.provinsi)+"</span></span>"+
-      "<span class='rt'><b>"+fmtHa(e.luas_tergenang_ha)+" ha</b><br/>likelihood "+(e.likelihood_median==null?"—":e.likelihood_median+"%")+"</span>";
+    b.innerHTML="<span class='dot' style='background:var(--kand)'></span><span><span class='nm'>"+esc(e.kecamatan)+"</span><br/><span class='kb'>"+esc(e.kabupaten)+" · "+esc(e.provinsi)+"</span></span>"+
+      "<span class='rt'><b>"+fmtHa(e.luas_tergenang_ha)+" ha</b><br/>likelihood "+(e.likelihood_median==null?"-":e.likelihood_median+"%")+"</span>";
     b.addEventListener("click",function(){
       openProvince(e.provinsi,{focusKey:keyKec(e),scroll:false});
       document.getElementById("mapwrap").scrollIntoView({behavior:"smooth"});
@@ -1479,27 +1430,27 @@ function showProvDetail(name){
     "<tr><th>Total luas genangan (piksel GFM)</th><td>"+fmtHa(p.luas_kandidat_ha)+" ha</td></tr>"+
     "<tr><th>Klaster genangan</th><td>"+fmtInt(p.jumlah_klaster)+" ("+fmtInt(nKandGen)+" kandidat · "+fmtInt(p.jumlah_klaster-nKandGen)+" sinyal lemah)</td></tr>"+
     "</table>"+
-    "<div class='verdict'><strong>Cara menelusuri provinsi ini.</strong> Klik poligon kecamatan di peta untuk fokus, melihat batas desa/kelurahannya, dan membuka detail statusnya. Klik poligon genangan teal untuk detail klaster (desa, luas, likelihood, scene). Klaster sinyal lemah baru digambar setelah kecamatan difokuskan."+
-    ((p.kecamatan_kandidat===0&&p.jumlah_klaster>0)?" <strong>Catatan "+esc(name)+":</strong> seluruh "+fmtInt(p.jumlah_klaster)+" klasternya kini berstatus sinyal lemah — sebagian besar karena scene pengamatnya berumur lebih dari 3 hari — jadi tidak ada poligon kandidat yang digambar sebelum kecamatan diklik; warna kecamatan di peta menunjukkan status sinyal lemahnya.":"")+
+    "<div class='verdict'><strong>Cara menelusuri provinsi ini.</strong> Klik poligon kecamatan di peta untuk fokus, melihat batas desa/kelurahannya, dan membuka detail statusnya. Klik poligon genangan biru air untuk detail klaster (desa, luas, likelihood, scene). Klaster sinyal lemah baru digambar setelah kecamatan difokuskan."+
+    ((p.kecamatan_kandidat===0&&p.jumlah_klaster>0)?" <strong>Catatan "+esc(name)+":</strong> seluruh "+fmtInt(p.jumlah_klaster)+" klasternya kini berstatus sinyal lemah, sebagian besar karena scene pengamatnya berumur lebih dari 3 hari, jadi tidak ada poligon kandidat yang digambar sebelum kecamatan diklik; warna kecamatan di peta menunjukkan status sinyal lemahnya.":"")+
     "</div></div>";
   if(top.length){
     html+="<h3 class='section-title'>Genangan terluas di "+esc(name)+"</h3><div class='prio-list'>"+
       top.map(function(f,i){
         var fp=f.properties;
         return "<button type='button' class='prio' data-kec='"+esc(keyKec(fp))+"'><span class='rank'>"+(i+1)+"</span><span class='who'><span class='nm'>"+esc(fp.kecamatan)+"</span><br/><span class='lc'>"+esc(fp.kabupaten)+" · "+esc(fp.status_banjir)+"</span></span>"+
-          "<span class='rt'><span class='ha'>"+fmtHa(fp.luas_tergenang_ha)+" ha</span><br/><span class='lb'>likelihood "+(fp.likelihood_median==null?"—":fp.likelihood_median+"%")+"</span></span></button>";
+          "<span class='rt'><span class='ha'>"+fmtHa(fp.luas_tergenang_ha)+" ha</span><br/><span class='lb'>likelihood "+(fp.likelihood_median==null?"-":fp.likelihood_median+"%")+"</span></span></button>";
       }).join("")+"</div>";
   } else {
     html+="<div class='note' style='margin-top:14px'>Tidak ada kecamatan dengan piksel genangan di provinsi ini pada pengamatan terakhir.</div>";
   }
   var allKec=kecList.slice().sort(function(a,b){ return (b.properties.luas_tergenang_ha-a.properties.luas_tergenang_ha)||a.properties.kecamatan.localeCompare(b.properties.kecamatan); });
-  html+="<h3 class='section-title'>Semua kecamatan di "+esc(name)+" — daftar teks</h3>"+
+  html+="<h3 class='section-title'>Semua kecamatan di "+esc(name)+", daftar teks</h3>"+
     "<p class='titik-note' style='margin:0 2px 8px'>Daftar ini setara penuh dengan poligon di peta: seluruh "+fmtInt(allKec.length)+" kecamatan provinsi ini, termasuk yang tidak terdeteksi dan belum teramati, dengan status selalu ditulis sebagai teks. Klik namanya atau tekan Enter saat terfokus untuk fokus ke petanya dan membuka detailnya.</p>"+
     "<div class='prio-list a11y-scroll'>"+
     allKec.map(function(f){
       var fp=f.properties;
       return "<button type='button' class='prio' data-kec='"+esc(keyKec(fp))+"'><span class='who'><span class='nm'>"+esc(fp.kecamatan)+"</span><br/><span class='lc'>"+esc(fp.kabupaten)+" · "+esc(fp.status_banjir)+"</span></span>"+
-        "<span class='rt'><span class='ha'>"+(fp.luas_tergenang_ha>0?fmtHa(fp.luas_tergenang_ha)+" ha":"—")+"</span><br/><span class='lb'>"+(fp.likelihood_median==null?"likelihood —":"likelihood "+fp.likelihood_median+"%")+"</span></span></button>";
+        "<span class='rt'><span class='ha'>"+(fp.luas_tergenang_ha>0?fmtHa(fp.luas_tergenang_ha)+" ha":"-")+"</span><br/><span class='lb'>"+(fp.likelihood_median==null?"likelihood -":"likelihood "+fp.likelihood_median+"%")+"</span></span></button>";
     }).join("")+"</div>";
   if(laps.length){
     var lapG=[], lapGS={};
@@ -1515,7 +1466,7 @@ function showProvDetail(name){
         var lp=g.first.properties;
         var desaList=g.points.map(function(l){ return l.properties.desa; }).join(", ");
         return "<button type='button' class='prio' data-lap='"+g.first._i+"'><span class='who'><span class='nm'>"+esc(desaList)+"</span><br/><span class='lc'>Kec. "+esc(lp.kecamatan)+" · "+esc(lp.kabupaten)+"</span></span>"+
-          "<span class='rt'><span class='ha' style='color:#a8c4de'>"+fmtTgl(lp.tanggal)+"</span><br/><span class='lb'>"+esc(lp.sumber)+(g.points.length>1?" · "+g.points.length+" titik, 1 artikel":"")+"</span></span></button>";
+          "<span class='rt'><span class='ha' style='color:var(--lapor-tx)'>"+fmtTgl(lp.tanggal)+"</span><br/><span class='lb'>"+esc(lp.sumber)+(g.points.length>1?" · "+g.points.length+" titik, 1 artikel":"")+"</span></span></button>";
       }).join("")+"</div>"+
       "<p class='titik-note'>Daftar digabung per artikel: satu artikel yang memetakan beberapa desa tampil satu kali. Penanda laporannya tampil di peta pada mode Laporan banjir / Keduanya.</p>";
   }
@@ -1537,17 +1488,17 @@ function showProvDetail(name){
 function newsDatesHTML(ev,pubIso,sceneIso){
   var evTxt=ev?fmtRentang(ev):null;
   return "<div class='news-dates'>"+
-    "<span>Tanggal kejadian</span><b"+(evTxt?"":" class='nd-none'")+">"+(evTxt?evTxt+" (disebut di isi artikel)":"Tidak disebut di artikel — tidak dipakai memvalidasi tanggal scene")+"</b>"+
+    "<span>Tanggal kejadian</span><b"+(evTxt?"":" class='nd-none'")+">"+(evTxt?evTxt+" (disebut di isi artikel)":"Tidak disebut di artikel, tidak dipakai memvalidasi tanggal scene")+"</b>"+
     "<span>Diterbitkan</span><b>"+(tglBeritaValid(pubIso)?fmtTgl(pubIso):"Tanggal terbit tidak tercantum di sumber")+"</b>"+
-    "<span>Scene satelit kecamatan</span><b>"+(sceneIso?fmtScene(sceneIso):"—")+"</b>"+
+    "<span>Scene satelit kecamatan</span><b>"+(sceneIso?fmtScene(sceneIso):"-")+"</b>"+
     "</div>";
 }
 function newsHTML(kecKey,sceneIso){
   var res=newsGroupsFor(kecKey);
-  if(!res.total) return "<div class='news-none'>Tidak ada berita kejadian spesifik untuk kecamatan ini pada pencarian terakhir (2 Desember 2026). Bagian ini memang dikosongkan — tidak diisi berita dari kecamatan lain atau berita umum — karena hanya artikel yang menyebut kecamatan ini yang ditampilkan. Bila nanti ada artikel kejadian baru yang terverifikasi untuk kecamatan ini, artikel itu muncul di sini pada run pembaruan berikutnya.</div>";
+  if(!res.total) return "<div class='news-none'>Tidak ada berita kejadian spesifik untuk kecamatan ini pada pencarian terakhir (2 Desember 2026). Bagian ini memang dikosongkan, tidak diisi berita dari kecamatan lain atau berita umum, karena hanya artikel yang menyebut kecamatan ini yang ditampilkan. Bila nanti ada artikel kejadian baru yang terverifikasi untuk kecamatan ini, artikel itu muncul di sini pada run pembaruan berikutnya.</div>";
   var html="";
   if(res.groups.length){
-    html+="<p class='titik-note' style='margin:0 2px 10px'>"+res.artikel+" artikel ditampilkan sebagai <b style='color:var(--muted)'>"+res.groups.length+" kartu kejadian</b>: liputan media yang berbeda atas kejadian yang sama digabung ke satu kartu — artikel selain sumber utama ada di tautan “Sumber lain” pada kartu itu, bukan kartu terpisah.</p>";
+    html+="<p class='titik-note' style='margin:0 2px 10px'>"+res.artikel+" artikel ditampilkan sebagai <b style='color:var(--muted)'>"+res.groups.length+" kartu kejadian</b>: liputan media yang berbeda atas kejadian yang sama digabung ke satu kartu, artikel selain sumber utama ada di tautan “Sumber lain” pada kartu itu, bukan kartu terpisah.</p>";
     html+=res.groups.map(function(g){
       var n=g.primary.n;
       var lok=g.lokasi.map(function(l){ return esc(l.desa)+" ("+esc(l.hubungan_titik_satelit)+")"; }).join("; ");
@@ -1560,10 +1511,10 @@ function newsHTML(kecKey,sceneIso){
           }).join(" · ")+"</div>"
         :"";
       var lain=g.kecLain.length
-        ?"<div class='news-meta'>Artikel pada kartu ini juga mencakup kecamatan lain: "+g.kecLain.map(esc).join(", ")+" — itu artikel yang sama, bukan berita yang berbeda.</div>"
+        ?"<div class='news-meta'>Artikel pada kartu ini juga mencakup kecamatan lain: "+g.kecLain.map(esc).join(", ")+", itu artikel yang sama, bukan berita yang berbeda.</div>"
         :"";
       return "<article class='news-card'><div class='news-body'>"+
-        "<div class='news-top'><div class='news-ket'>Berita terkait — satu kejadian"+(g.members.length>1?", diliput "+g.members.length+" sumber":"")+"</div>"+evChip+"</div>"+
+        "<div class='news-top'><div class='news-ket'>Berita terkait, satu kejadian"+(g.members.length>1?", diliput "+g.members.length+" sumber":"")+"</div>"+evChip+"</div>"+
         "<h4><a href='"+esc(n.url)+"' target='_blank' rel='noopener'>"+esc(n.judul)+"</a></h4>"+
         newsDatesHTML(g.ev,n.tanggal,sceneIso)+
         "<p>"+esc(n.deskripsi)+"</p>"+
@@ -1573,10 +1524,10 @@ function newsHTML(kecKey,sceneIso){
         "</div></article>";
     }).join("");
   } else {
-    html+="<div class='news-none'>Semua artikel berita untuk kecamatan ini sudah tampil sebagai kartu Laporan lapangan di atas — artikelnya sama, jadi tidak diulang sebagai kartu berita.</div>";
+    html+="<div class='news-none'>Semua artikel berita untuk kecamatan ini sudah tampil sebagai kartu Laporan lapangan di atas, artikelnya sama, jadi tidak diulang sebagai kartu berita.</div>";
   }
   if(res.folded){
-    html+="<p class='titik-note'>"+res.folded+" artikel untuk kecamatan ini tidak diulang di sini karena sudah tampil sebagai kartu <b style='color:var(--muted)'>Laporan lapangan</b> di atas — artikelnya sama, titik laporannya yang terpetakan.</p>";
+    html+="<p class='titik-note'>"+res.folded+" artikel untuk kecamatan ini tidak diulang di sini karena sudah tampil sebagai kartu <b style='color:var(--muted)'>Laporan lapangan</b> di atas, artikelnya sama, titik laporannya yang terpetakan.</p>";
   }
   return html;
 }
@@ -1599,21 +1550,21 @@ function showKecDetail(f){
     "<tr><th>Piksel genangan</th><td>"+fmtInt(p.piksel_banjir)+"</td></tr>"+
     "<tr><th>Klaster genangan</th><td>"+gens.length+" ("+nKand+" kandidat · "+nLemah+" sinyal lemah)</td></tr>"+
     "<tr><th>Desa/kelurahan dengan klaster</th><td>"+Object.keys(desaSet).length+"</td></tr>"+
-    "<tr><th>Likelihood median</th><td>"+(p.likelihood_median==null?"—":p.likelihood_median+"%")+"</td></tr>"+
+    "<tr><th>Likelihood median</th><td>"+(p.likelihood_median==null?"-":p.likelihood_median+"%")+"</td></tr>"+
     "<tr><th>Scene terakhir pengamat</th><td class='txt'>"+fmtScene(p.scene_banjir)+"</td></tr>"+
-    "<tr><th>Umur scene</th><td>"+(p.umur_scene_hari==null?"—":p.umur_scene_hari+" hari")+"</td></tr>"+
+    "<tr><th>Umur scene</th><td>"+(p.umur_scene_hari==null?"-":p.umur_scene_hari+" hari")+"</td></tr>"+
     "<tr><th>Cakupan pengamatan</th><td>"+fmtPct(p.cakupan_pct)+"</td></tr>"+
     "</table>"+
     "<div class='verdict'>"+verdictKec(p,gens)+"</div></div>";
   if(topGens.length){
-    html+="<h3 class='section-title'>Klaster genangan — daftar teks, klik atau Enter untuk detail</h3><div class='klaster-list a11y-scroll'>"+
+    html+="<h3 class='section-title'>Klaster genangan, daftar teks, klik atau Enter untuk detail</h3><div class='klaster-list a11y-scroll'>"+
       topGens.map(function(g){
         var gp=g.properties;
         return "<button type='button' class='klaster-row' data-gen='"+g._i+"'><span class='ksw"+(isLemahGen(g)?" lemah":"")+"'></span>"+
-          "<span class='kdesa'>"+esc(gp.desa||"—")+"</span><span class='kha'>"+fmtHa(gp.luas_ha)+" ha</span>"+
-          "<span class='ksc'>likelihood "+(gp.likelihood_median==null?"—":gp.likelihood_median+"%")+"<br/>"+esc(gp.tingkat_bukti)+"</span></button>";
+          "<span class='kdesa'>"+esc(gp.desa||"-")+"</span><span class='kha'>"+fmtHa(gp.luas_ha)+" ha</span>"+
+          "<span class='ksc'>likelihood "+(gp.likelihood_median==null?"-":gp.likelihood_median+"%")+"<br/>"+esc(gp.tingkat_bukti)+"</span></button>";
       }).join("")+"</div>"+
-      "<p class='titik-note'>Seluruh "+gens.length+" klaster kecamatan ini tercantum pada daftar di atas — daftar ini setara dengan poligon genangan di peta dan tiap barisnya dapat dibuka dengan papan ketik.</p>"+
+      "<p class='titik-note'>Seluruh "+gens.length+" klaster kecamatan ini tercantum pada daftar di atas, daftar ini setara dengan poligon genangan di peta dan tiap barisnya dapat dibuka dengan papan ketik.</p>"+
       "<div id='desaListSlot'></div><div id='desaSlot'></div>";
   } else {
     html+="<div id='desaListSlot'></div><div id='desaSlot'></div>";
@@ -1635,7 +1586,7 @@ function showKecDetail(f){
       var lp=g.first.properties;
       var evLap=eventOf(beritaItemByUrl(key,lp.url))||eventOf(lp);
       var desaList=g.points.map(function(l){ return esc(l.properties.desa); }).join(", ");
-      return "<div class='news-card'><div class='news-body'><div class='news-ket' style='color:#a8c4de'>Laporan lapangan"+(g.points.length>1?" — "+g.points.length+" titik dari artikel yang sama":"")+"</div>"+
+      return "<div class='news-card'><div class='news-body'><div class='news-ket' style='color:var(--lapor-tx)'>Laporan lapangan"+(g.points.length>1?", "+g.points.length+" titik dari artikel yang sama":"")+"</div>"+
         "<h4><a href='"+esc(lp.url)+"' target='_blank' rel='noopener'>"+esc(lp.judul)+"</a></h4>"+
         newsDatesHTML(evLap,lp.tanggal,p.scene_banjir)+
         "<p>"+esc(lp.keterangan)+"</p>"+
@@ -1644,7 +1595,7 @@ function showKecDetail(f){
     }).join("");
   }
   html+="<h3 class='section-title'>Berita terkait</h3>"+
-    "<p class='titik-note' style='margin:0 2px 10px'>Pencarian berita <b style='color:var(--muted)'>berjalan terus</b>: dicari ulang lewat SearXNG pada setiap run pembaruan — <b style='color:var(--muted)'>tiap ±6 jam</b>, terakhir <b style='color:var(--muted)'>2 Desember 2026</b> — dan hanya artikel kejadian <b style='color:var(--muted)'>baru</b> yang terverifikasi yang ditambahkan; liputan ulang media atas kejadian lama tidak dimasukkan lagi sebagai kartu baru, melainkan digabung ke kartu kejadiannya. Banjir yang diberitakan adalah <b style='color:var(--muted)'>kejadian yang sudah berlalu</b>, bukan kondisi saat ini. Karena itu tiap kartu memisahkan <b style='color:var(--muted)'>tiga tanggal</b>: tanggal <b style='color:var(--muted)'>kejadian</b> (disebut di isi artikel), tanggal <b style='color:var(--muted)'>diterbitkan</b>, dan tanggal <b style='color:var(--muted)'>scene satelit</b> kecamatan ini. Bila artikel tidak menyebut tanggal kejadian, kartunya ditandai <b style='color:var(--muted)'>“Kejadian tidak disebut di artikel”</b> dan tanggal itu tidak dipakai memvalidasi scene.</p>"+
+    "<p class='titik-note' style='margin:0 2px 10px'>Pencarian berita <b style='color:var(--muted)'>berjalan terus</b>: dicari ulang lewat SearXNG pada setiap run pembaruan, <b style='color:var(--muted)'>tiap ±6 jam</b>, terakhir <b style='color:var(--muted)'>2 Desember 2026</b>, dan hanya artikel kejadian <b style='color:var(--muted)'>baru</b> yang terverifikasi yang ditambahkan; liputan ulang media atas kejadian lama tidak dimasukkan lagi sebagai kartu baru, melainkan digabung ke kartu kejadiannya. Banjir yang diberitakan adalah <b style='color:var(--muted)'>kejadian yang sudah berlalu</b>, bukan kondisi saat ini. Karena itu tiap kartu memisahkan <b style='color:var(--muted)'>tiga tanggal</b>: tanggal <b style='color:var(--muted)'>kejadian</b> (disebut di isi artikel), tanggal <b style='color:var(--muted)'>diterbitkan</b>, dan tanggal <b style='color:var(--muted)'>scene satelit</b> kecamatan ini. Bila artikel tidak menyebut tanggal kejadian, kartunya ditandai <b style='color:var(--muted)'>“Kejadian tidak disebut di artikel”</b> dan tanggal itu tidak dipakai memvalidasi scene.</p>"+
     newsHTML(key,p.scene_banjir);
   showDetail(html);
   document.getElementById("dtBack").addEventListener("click",unfocusKec);
@@ -1658,12 +1609,12 @@ function showKecDetail(f){
 }
 function verdictKec(p,gens){
   if(p.status_banjir==="Kandidat genangan satelit")
-    return "<strong>Kandidat genangan satelit.</strong> GFM menandai "+fmtInt(p.piksel_banjir)+" piksel air ("+fmtHa(p.luas_tergenang_ha)+" ha) pada scene terakhir yang mengamati kecamatan ini. Ini kandidat dari satelit — di wilayah pesisir sebagian piksel bisa tambak atau rob, dan kebenaran lapangannya belum diverifikasi.";
+    return "<strong>Kandidat genangan satelit.</strong> GFM menandai "+fmtInt(p.piksel_banjir)+" piksel air ("+fmtHa(p.luas_tergenang_ha)+" ha) pada scene terakhir yang mengamati kecamatan ini. Ini kandidat dari satelit, di wilayah pesisir sebagian piksel bisa tambak atau rob, dan kebenaran lapangannya belum diverifikasi.";
   if(p.status_banjir==="Sinyal lemah satelit")
     return "<strong>Sinyal lemah.</strong> Ada piksel air, tetapi klasternya kecil, likelihood-nya rendah, atau scenenya sudah berumur lebih dari 3 hari. Perlakukan sebagai petunjuk awal, bukan temuan.";
   if(p.status_banjir==="Belum teramati")
     return "<strong>Belum teramati.</strong> Tidak ada scene GFM dalam jendela 14 hari yang mengamati kecamatan ini dengan cakupan cukup, jadi tidak ada status yang bisa diberikan.";
-  return "<strong>Tidak terdeteksi satelit.</strong> Scene terakhir yang mengamati kecamatan ini tidak menandai piksel genangan. Ini bukan jaminan bebas banjir — genangan singkat atau drainase perkotaan bisa terlewat di antara lintasan satelit.";
+  return "<strong>Tidak terdeteksi satelit.</strong> Scene terakhir yang mengamati kecamatan ini tidak menandai piksel genangan. Ini bukan jaminan bebas banjir, genangan singkat atau drainase perkotaan bisa terlewat di antara lintasan satelit.";
 }
 
 /* ---------- Sidebar: detail klaster ---------- */
@@ -1684,25 +1635,25 @@ function selectGen(f,zoom){
   }
   var slot=document.getElementById("desaSlot");
   var p=f.properties;
-  var card="<div class='desa-card'><h3>Klaster di "+esc(p.desa||"—")+"</h3>"+
+  var card="<div class='desa-card'><h3>Klaster di "+esc(p.desa||"-")+"</h3>"+
     "<div class='dloc'>Kec. "+esc(p.kecamatan)+" · "+esc(p.kabupaten)+" · "+esc(p.provinsi)+"</div>"+
     "<table class='detail'>"+
     "<tr><th>Luas klaster</th><td>"+fmtHa(p.luas_ha)+" ha</td></tr>"+
     "<tr><th>Piksel</th><td>"+fmtInt(p.piksel)+"</td></tr>"+
-    "<tr><th>Likelihood median</th><td>"+(p.likelihood_median==null?"—":p.likelihood_median+"%")+"</td></tr>"+
+    "<tr><th>Likelihood median</th><td>"+(p.likelihood_median==null?"-":p.likelihood_median+"%")+"</td></tr>"+
     "<tr><th>Tingkat bukti</th><td class='txt'>"+esc(p.tingkat_bukti)+"</td></tr>"+
     "<tr><th>Scene</th><td class='txt'>"+fmtScene(p.scene)+"</td></tr>"+
-    "<tr><th>Umur scene</th><td>"+(p.umur_scene_hari==null?"—":p.umur_scene_hari+" hari")+"</td></tr>"+
+    "<tr><th>Umur scene</th><td>"+(p.umur_scene_hari==null?"-":p.umur_scene_hari+" hari")+"</td></tr>"+
     "</table>"+
     "<p>"+(isLemahGen(f)
-      ?"<b>Sinyal lemah:</b> klaster ini kecil, likelihood-nya rendah, atau scenenya berumur lebih dari 3 hari — petunjuk awal saja."
+      ?"<b>Sinyal lemah:</b> klaster ini kecil, likelihood-nya rendah, atau scenenya berumur lebih dari 3 hari, petunjuk awal saja."
       :"Klaster ini lolos ambang kandidat: cukup piksel, likelihood memadai, dan scene cukup baru.")+
     " Poligonnya di peta mengikuti bentuk piksel GFM persis seperti yang ditandai produk satelit.</p></div>";
   if(slot){ slot.innerHTML=card; slot.scrollIntoView({behavior:"smooth",block:"nearest"}); }
 }
 
 /* ---------- Sidebar: detail desa & laporan ---------- */
-/* Daftar teks desa/kelurahan kecamatan fokus — jalur setara peta untuk
+/* Daftar teks desa/kelurahan kecamatan fokus, jalur setara peta untuk
    memilih desa tanpa mengklik poligonnya. Diisi setelah batas desa
    kabupaten itu selesai dimuat (pemuatan malas per kabupaten tetap). */
 function renderDesaList(key){
@@ -1711,7 +1662,7 @@ function renderDesaList(key){
   var list=desaByKec[key];
   if(!list||!list.length){ slot.innerHTML=""; return; }
   var sorted=list.slice().sort(function(a,b){ return a.properties.desa.localeCompare(b.properties.desa); });
-  slot.innerHTML="<h3 class='section-title'>Desa/kelurahan di kecamatan ini — daftar teks</h3>"+
+  slot.innerHTML="<h3 class='section-title'>Desa/kelurahan di kecamatan ini, daftar teks</h3>"+
     "<p class='titik-note' style='margin:0 2px 8px'>"+fmtInt(sorted.length)+" desa/kelurahan pada batas yang tampil di peta. Klik namanya atau tekan Enter saat terfokus untuk melihat apakah desa itu memiliki klaster genangan atau laporan banjir.</p>"+
     "<div class='prio-list a11y-scroll'>"+sorted.map(function(f){
       var dk=key+"|"+f.properties.desa;
@@ -1774,7 +1725,7 @@ function selectLapInner(f,zoom){
   var p=f.properties;
   var kecF2=kecByKey[key];
   var evLap2=eventOf(beritaItemByUrl(key,p.url))||eventOf(p);
-  var card="<div class='desa-card'><h3>Laporan banjir — "+esc(p.desa)+"</h3>"+
+  var card="<div class='desa-card'><h3>Laporan banjir, "+esc(p.desa)+"</h3>"+
     "<div class='dloc'>Kec. "+esc(p.kecamatan)+" · "+esc(p.kabupaten)+"</div>"+
     "<p><b>"+esc(p.judul)+"</b></p>"+
     newsDatesHTML(evLap2,p.tanggal,kecF2?kecF2.properties.scene_banjir:null)+
@@ -1828,7 +1779,6 @@ function ensureDesaKab(key){
     }
   });
 }
-renderStasiun(); renderStBanner();
 fetchJSON("assets/provinsi.json").then(function(d){
   PROV=d;
   buildProv(); applyLayer(); renderProvList(); updateCountChip();
