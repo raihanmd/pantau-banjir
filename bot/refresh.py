@@ -135,8 +135,14 @@ def poly_mask(geom, win, transform, ds_crs):
 
 
 def choose_scene(kec_geom, scenes, cache):
-    """Scene terbaru yang benar-benar mengamati kecamatan ini."""
+    """Scene terbaru yang benar-benar mengamati kecamatan ini.
+
+    Mengembalikan (hasil, galat). `galat` menghitung scene yang sebenarnya
+    beririsan tetapi gagal dibaca, supaya kegagalan jaringan tidak disamarkan
+    menjadi "wilayah ini tidak diamati satelit".
+    """
     bbox = bbox_of(kec_geom)
+    errors = 0
     for item in scenes:
         ib = item["bbox"]
         if ib[0] > bbox[2] or ib[2] < bbox[0] or ib[1] > bbox[3] or ib[3] < bbox[1]:
@@ -144,6 +150,7 @@ def choose_scene(kec_geom, scenes, cache):
         try:
             ds = cache.get(item, "ensemble_flood_extent")
         except Exception:
+            errors += 1
             continue
         win = window_for(ds, bbox)
         if win is None:
@@ -151,6 +158,7 @@ def choose_scene(kec_geom, scenes, cache):
         try:
             arr = ds.read(1, window=win)
         except Exception:
+            errors += 1
             continue
         mask = poly_mask(kec_geom, win, ds.window_transform(win), ds.crs)
         if mask.sum() == 0:
@@ -158,8 +166,8 @@ def choose_scene(kec_geom, scenes, cache):
         valid = (arr != ds.nodata) & mask
         coverage = valid.sum() / mask.sum()
         if coverage >= MIN_COVERAGE:
-            return item, ds, win, arr, mask, coverage
-    return None
+            return (item, ds, win, arr, mask, coverage), errors
+    return None, errors
 
 
 def scene_age_days(iso_dt: str) -> float:
@@ -247,7 +255,6 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
         return None
     kec_doc = read_json(kec_path)
 
-    index_rows = []
     gen_features = []
     counts = {s: 0 for s in (
         "Kandidat genangan satelit",
@@ -258,20 +265,48 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     total_ha = 0.0
     total_px = 0
     cluster_total = 0
+    cluster_kandidat = 0
+    cluster_lemah = 0
     desa_cache = {}
     touched = 0
+    gagal_baca = 0
+    diproses = 0
+    parsial = False
+    scenes_used = set()
     started = time.time()
 
     for feat in kec_doc["features"]:
-        if deadline and time.time() > deadline:
-            log(f"{name}: batas waktu siklus tercapai, lanjut provinsi lain")
-            break
         p = feat["properties"]
+        if deadline and time.time() > deadline:
+            # lewati sisa kecamatan tanpa mengubah nilainya; datanya tetap
+            # baris lama supaya tabel provinsi tetap utuh dan konsisten.
+            parsial = True
+            counts[p.get("status_banjir", "Belum teramati")] += 1
+            total_ha += float(p.get("luas_tergenang_ha") or 0)
+            total_px += int(p.get("piksel_banjir") or 0)
+            if p.get("scene_banjir"):
+                scenes_used.add(p["scene_banjir"])
+            continue
+
         geom = feat["geometry"]
-        picked = choose_scene(geom, scenes, cache)
+        picked, errors = choose_scene(geom, scenes, cache)
         touched += 1
 
+        if errors:
+            gagal_baca += 1
+
         if not picked:
+            if errors and p.get("piksel_banjir"):
+                # gagal membaca, bukan berarti tidak diamati: pertahankan hasil
+                # terakhir dan tandai basi, jangan hapus genangan yang sudah ada.
+                p["basi"] = True
+                p["catatan"] = "scene gagal dibaca pada run ini"
+                counts[p.get("status_banjir", "Belum teramati")] += 1
+                total_ha += float(p.get("luas_tergenang_ha") or 0)
+                total_px += int(p.get("piksel_banjir") or 0)
+                if p.get("scene_banjir"):
+                    scenes_used.add(p["scene_banjir"])
+                continue
             p.update({
                 "status_banjir": "Belum teramati",
                 "luas_tergenang_ha": 0,
@@ -281,8 +316,11 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                 "scene_banjir": None,
                 "umur_scene_hari": None,
             })
+            p.pop("basi", None)
+            p.pop("catatan", None)
             counts["Belum teramati"] += 1
         else:
+            diproses += 1
             item, ds, win, arr, mask, coverage = picked
             iso = item["properties"]["datetime"]
             age = scene_age_days(iso)
@@ -302,6 +340,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             counts[status] += 1
             total_ha += px * PIXEL_HA
             total_px += px
+            scenes_used.add(iso)
             p.update({
                 "status_banjir": status,
                 "luas_tergenang_ha": round(px * PIXEL_HA, 2),
@@ -311,6 +350,8 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                 "scene_banjir": iso,
                 "umur_scene_hari": age,
             })
+            p.pop("basi", None)
+            p.pop("catatan", None)
 
             clusters, _, _ = flooded_clusters(item, ds, win, arr, cache)
             kab = p.get("kabupaten")
@@ -333,6 +374,10 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                     or cl["likelihood_median"] < MIN_LIKELIHOOD
                     or age > MAX_COVERAGE_DAYS
                 )
+                if weak:
+                    cluster_lemah += 1
+                else:
+                    cluster_kandidat += 1
                 gen_features.append({
                     "type": "Feature",
                     "geometry": cl["geometry"],
@@ -351,36 +396,57 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                 })
                 cluster_total += 1
 
+    # Baris indeks dibangun dari SELURUH kecamatan, termasuk yang dilewati
+    # karena batas waktu, supaya tidak ada wilayah yang hilang dari daftar.
+    index_rows = []
+    for feat in kec_doc["features"]:
+        q = feat["properties"]
         index_rows.append({
-            "kecamatan": p.get("kecamatan"),
-            "kabupaten": p.get("kabupaten"),
+            "kecamatan": q.get("kecamatan"),
+            "kabupaten": q.get("kabupaten"),
             "provinsi": name,
-            "status_banjir": p["status_banjir"],
-            "luas_tergenang_ha": p["luas_tergenang_ha"],
-            "likelihood_median": p["likelihood_median"],
-            "piksel_banjir": p["piksel_banjir"],
-            "scene_banjir": p["scene_banjir"],
-            "umur_scene_hari": p["umur_scene_hari"],
-            "cakupan_pct": p["cakupan_pct"],
+            "status_banjir": q.get("status_banjir"),
+            "luas_tergenang_ha": q.get("luas_tergenang_ha"),
+            "likelihood_median": q.get("likelihood_median"),
+            "piksel_banjir": q.get("piksel_banjir"),
+            "scene_banjir": q.get("scene_banjir"),
+            "umur_scene_hari": q.get("umur_scene_hari"),
+            "cakupan_pct": q.get("cakupan_pct"),
         })
 
-    write_json_atomic(kec_path, kec_doc)
-    write_json_atomic(DATA_DIR / f"gen-{slug}.json", {"type": "FeatureCollection", "features": gen_features})
+    if diproses:
+        write_json_atomic(kec_path, kec_doc)
+        write_json_atomic(DATA_DIR / f"gen-{slug}.json", {"type": "FeatureCollection", "features": gen_features})
 
     prop.update({
         "jumlah_kecamatan": len(kec_doc["features"]),
         "luas_kandidat_ha": round(total_ha, 2),
         "jumlah_klaster": cluster_total,
+        "klaster_kandidat": cluster_kandidat,
+        "klaster_lemah": cluster_lemah,
         "kecamatan_kandidat": counts["Kandidat genangan satelit"],
         "kecamatan_sinyal_lemah": counts["Sinyal lemah satelit"],
         "kecamatan_tidak_terdeteksi": counts["Tidak terdeteksi satelit"],
         "kecamatan_belum_teramati": counts["Belum teramati"],
     })
+    if parsial:
+        prop["parsial"] = True
+    else:
+        prop.pop("parsial", None)
     log(
-        f"{name}: {touched} kecamatan, {total_px} piksel, {round(total_ha, 1)} ha, "
+        f"{name}: {touched} kecamatan diperiksa, {diproses} diperbarui, "
+        f"{gagal_baca} gagal baca, {total_px} piksel, {round(total_ha, 1)} ha, "
         f"{cluster_total} klaster, {round(time.time() - started)} s"
+        + (" (parsial: batas waktu)" if parsial else "")
     )
-    return {"index": index_rows, "province": prov_feature}
+    return {
+        "index": index_rows,
+        "province": prov_feature,
+        "diproses": diproses,
+        "gagal_baca": gagal_baca,
+        "scenes": scenes_used,
+        "parsial": parsial,
+    }
 
 
 def main_cycle():
@@ -390,7 +456,9 @@ def main_cycle():
 
     prov_path = DATA_DIR / "provinsi.json"
     if not prov_path.exists():
-        log(f"{prov_path} tidak ada: DATA_DIR kosong atau salah mount, siklus dilewati")
+        pesan = f"{prov_path} tidak ada: DATA_DIR kosong atau salah mount"
+        log(pesan + ", siklus dilewati")
+        mark_failed(pesan)
         return
     prov_doc = read_json(prov_path)
     targets = [
@@ -411,28 +479,72 @@ def main_cycle():
                 rows_by_prov.setdefault(row.get("provinsi"), []).append(row)
         except Exception:
             rows_by_prov = {}
+
+    ok_provs = []
+    failed_provs = []
+    parsial_provs = []
+    scene_ids = set()
+    scenes_used = set()
+    diproses_total = 0
+    gagal_baca_total = 0
+
     try:
         for pf in targets:
             props = pf["properties"]
-            scenes = stac_scenes(pf["geometry"].get("bbox") or bbox_of(pf["geometry"]), not_before, now)
+            name = props["provinsi"]
+            try:
+                scenes = stac_scenes(pf["geometry"].get("bbox") or bbox_of(pf["geometry"]), not_before, now)
+            except Exception:
+                err = traceback.format_exc(limit=2).replace("\n", " | ")
+                log(f"{name}: pencarian STAC gagal: {err}")
+                failed_provs.append({"provinsi": name, "sebab": sebab_manusiawi(err)})
+                continue
+
+            scene_ids.update(item["id"] for item in scenes)
             latest = scenes[0]["properties"]["datetime"] if scenes else None
-            meta_parts.append({"provinsi": props["provinsi"], "scene": len(scenes), "terbaru": latest})
+            meta_parts.append({"provinsi": name, "scene": len(scenes), "terbaru": latest})
+
             deadline = started + MAX_SECONDS if MAX_SECONDS else None
             try:
                 result = refresh_province(pf, scenes, cache, deadline)
             except Exception:
-                log(f"{props['provinsi']}: gagal, lanjut provinsi lain: " + traceback.format_exc(limit=2).replace("\n", " | "))
+                err = traceback.format_exc(limit=2).replace("\n", " | ")
+                log(f"{name}: gagal, lanjut provinsi lain: {err}")
+                failed_provs.append({"provinsi": name, "sebab": sebab_manusiawi(err)})
                 continue
-            if result:
-                rows_by_prov[props["provinsi"]] = result["index"]
-                # simpan progres per provinsi supaya siklus panjang tidak hilang
-                flat = []
-                for pf2 in prov_doc["features"]:
-                    flat.extend(rows_by_prov.get(pf2["properties"]["provinsi"], []))
-                write_json_atomic(DATA_DIR / "provinsi.json", prov_doc)
-                write_json_atomic(DATA_DIR / "index-kec.json", flat)
+
+            if not result:
+                failed_provs.append({"provinsi": name, "sebab": "berkas kecamatan tidak ada di DATA_DIR"})
+                continue
+            if result["diproses"] == 0:
+                failed_provs.append({"provinsi": name, "sebab": "tidak ada kecamatan yang berhasil dibaca"})
+                continue
+
+            rows_by_prov[name] = result["index"]
+            scenes_used |= result["scenes"]
+            diproses_total += result["diproses"]
+            gagal_baca_total += result["gagal_baca"]
+            ok_provs.append(name)
+            if result["parsial"]:
+                parsial_provs.append(name)
+
+            # simpan progres per provinsi supaya siklus panjang tidak hilang
+            flat = []
+            for pf2 in prov_doc["features"]:
+                flat.extend(rows_by_prov.get(pf2["properties"]["provinsi"], []))
+            write_json_atomic(DATA_DIR / "provinsi.json", prov_doc)
+            write_json_atomic(DATA_DIR / "index-kec.json", flat)
     finally:
         cache.close()
+
+    if not ok_provs:
+        rincian = "; ".join(f"{f['provinsi']}: {f['sebab']}" for f in failed_provs) or "tidak ada provinsi target"
+        pesan = "tidak ada provinsi yang berhasil diperbarui"
+        if failed_provs:
+            pesan += ": " + failed_provs[0]["sebab"]
+        log(f"{pesan} ({rincian})")
+        mark_failed(f"{pesan} | {rincian}", pesan=pesan)
+        return
 
     meta_path = DATA_DIR / "meta.json"
     meta = {}
@@ -448,20 +560,32 @@ def main_cycle():
         "tanggal_run": now_iso,
         "run_terakhir_ok": now_iso,
         "error_terakhir": None,
+        "error_pesan": None,
+        "error_ringkas": None,
         "siklus_ke": int(meta.get("siklus_ke") or 0) + 1,
         "jendela_hari": WINDOW_DAYS,
         "engine": "gfm-bot",
         "interval_jam": int(os.environ.get("REFRESH_INTERVAL_HOURS", "6")),
+        "pixel_ha": PIXEL_HA,
         "provinsi": meta_parts,
+        "provinsi_ok": ok_provs,
+        "provinsi_gagal": failed_provs,
+        "provinsi_parsial": parsial_provs,
+        "parsial": bool(failed_provs or parsial_provs),
+        "gagal_baca": gagal_baca_total,
+        "kecamatan_diproses": diproses_total,
         "total_kecamatan": len(all_rows),
         "kandidat": sum(1 for r in all_rows if r["status_banjir"] == "Kandidat genangan satelit"),
         "sinyal_lemah": sum(1 for r in all_rows if r["status_banjir"] == "Sinyal lemah satelit"),
         "tidak_terdeteksi": sum(1 for r in all_rows if r["status_banjir"] == "Tidak terdeteksi satelit"),
         "belum_teramati": sum(1 for r in all_rows if r["status_banjir"] == "Belum teramati"),
-        "luas_ha": round(sum(r["luas_tergenang_ha"] for r in all_rows), 2),
-        "scene_total": sum(int(p.get("scene") or 0) for p in meta_parts),
+        "luas_ha": round(sum(r["luas_tergenang_ha"] or 0 for r in all_rows), 2),
+        "scene_total": len(scene_ids),
+        "scene_dipakai": len(scenes_used),
         "scene_terbaru": max([p["terbaru"] for p in meta_parts if p.get("terbaru")] or [None]),
         "klaster_total": sum(int(f["properties"].get("jumlah_klaster") or 0) for f in prov_doc["features"]),
+        "klaster_kandidat": sum(int(f["properties"].get("klaster_kandidat") or 0) for f in prov_doc["features"]),
+        "klaster_lemah": sum(int(f["properties"].get("klaster_lemah") or 0) for f in prov_doc["features"]),
         "durasi_detik": round(time.time() - started),
     })
     write_json_atomic(meta_path, meta)
@@ -485,7 +609,7 @@ def sebab_manusiawi(message: str) -> str:
     return "kesalahan tak terduga, lihat log container"
 
 
-def mark_failed(message: str) -> None:
+def mark_failed(message: str, pesan: str | None = None) -> None:
     """Simpan status gagal ke meta.json tanpa menyentuh data hasil run terakhir."""
     try:
         meta_path = DATA_DIR / "meta.json"
@@ -496,7 +620,7 @@ def mark_failed(message: str) -> None:
             "run_terakhir_gagal": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "error_terakhir": message[:400],
             "error_ringkas": ringkas[:240],
-            "error_pesan": sebab_manusiawi(message),
+            "error_pesan": pesan or sebab_manusiawi(message),
             "interval_jam": int(os.environ.get("REFRESH_INTERVAL_HOURS", "6")),
         })
         write_json_atomic(meta_path, meta)

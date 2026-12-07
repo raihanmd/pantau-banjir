@@ -8,7 +8,7 @@ laporan. Ini versi full aplikasi (satu berkas `index.html` plus data di
 ## Isi repo
 
 - `index.html` : aplikasi lengkap (peta, sidebar, aksesibilitas papan ketik).
-- `assets/` : 138 berkas data JSON, terdiri dari:
+- `assets/` : 139 berkas data JSON, terdiri dari:
   - `provinsi.json` : poligon 6 provinsi di Jawa.
   - `kec-<provinsi>.json` : poligon kecamatan per provinsi (6 berkas).
   - `gen-<provinsi>.json` : klaster genangan satelit per provinsi (6 berkas).
@@ -47,8 +47,8 @@ docker compose up -d
 ```
 
 Port container selalu **80** (nginx). Port host diatur di `docker-compose.yml`
-(`"4928:80"`), ubah angka kirinya sesuai kebutuhan. Healthcheck memakai `wget`
-karena image tidak punya node/python.
+(`"4928:80"`), ubah angka kirinya sesuai kebutuhan. Healthcheck memakai `curl`
+yang memang dipasang di image.
 
 ## CI/CD (GitHub Actions ke GHCR)
 
@@ -98,15 +98,21 @@ Setelan lewat environment (lihat `docker-compose.yml`):
 | `REFRESH_INTERVAL_HOURS` | `6` | jeda antar siklus |
 | `WINDOW_DAYS` | `14` | jendela scene yang dipertimbangkan |
 | `REFRESH_PROVINCES` | semua | batasi provinsi, mis. `DI Yogyakarta` |
-| `REFRESH_MAX_SECONDS` | `0` | batas durasi satu siklus, `0` tanpa batas |
+| `REFRESH_MAX_SECONDS` | `0` | batas durasi satu siklus; provinsi yang terpotong ditandai `parsial` dan sisanya dilanjutkan siklus berikutnya, bukan dihapus |
 
 Catatan penting:
 
+- Siklus dianggap gagal kalau tidak ada provinsi yang berhasil; `tanggal_run`
+  tidak diperbarui dan sebabnya ditulis ke `meta.json`. Kalau hanya sebagian
+  provinsi berhasil, `parsial` diisi dan UI menampilkan provinsi mana yang
+  belum ikut diperbarui.
 - Siklus pertama memakan waktu paling lama (enam provinsi, sekitar 10 sampai 20
   menit tergantung VPS dan jaringan), karena semua kecamatan dihitung dari COG.
   Selama itu nginx tetap menyajikan data bawaan image.
-- Angka luas dihitung dari piksel GFM 20 m (0,04 ha per piksel) dan bisa berbeda
-  sedikit dari snapshot manual lama yang dibuat dengan perkakas lain.
+- Angka luas dihitung dari piksel GFM 20 m (0,04 ha per piksel) sesuai resolusi
+  raster yang dilaporkan produk. Snapshot manual lama memakai sekitar 0,049 ha per
+  piksel, jadi luasnya bisa berbeda sampai sekitar 18% walau pikselnya sama; itu
+  perbedaan alat, bukan genangan yang berubah.
 - Data hilang kembali ke bawaan image saat container dibuat ulang, kecuali kamu
   memakai folder lokal `./data:/srv/pantau/assets` (bind mount, bukan named volume).
 - Kalau folder mount itu kosong, entrypoint menyalin aset bawaan image ke sana
@@ -126,6 +132,10 @@ dari `assets/meta.json`, yang ditulis bot setiap siklus:
 | `run_terakhir_ok` / `run_terakhir_gagal` | waktu sukses dan gagal terakhir |
 | `error_pesan` | sebab gagal dalam kalimat biasa, mis. "tidak bisa menghubungi server STAC" |
 | `interval_jam` | jadwal yang dipakai UI untuk menilai kesegaran data |
+| `scene_total` / `scene_dipakai` | scene yang ditemukan, dan scene yang benar-benar dipakai menilai kecamatan |
+| `parsial`, `provinsi_gagal`, `provinsi_parsial` | siklus hanya sebagian berhasil, beserta nama provinsinya |
+| `gagal_baca` | kecamatan yang scenenya gagal dibaca dan masih memakai hasil run sebelumnya |
+| `pixel_ha` | faktor luas per piksel yang dipakai (`0.04` untuk GFM 20 m) |
 | `news` | status pengumpulan berita (`manual`) |
 
 Akibatnya UI menampilkan kondisi sebenarnya, bukan klaim tetap:

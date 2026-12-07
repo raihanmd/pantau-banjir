@@ -22,5 +22,15 @@
  "siklus_ke": 0,
  "interval_jam": 6,
  "error_ringkas": null,
- "error_pesan": null
+ "error_pesan": null,
+ "pixel_ha": 0.04,
+ "scene_dipakai": 12,
+ "klaster_kandidat": 2478,
+ "klaster_lemah": 8589,
+ "provinsi_ok": [],
+ "provinsi_gagal": [],
+ "provinsi_parsial": [],
+ "parsial": false,
+ "gagal_baca": 0,
+ "kecamatan_diproses": 2153
 }
