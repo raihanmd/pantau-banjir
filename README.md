@@ -17,6 +17,8 @@ laporan. Ini versi full aplikasi (satu berkas `index.html` plus data di
   - `index-kec.json` : indeks dan ringkasan per kecamatan.
   - `berita.json` : kartu berita kejadian per kecamatan.
   - `laporan.json` : titik laporan terpetakan.
+  - `meta.json` : metadata run untuk UI (tanggal, jumlah scene, status parsial,
+    sebab kegagalan).
 - `DESIGN.md` : arah visual (tema terang, palet, dial ENERGY/RHYTHM/MOTION).
 - `Dockerfile` : image nginx (Alpine) yang menyajikan situs di port 80.
 - `nginx.conf` : konfigurasi server statis (gzip, cache aset, fallback).
@@ -122,8 +124,11 @@ Catatan penting:
 
 ### Apa yang ditampilkan UI
 
-Halaman tidak menyimpan tanggal atau angka di kode. Semua label pembaruan dibaca
-dari `assets/meta.json`, yang ditulis bot setiap siklus:
+Halaman tidak menyimpan tanggal run. Label pembaruan, jumlah scene, luas, klaster,
+dan jumlah kandidat dibaca dari `assets/meta.json` plus berkas wilayah yang
+dimuat. Angka yang tersisa di HTML hanya label awal sebelum data datang (ditulis
+sebagai "-") dan teks metode; angka dataset seperti jumlah kecamatan diisi dari
+`index-kec.json`. Metadata yang ditulis bot setiap siklus:
 
 | Field | Isi |
 |---|---|

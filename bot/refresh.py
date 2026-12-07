@@ -171,12 +171,20 @@ def choose_scene(kec_geom, scenes, cache):
 
 
 def scene_age_days(iso_dt: str) -> float:
-    dt = datetime.strptime(iso_dt, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    teks = str(iso_dt).strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(teks)
+    except ValueError:
+        dt = datetime.strptime(str(iso_dt)[:19], "%Y-%m-%dT%H:%M:%S")
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
     return round((datetime.now(timezone.utc) - dt).total_seconds() / 86400, 1)
 
 
-def flooded_clusters(item, ds, win, arr, cache):
-    flooded = arr == 1
+def flooded_clusters(item, ds, win, arr, cache, mask=None):
+    # Batasi ke poligon kecamatan: tanpa mask, blob milik kecamatan tetangga
+    # di sudut bbox ikut tercatat sebagai klaster kecamatan ini.
+    flooded = (arr == 1) if mask is None else ((arr == 1) & mask)
     if not flooded.any():
         return [], np.array([]), None
     labels, n = ndimage.label(flooded, structure=np.ones((3, 3)))
@@ -271,7 +279,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     touched = 0
     gagal_baca = 0
     diproses = 0
-    diproses_keys = set()
+    dipindai_keys = set()
     parsial = False
     scenes_used = set()
     started = time.time()
@@ -292,14 +300,15 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
         geom = feat["geometry"]
         picked, errors = choose_scene(geom, scenes, cache)
         touched += 1
-
-        if errors:
-            gagal_baca += 1
+        # semua kecamatan yang benar-benar dipindai, termasuk yang hasilnya
+        # "Belum teramati", supaya klaster lamanya tidak ikut dipertahankan.
+        dipindai_keys.add((p.get("kecamatan"), p.get("kabupaten")))
 
         if not picked:
-            if errors and p.get("piksel_banjir"):
+            if errors:
                 # gagal membaca, bukan berarti tidak diamati: pertahankan hasil
-                # terakhir dan tandai basi, jangan hapus genangan yang sudah ada.
+                # terakhir (termasuk bila pikselnya 0) dan tandai basi.
+                gagal_baca += 1
                 p["basi"] = True
                 p["catatan"] = "scene gagal dibaca pada run ini"
                 counts[p.get("status_banjir", "Belum teramati")] += 1
@@ -322,7 +331,6 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             counts["Belum teramati"] += 1
         else:
             diproses += 1
-            diproses_keys.add((p.get("kecamatan"), p.get("kabupaten")))
             item, ds, win, arr, mask, coverage = picked
             iso = item["properties"]["datetime"]
             age = scene_age_days(iso)
@@ -355,7 +363,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             p.pop("basi", None)
             p.pop("catatan", None)
 
-            clusters, _, _ = flooded_clusters(item, ds, win, arr, cache)
+            clusters, _, _ = flooded_clusters(item, ds, win, arr, cache, mask)
             kab = p.get("kabupaten")
             tree, names = None, None
             if kab:
@@ -419,7 +427,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             try:
                 for f in read_json(gen_path).get("features", []):
                     q = f.get("properties") or {}
-                    if (q.get("kecamatan"), q.get("kabupaten")) not in diproses_keys:
+                    if (q.get("kecamatan"), q.get("kabupaten")) not in dipindai_keys:
                         gen_features.append(f)
             except Exception:
                 pass
@@ -430,6 +438,13 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     if diproses:
         write_json_atomic(kec_path, kec_doc)
         write_json_atomic(DATA_DIR / f"gen-{slug}.json", {"type": "FeatureCollection", "features": gen_features})
+
+    if not diproses:
+        # Tidak ada satu pun kecamatan yang bisa dinilai; biarkan agregat lama
+        # di provinsi.json supaya tetap cocok dengan index dan gen yang lama.
+        log(f"{name}: tidak ada kecamatan yang berhasil dinilai, agregat provinsi tidak diubah")
+        return {"index": [], "province": prov_feature, "diproses": 0,
+                "gagal_baca": gagal_baca, "scenes": scenes_used, "parsial": parsial}
 
     prop.update({
         "jumlah_kecamatan": len(kec_doc["features"]),
