@@ -21,7 +21,6 @@ import json
 import os
 import sys
 import time
-import math
 import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -33,7 +32,7 @@ from rasterio.features import shapes, rasterize
 from rasterio.warp import transform_bounds, transform_geom
 from rasterio.windows import from_bounds, Window
 from scipy import ndimage
-from shapely.geometry import shape, mapping, Point
+from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 
 STAC_SEARCH = os.environ.get("STAC_SEARCH", "https://stac.eodc.eu/api/v1/search")
@@ -187,7 +186,7 @@ def flooded_clusters(item, ds, win, arr, cache, mask=None):
     flooded = (arr == 1) if mask is None else ((arr == 1) & mask)
     if not flooded.any():
         return [], np.array([]), None
-    labels, n = ndimage.label(flooded, structure=np.ones((3, 3)))
+    labels, _n = ndimage.label(flooded, structure=np.ones((3, 3)))
     try:
         lik_ds = cache.get(item, "ensemble_likelihood")
         lik = lik_ds.read(1, window=win)
@@ -237,6 +236,12 @@ def desa_for_point(tree, names, lon, lat):
     return names[int(idx[0])]
 
 
+def tambah_status(counts, status):
+    """Hitung status apa pun tanpa KeyError bila nilainya tak dikenal."""
+    kunci = status if status in counts else "Belum teramati"
+    counts[kunci] += 1
+
+
 def status_for(px, median, age_days, coverage):
     if px <= 0:
         return (
@@ -280,6 +285,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     gagal_baca = 0
     diproses = 0
     dipindai_keys = set()
+    diproses_keys = set()
     parsial = False
     scenes_used = set()
     started = time.time()
@@ -290,7 +296,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             # lewati sisa kecamatan tanpa mengubah nilainya; datanya tetap
             # baris lama supaya tabel provinsi tetap utuh dan konsisten.
             parsial = True
-            counts[p.get("status_banjir", "Belum teramati")] += 1
+            tambah_status(counts, p.get("status_banjir"))
             total_ha += float(p.get("luas_tergenang_ha") or 0)
             total_px += int(p.get("piksel_banjir") or 0)
             if p.get("scene_banjir"):
@@ -311,7 +317,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                 gagal_baca += 1
                 p["basi"] = True
                 p["catatan"] = "scene gagal dibaca pada run ini"
-                counts[p.get("status_banjir", "Belum teramati")] += 1
+                tambah_status(counts, p.get("status_banjir"))
                 total_ha += float(p.get("luas_tergenang_ha") or 0)
                 total_px += int(p.get("piksel_banjir") or 0)
                 if p.get("scene_banjir"):
@@ -331,6 +337,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             counts["Belum teramati"] += 1
         else:
             diproses += 1
+            diproses_keys.add((p.get("kecamatan"), p.get("kabupaten")))
             item, ds, win, arr, mask, coverage = picked
             iso = item["properties"]["datetime"]
             age = scene_age_days(iso)
@@ -368,7 +375,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             tree, names = None, None
             if kab:
                 if kab not in desa_cache:
-                    geoms, dnames, dtree = desa_lookup(kab, slug)
+                    _g, dnames, dtree = desa_lookup(kab, slug)
                     desa_cache[kab] = (dtree, dnames)
                 tree, names = desa_cache[kab]
             for cl in clusters:
@@ -419,15 +426,16 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             "cakupan_pct": q.get("cakupan_pct"),
         })
 
-    # Pada siklus parsial, klaster milik kecamatan yang dilewati tetap dipakai
-    # supaya jumlah klaster dan poligon di peta tidak saling bertentangan.
-    if parsial:
+    # Klaster lama dipakai lagi untuk setiap kecamatan yang TIDAK diperbarui
+    # siklus ini: yang dilewati batas waktu maupun yang gagal dibaca. Tanpa ini
+    # tabel tetap menyebut luas lama sementara poligonnya hilang dari peta.
+    if diproses and len(diproses_keys) < len(kec_doc["features"]):
         gen_path = DATA_DIR / f"gen-{slug}.json"
         if gen_path.exists():
             try:
                 for f in read_json(gen_path).get("features", []):
                     q = f.get("properties") or {}
-                    if (q.get("kecamatan"), q.get("kabupaten")) not in dipindai_keys:
+                    if (q.get("kecamatan"), q.get("kabupaten")) not in diproses_keys:
                         gen_features.append(f)
             except Exception:
                 pass
@@ -545,7 +553,13 @@ def main_cycle():
                 failed_provs.append({"provinsi": name, "sebab": "berkas kecamatan tidak ada di DATA_DIR"})
                 continue
             if result["diproses"] == 0:
-                failed_provs.append({"provinsi": name, "sebab": "tidak ada kecamatan yang berhasil dibaca"})
+                sebab = ("kehabisan batas waktu sebelum ada kecamatan dinilai"
+                         if result.get("parsial")
+                         else "tidak ada kecamatan yang bisa dinilai (tidak ada scene dengan cakupan cukup)")
+                failed_provs.append({"provinsi": name, "sebab": sebab})
+                gagal_baca_total += int(result.get("gagal_baca") or 0)
+                if result.get("parsial"):
+                    parsial_provs.append(name)
                 continue
 
             rows_by_prov[name] = result["index"]

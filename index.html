@@ -336,10 +336,10 @@
       <h1>Pantau Genangan Pulau Jawa</h1>
       <p id="metaHead">Snapshot GFM</p>
     </header>
-    <svg id="map" viewBox="0 0 1000 336" preserveAspectRatio="xMidYMid meet" role="group" tabindex="0" aria-describedby="mapDesc" aria-label="Peta interaktif enam provinsi di Pulau Jawa. Tekan Tab untuk mencapai poligon provinsi lalu Enter untuk membukanya. Saat peta terfokus, tombol panah menggeser tampilan dan tombol plus atau minus mengubah zoom. Seluruh isi peta tersedia setara sebagai teks: ringkasan dan daftar provinsi di panel kanan, serta daftar kecamatan di bawah peta."></svg>
+    <svg id="map" viewBox="0 0 1000 336" preserveAspectRatio="xMidYMid meet" role="group" tabindex="0" aria-describedby="mapDesc" aria-label="Peta interaktif provinsi di Pulau Jawa. Tekan Tab untuk mencapai poligon provinsi lalu Enter untuk membukanya. Saat peta terfokus, tombol panah menggeser tampilan dan tombol plus atau minus mengubah zoom. Seluruh isi peta tersedia setara sebagai teks: ringkasan dan daftar provinsi di panel kanan, serta daftar kecamatan di bawah peta."></svg>
     <p class="sr-only" id="mapDesc">Alternatif teks peta: peta kandidat genangan satelit Pulau Jawa. Angka dan tanggal dimuat dari berkas data; bila berkas gagal dimuat, halaman menampilkan pesan kegagalan. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya, lalu pilih kecamatan untuk membuka daftar klaster dan desa atau kelurahannya. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna.</p>
 
-    <div class="map-loading" id="mapLoading" role="status" aria-live="polite"><div class="ml-box"><b>Memuat peta Pulau Jawa…</b><br/>Mengambil batas 6 provinsi. Poligon kecamatan dan genangan dimuat setelah provinsi diklik.</div></div>
+    <div class="map-loading" id="mapLoading" role="status" aria-live="polite"><div class="ml-box"><b>Memuat peta Pulau Jawa…</b><br/>Memuat batas provinsi. Poligon kecamatan dan genangan dimuat setelah provinsi diklik.</div></div>
 
     <div class="zoomctl" role="group" aria-label="Kontrol zoom peta">
       <button type="button" id="zin" aria-label="Perbesar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -483,7 +483,7 @@
       <ul>
         <li>Copernicus Emergency Management Service, Global Flood Monitoring (GFM), via STAC EODC.</li>
         <li>Batas kecamatan dan desa/kelurahan: COD-AB Indonesia (HDX), <span id="srcKecN">-</span> kecamatan dan sekitar 25 ribu desa/kelurahan; batas desa/kelurahan tampil untuk setiap kecamatan yang difokuskan, digambar sebagai partisi yang menempel pas pada batas kecamatannya dan dimuat per kabupaten saat pertama dibutuhkan.</li>
-        <li><span id="newsSourceNote">Berita dan laporan berasal dari pengumpulan manual, tidak ikut diperbarui bot satelit di container.</span> Hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan pengumpulan berita: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja, genangan terluas, belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid.</li>
+        <li><span id="newsSourceNote">Berita dan laporan berasal dari pengumpulan manual, tidak ikut diperbarui bot satelit di container.</span> Hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan pengumpulan berita mengikuti artikel yang tersimpan: hanya kecamatan yang disebut artikel yang tampil, dan titik laporan mengikuti <code>laporan.json</code>. Jumlah keduanya dihitung di panel kiri, bukan ditulis di sini. Kecamatan yang tidak punya artikel kejadian valid tetap tanpa berita, walau satelit menandai genangan di sana.</li>
       </ul>
     </section>
   </div>
@@ -781,7 +781,8 @@ function badgeClass(st){
 /* ---------- State ---------- */
 var PROV=null, IDX=[], idxByKey={};
 var provFeatByName={}, provCache={};
-var GEN=null, LAP=null, BERITA={}, BERITA_OK=false;
+var GEN=null, LAP=null, BERITA={}, BERITA_OK=false, BERITA_PENDING=true;
+var LAP_READY=false, LAP_ERROR=false;
 var desaKabLoaded={}, desaKabLoading={};
 var kecByKey={}, kecList=[];
 var genByKec={}, genByDesa={};
@@ -1163,7 +1164,7 @@ function teardownProvince(){
 }
 function updateCountChip(){
   if(!activeProv){
-    countChip.innerHTML="<b>"+(PROV?PROV.features.length:6)+"</b> provinsi · <b>"+fmtInt(IDX.length)+"</b> kecamatan · <b>"+fmtHa(totalLuas())+" ha</b>, klik provinsi untuk membuka poligonnya";
+    countChip.innerHTML="<b>"+(PROV?PROV.features.length:"-")+"</b> provinsi · <b>"+fmtInt(IDX.length)+"</b> kecamatan · <b>"+fmtHa(totalLuas())+" ha</b>, klik provinsi untuk membuka poligonnya";
     return;
   }
   var p=provFeatByName[activeProv].properties;
@@ -1254,6 +1255,14 @@ function unfocusKec(){
 }
 
 /* ---------- Fokus kecamatan ---------- */
+function renderDetailIfOpen(){
+  /* berita/laporan dimuat async: kalau detail kecamatan sudah terbuka,
+     render ulang supaya tidak tertahan di pesan "memuat" atau "gagal". */
+  if(!focusedKey) return;
+  var f=kecByKey[focusedKey];
+  if(!f||detailView.classList.contains("hidden")) return;
+  showKecDetail(f);
+}
 function focusKec(key,scroll){
   var f=kecByKey[key]; if(!f) return;
   focusedKey=key; selectedGen=null; selectedLap=null; selectedDesa=null;
@@ -1524,6 +1533,10 @@ function showDetail(html){
 function renderProvList(){
   var box=document.getElementById("provList"); box.innerHTML="";
   var feats=PROV.features.slice().sort(function(a,b){ return b.properties.luas_kandidat_ha-a.properties.luas_kandidat_ha; });
+  if(!feats.length){
+    box.innerHTML="<p class='titik-note'>Tidak ada provinsi pada berkas wilayah.</p>";
+    return;
+  }
   feats.forEach(function(f){
     var p=f.properties;
     var b=document.createElement("button"); b.type="button"; b.className="prio";
@@ -1564,6 +1577,10 @@ function renderLapList(){
     if(u) seen[u]=g;
     groups.push(g);
   });
+  if(!groups.length){
+    box.innerHTML="<p class='titik-note'>Belum ada laporan terpetakan pada berkas laporan.</p>";
+    return;
+  }
   groups.forEach(function(g){
     var p=g.first.properties;
     var desaList=g.points.map(function(f){ return f.properties.desa; }).join(", ");
@@ -1682,7 +1699,8 @@ function newsDatesHTML(ev,pubIso,sceneIso){
     "</div>";
 }
 function newsHTML(kecKey,sceneIso){
-  if(!BERITA_OK) return "<div class='news-none'>Berita gagal dimuat dari assets/berita.json, jadi tidak ada berita yang bisa ditampilkan untuk kecamatan ini. Ini bukan berarti tidak ada liputan.</div>";
+  if(BERITA_PENDING) return "<div class='news-none'>Memuat berita dari assets/berita.json…</div>";
+  if(!BERITA_OK) return "<div class='news-none'>Berita gagal dimuat dari assets/berita.json, jadi tidak ada berita yang bisa ditampilkan untuk kecamatan ini. Ini bukan berarti ada liputan yang hilang.</div>";
   var res=newsGroupsFor(kecKey);
   if(!res.total) return "<div class='news-none'>Tidak ada berita kejadian spesifik untuk kecamatan ini "+newsStatus().pendek+". Bagian ini memang dikosongkan, tidak diisi berita dari kecamatan lain atau berita umum, karena hanya artikel yang menyebut kecamatan ini yang ditampilkan. Bila nanti ada artikel kejadian baru yang terverifikasi untuk kecamatan ini, artikel itu muncul di sini setelah pengumpulan berita diperbarui.</div>";
   var html="";
@@ -1743,7 +1761,7 @@ function showKecDetail(f){
     "<tr><th>Scene terakhir pengamat</th><td class='txt'>"+fmtScene(p.scene_banjir)+"</td></tr>"+
     "<tr><th>Umur scene</th><td>"+esc(umurSceneTeks(p))+"</td></tr>"+
     "<tr><th>Cakupan pengamatan</th><td>"+fmtPct(p.cakupan_pct)+"</td></tr>"+
-    (p.basi?"<tr><th>Catatan run</th><td>Scene gagal dibaca pada run ini, angka di atas berasal dari run sebelumnya.</td></tr>":"")+
+    (p.basi?"<tr><th>Catatan run</th><td>"+esc(p.catatan||"Scene gagal dibaca pada run ini")+", angka di atas berasal dari run sebelumnya.</td></tr>":"")+
     "</table>"+
     "<div class='verdict'>"+verdictKec(p,gens)+"</div></div>";
   if(topGens.length){
@@ -1984,9 +2002,13 @@ function metaRun(){
   return {d:w, tgl:fmtHari(w), jam:fmtJam(w)};
 }
 function metaWindow(){
-  var run=(metaRun().d)||new Date(), days=(META&&META.jendela_hari)||14;
+  var run=metaRun().d, days=(META&&META.jendela_hari)||14;
+  if(!run) return {days:days, ada:false, start:null, end:null};
   var start=new Date(run.getTime()-days*86400000);
-  return {days:days, start:fmtHari(start), end:fmtHari(run)};
+  return {days:days, ada:true, start:fmtHari(start), end:fmtHari(run)};
+}
+function winTeks(win){
+  return win.ada?(win.start+" – "+win.end):"tanggal tidak diketahui";
 }
 function metaSceneTotal(){
   if(META&&META.scene_total) return META.scene_total;
@@ -2103,6 +2125,12 @@ function lapStats(){
   return {total:fs.length, kecamatan:Object.keys(kecs).length, kabupaten:list};
 }
 function applyLapMeta(){
+  if(!LAP_READY&&!LAP_ERROR){
+    setHTML("lapNote","Memuat daftar laporan terpetakan…");
+    setHTML("lapNote2","");
+    setText("lgLap","-");
+    return;
+  }
   var st=lapStats();
   if(!st.total){
     setHTML("lapNote","Belum ada laporan terpetakan: berkas laporan kosong atau gagal dimuat.");
@@ -2128,8 +2156,14 @@ function totalKlaster(){ return PROV?PROV.features.reduce(function(a,f){ return 
 function countStatus(st){ return IDX.filter(function(e){ return e.status_banjir===st; }).length; }
 function topKecamatan(){
   var pick=null;
-  IDX.forEach(function(e){ if(!pick||e.luas_tergenang_ha>pick.luas_tergenang_ha) pick=e; });
-  return pick;
+  IDX.forEach(function(e){
+    if(e.status_banjir!=="Kandidat genangan satelit") return;
+    if(!pick||e.luas_tergenang_ha>pick.luas_tergenang_ha) pick=e;
+  });
+  if(pick) return {row:pick, kandidat:true};
+  var any=null;
+  IDX.forEach(function(e){ if(!any||e.luas_tergenang_ha>any.luas_tergenang_ha) any=e; });
+  return any?{row:any, kandidat:false}:null;
 }
 function applyMeta(){
   var metaAda=!!(META&&META.engine);
@@ -2147,7 +2181,7 @@ function applyMeta(){
   var ubah=statusPerbarui();
   var subIsi;
   if(!metaAda){
-    subIsi=esc(ubah.teks);
+    subIsi="metadata run tidak dapat dibaca, jadi tanggal run dan jadwal pembaruan tidak diketahui.";
   } else if(botAktif){
     subIsi="dihitung bot "+run.tgl+" "+run.jam+" WIB. "+esc(ubah.teks);
   } else {
@@ -2159,7 +2193,7 @@ function applyMeta(){
   setText("stDate", latestIso?fmtHari(wibDate(latestIso)):"-");
   setText("stDateNote", latestIso?("scene GFM terbaru · pukul "+fmtJam(wibDate(latestIso))+" WIB · Sentinel-1"):"scene GFM terbaru");
   setText("stScene", (sc.dipakai==null?"-":fmtInt(sc.dipakai))+" scene");
-  setText("stSceneNote", "dalam jendela pengamatan "+win.start+" – "+win.end+" ("+win.days+" hari)");
+  setText("stSceneNote", "dalam jendela pengamatan "+winTeks(win)+" ("+win.days+" hari)");
   setText("stLuas", fmtHa(luas)+" ha");
   setText("stLuasNote", "total piksel kandidat genangan · "+fmtInt(klaster)+" klaster");
   setText("stKec", fmtInt(IDX.length));
@@ -2170,7 +2204,7 @@ function applyMeta(){
 
   setHTML("metaSummary","Berdasarkan <b>"+(sc.dipakai==null?"-":fmtInt(sc.dipakai))+" scene Sentinel-1</b> yang benar-benar mengamati wilayah"+
     (sc.dicari!=null?", dari "+fmtInt(sc.dicari)+" scene yang ditemukan":"")+
-    " dalam jendela <b>"+win.start+" – "+win.end+"</b>. Scene terbaru <b>"+latest+"</b>. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. "+esc(statusPerbarui().teks)+
+    " dalam jendela <b>"+esc(winTeks(win))+"</b>. Scene terbaru <b>"+latest+"</b>. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. "+esc(statusPerbarui().teks)+
     (!ubah.segar?" Status dihitung saat run; scene yang kini berumur lebih dari 3 hari bisa berubah menjadi Sinyal lemah pada run berikutnya.":"")+
     " Ini <b>kandidat genangan satelit</b>, bukan kepastian banjir di lapangan, dan <b>bukan data realtime</b>.");
 
@@ -2178,7 +2212,7 @@ function applyMeta(){
   setText("lgKand", fmtInt(kand));
   setText("lgLemah", fmtInt(lemah));
   setText("lgLemahKlaster", fmtInt(klasterLemah())+" klaster");
-  setText("lgProvN", String(provNames.length||6));
+  setText("lgProvN", String(provNames.length||"-"));
   setText("kecListN", fmtInt(kand));
   setText("srcKecN", fmtInt(IDX.length));
   var lg=document.getElementById("lgProv");
@@ -2192,19 +2226,19 @@ function applyMeta(){
     }).join("");
   }
 
-  setHTML("metaCakupan","<b>Cakupan run ini:</b> "+fmtInt(IDX.length)+" kecamatan di seluruh "+provNames.length+" provinsi Pulau Jawa. "+fmtInt(kand)+" kandidat, "+fmtInt(lemah)+" sinyal lemah, "+fmtInt(tidak)+" tidak terdeteksi, "+fmtInt(belum)+" belum teramati."+(top?" Kandidat terluas: <b>"+esc(top.kecamatan)+", "+esc(top.kabupaten)+"</b> seluas "+fmtHa(top.luas_tergenang_ha)+" ha.":"")+" "+(botAktif?"Status dihitung bot pada ":"Status berasal dari snapshot manual ")+run.tgl+" "+run.jam+" WIB. "+esc(statusPerbarui().teks));
+  setHTML("metaCakupan","<b>Cakupan run ini:</b> "+fmtInt(IDX.length)+" kecamatan di seluruh "+provNames.length+" provinsi Pulau Jawa. "+fmtInt(kand)+" kandidat, "+fmtInt(lemah)+" sinyal lemah, "+fmtInt(tidak)+" tidak terdeteksi, "+fmtInt(belum)+" belum teramati."+(top?(" "+(top.kandidat?"Kandidat terluas":"Genangan terluas")+": <b>"+esc(top.row.kecamatan)+", "+esc(top.row.kabupaten)+"</b> seluas "+fmtHa(top.row.luas_tergenang_ha)+" ha"+(top.kandidat?"":" (statusnya bukan Kandidat)")+"."):"")+" "+(botAktif?"Status dihitung bot pada ":"Status berasal dari snapshot manual ")+run.tgl+" "+run.jam+" WIB. "+esc(statusPerbarui().teks));
 
-  setHTML("metaMetode","Piksel dinilai dari <strong>scene terakhir yang mengamati tiap kecamatan</strong> dalam jendela <b>"+win.days+" hari</b> ("+win.start+" – "+win.end+"), memakai layer <strong>ensemble_flood_extent</strong> dan <strong>ensemble_likelihood</strong> dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada. Luas dihitung "+(META.pixel_ha?("dengan faktor "+String(META.pixel_ha).replace(".",",")+" ha per piksel (grid GFM 20 m)"):"dari jumlah piksel GFM")+".");
+  setHTML("metaMetode","Piksel dinilai dari <strong>scene terakhir yang mengamati tiap kecamatan</strong> dalam jendela <b>"+win.days+" hari</b> ("+esc(winTeks(win))+"), memakai layer <strong>ensemble_flood_extent</strong> dan <strong>ensemble_likelihood</strong> dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada. Luas dihitung "+(META.pixel_ha?("dengan faktor "+String(META.pixel_ha).replace(".",",")+" ha per piksel (grid GFM 20 m)"):"dari jumlah piksel GFM")+".");
 
   var angka=[];
   angka.push("<li><strong>"+(sc.dipakai==null?"-":fmtInt(sc.dipakai))+" scene</strong> GFM dipakai untuk menilai kecamatan"+(sc.dicari!=null?" (dari "+fmtInt(sc.dicari)+" scene yang ditemukan dalam jendela)":"")+", terbaru <strong>"+latest+"</strong>.</li>");
   angka.push("<li><strong>"+fmtInt(klaster)+" klaster</strong> genangan pada pengamatan terakhir.</li>");
   angka.push("<li>Total kandidat genangan <strong>"+fmtHa(luas)+" ha</strong> di <strong>"+fmtInt(kand+lemah)+" kecamatan</strong> ("+fmtInt(kand)+" kandidat + "+fmtInt(lemah)+" sinyal lemah).</li>");
-  if(top) angka.push("<li>Terluas: <strong>"+esc(top.kecamatan)+", "+esc(top.kabupaten)+" "+fmtHa(top.luas_tergenang_ha)+" ha</strong>"+(top.scene_banjir?" (scene "+fmtHari(wibDate(top.scene_banjir))+")":"")+".</li>");
+  if(top) angka.push("<li>"+(top.kandidat?"Kandidat terluas":"Genangan terluas (semua status)")+": <strong>"+esc(top.row.kecamatan)+", "+esc(top.row.kabupaten)+" "+fmtHa(top.row.luas_tergenang_ha)+" ha</strong>"+(top.row.scene_banjir?" (scene "+fmtHari(wibDate(top.row.scene_banjir))+")":"")+".</li>");
   angka.push("<li>Cakupan: <strong>"+fmtInt(IDX.length)+" kecamatan</strong> di "+provNames.length+" provinsi Pulau Jawa ("+provNames.join(", ")+").</li>");
   setHTML("metaAngka", angka.join(""));
 
-  setHTML("metaFooter", "penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Data satelit "+(botAktif?"dihitung bot GFM pada":"berasal dari snapshot manual")+" <b>"+run.tgl+(run.jam?" "+run.jam+" WIB":"")+"</b> (jendela "+win.start+" – "+win.end+", "+(sc.dipakai==null?"-":fmtInt(sc.dipakai))+" scene dipakai). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi.");
+  setHTML("metaFooter", "penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Data satelit "+(botAktif?"dihitung bot GFM pada":"berasal dari snapshot manual")+" <b>"+run.tgl+(run.jam?" "+run.jam+" WIB":"")+"</b> (jendela "+esc(winTeks(win))+", "+(sc.dipakai==null?"-":fmtInt(sc.dipakai))+" scene dipakai). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi.");
 
   setHTML("mapDesc","Alternatif teks peta: Pulau Jawa terdiri dari "+provNames.length+" provinsi dan "+fmtInt(IDX.length)+" kecamatan. Total kandidat genangan satelit pada pengamatan terakhir adalah "+fmtHa(luas)+" hektare: "+fmtInt(kand)+" kecamatan berstatus Kandidat genangan satelit, "+fmtInt(lemah)+" hanya Sinyal lemah, "+fmtInt(tidak)+" tidak terdeteksi, dan "+fmtInt(belum)+" belum teramati. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya sebagai daftar teks; pilih kecamatan untuk membuka daftar klaster dan daftar desa atau kelurahannya sebagai teks. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna.");
 
@@ -2228,11 +2262,12 @@ function applyMeta(){
   }
 }
 
-Promise.all([
-  fetchJSON("assets/meta.json").catch(function(){ return null; }),
-  fetchJSON("assets/provinsi.json")
-]).then(function(boot){
-  META=boot[0]; PROV=boot[1];
+fetchJSON("assets/meta.json").catch(function(){ return null; }).then(function(meta){
+  META=meta;
+  /* provinsi dimuat setelah meta supaya versi cache-nya ikut tanggal run */
+  return fetchJSON(assetUrl("assets/provinsi.json"));
+}).then(function(prov){
+  PROV=prov;
   buildProv(); applyLayer(); renderProvList(); updateCountChip();
   return fetchJSON(assetUrl("assets/index-kec.json"));
 }).then(function(idx){
@@ -2243,16 +2278,18 @@ Promise.all([
   /* umur data dan "run terakhir N lalu" harus ikut bertambah selama tab dibuka */
   setInterval(function(){ if(IDX_READY&&META) applyMeta(); }, 60000);
   hideLoading();
-  fetchJSON("assets/laporan.json").then(function(ld){
-    LAP=ld;
+  fetchJSON(assetUrl("assets/laporan.json")).then(function(ld){
+    LAP=ld; LAP_READY=true; LAP_ERROR=false;
     LAP.features.forEach(function(f){
       var k=keyKec(f.properties);
       (lapByKec[k]=lapByKec[k]||[]).push(f);
       desaLapKeys[k+"|"+f.properties.desa]=true;
     });
-    buildLap(); applyLayer(); renderLapList(); refreshGenDims(); applyLapMeta();
-  }).catch(function(){});
-  fetchJSON(assetUrl("assets/berita.json")).then(function(bd){ BERITA=bd||{}; BERITA_OK=true; }).catch(function(){ BERITA_OK=false; });
+    buildLap(); applyLayer(); renderLapList(); refreshGenDims(); applyLapMeta(); renderDetailIfOpen();
+  }).catch(function(){ LAP_READY=false; LAP_ERROR=true; applyLapMeta(); });
+  fetchJSON(assetUrl("assets/berita.json")).then(function(bd){
+    BERITA=bd||{}; BERITA_OK=true; BERITA_PENDING=false; renderDetailIfOpen();
+  }).catch(function(){ BERITA_OK=false; BERITA_PENDING=false; renderDetailIfOpen(); });
 }).catch(function(err){
   showLoading("<b>Gagal memuat data peta.</b><br/>"+esc(err.message||"Periksa koneksi lalu muat ulang halaman."));
 });
