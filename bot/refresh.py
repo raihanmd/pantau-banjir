@@ -443,8 +443,12 @@ def main_cycle():
             meta = {}
     meta.pop("tanggal_run_wib", None)
     all_rows = [r for pf in prov_doc["features"] for r in rows_by_prov.get(pf["properties"]["provinsi"], [])]
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     meta.update({
-        "tanggal_run": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tanggal_run": now_iso,
+        "run_terakhir_ok": now_iso,
+        "error_terakhir": None,
+        "siklus_ke": int(meta.get("siklus_ke") or 0) + 1,
         "jendela_hari": WINDOW_DAYS,
         "engine": "gfm-bot",
         "interval_jam": int(os.environ.get("REFRESH_INTERVAL_HOURS", "6")),
@@ -464,6 +468,42 @@ def main_cycle():
     log(f"siklus selesai dalam {round(time.time() - started)} s")
 
 
+def sebab_manusiawi(message: str) -> str:
+    """Kalimat singkat untuk pembaca, bukan jejak teknis."""
+    m = message.lower()
+    if "connection refused" in m or "connectionerror" in m or "max retries" in m \
+            or "timeout" in m or "name resolution" in m or "temporary failure" in m:
+        return "tidak bisa menghubungi server STAC, periksa jaringan atau DNS container"
+    if "filenotfounderror" in m or "no such file" in m:
+        return "berkas data wilayah tidak ditemukan, DATA_DIR kosong atau salah mount"
+    if "permissionerror" in m or "read-only file system" in m:
+        return "tidak boleh menulis ke folder data, periksa izin mount"
+    if "keyerror" in m or "indexerror" in m:
+        return "scene dari STAC tidak sesuai bentuk yang diharapkan"
+    if "memoryerror" in m:
+        return "kehabisan memori saat membaca raster"
+    return "kesalahan tak terduga, lihat log container"
+
+
+def mark_failed(message: str) -> None:
+    """Simpan status gagal ke meta.json tanpa menyentuh data hasil run terakhir."""
+    try:
+        meta_path = DATA_DIR / "meta.json"
+        meta = read_json(meta_path) if meta_path.exists() else {}
+        # ringkasan terakhir dari traceback biasanya baris yang paling berguna
+        ringkas = [part.strip() for part in message.split(" | ") if part.strip()][-1]
+        meta.update({
+            "run_terakhir_gagal": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "error_terakhir": message[:400],
+            "error_ringkas": ringkas[:240],
+            "error_pesan": sebab_manusiawi(message),
+            "interval_jam": int(os.environ.get("REFRESH_INTERVAL_HOURS", "6")),
+        })
+        write_json_atomic(meta_path, meta)
+    except Exception:
+        pass
+
+
 def main():
     interval = int(os.environ.get("REFRESH_INTERVAL_HOURS", "6")) * 3600
     once = os.environ.get("REFRESH_ONCE", "0") == "1"
@@ -473,7 +513,9 @@ def main():
         try:
             main_cycle()
         except Exception:
-            log("siklus gagal: " + traceback.format_exc(limit=3).replace("\n", " | "))
+            err = traceback.format_exc(limit=3).replace("\n", " | ")
+            log("siklus gagal: " + err)
+            mark_failed(err)
         if once:
             return
         log(f"tidur {interval // 3600} jam sampai siklus berikutnya")

@@ -15,5 +15,12 @@
  "news": {
   "engine": "manual",
   "terakhir": "2026-12-02"
- }
+ },
+ "run_terakhir_ok": null,
+ "run_terakhir_gagal": null,
+ "error_terakhir": null,
+ "siklus_ke": 0,
+ "interval_jam": 6,
+ "error_ringkas": null,
+ "error_pesan": null
 }

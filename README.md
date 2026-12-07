@@ -113,3 +113,25 @@ Catatan penting:
   sebelum bot mulai, jadi situs tidak pernah menyajikan folder kosong.
 - Berita dan laporan masih berasal dari pengumpulan manual; bot saat ini hanya
   memperbarui lapisan satelit.
+
+### Apa yang ditampilkan UI
+
+Halaman tidak menyimpan tanggal atau angka di kode. Semua label pembaruan dibaca
+dari `assets/meta.json`, yang ditulis bot setiap siklus:
+
+| Field | Isi |
+|---|---|
+| `engine` | `gfm-bot` kalau bot pernah sukses, `manual-snapshot` untuk data bawaan image |
+| `tanggal_run` | waktu siklus sukses terakhir (UTC) |
+| `run_terakhir_ok` / `run_terakhir_gagal` | waktu sukses dan gagal terakhir |
+| `error_pesan` | sebab gagal dalam kalimat biasa, mis. "tidak bisa menghubungi server STAC" |
+| `interval_jam` | jadwal yang dipakai UI untuk menilai kesegaran data |
+| `news` | status pengumpulan berita (`manual`) |
+
+Akibatnya UI menampilkan kondisi sebenarnya, bukan klaim tetap:
+
+- data bawaan image: "snapshot manual …, belum pernah diperbarui bot di container"
+- bot baru jalan: "dijadwalkan memperbarui tiap 6 jam; run terakhir 5 menit lalu"
+- bot tertinggal: "run terakhir sudah 3 hari lalu, jadi data ini lebih lama dari jadwalnya"
+- siklus gagal: "Siklus bot terakhir gagal: <sebab>, lihat log container"
+- berita: selalu ditandai pengumpulan manual selama bot berita belum ada
