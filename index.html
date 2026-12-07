@@ -1261,9 +1261,14 @@ function renderDetailIfOpen(){
      Lewati kalau pengguna sedang membuka detail klaster/desa/laporan,
      supaya pilihannya tidak tertimpa dan scroll tidak melompat. */
   if(!focusedKey) return;
-  if(selectedGen||selectedLap||selectedDesa) return;
   var f=kecByKey[focusedKey];
   if(!f||detailView.classList.contains("hidden")) return;
+  if(selectedGen||selectedLap||selectedDesa){
+    /* pengguna sedang membuka sub-detail: cukup perbarui bagian berita */
+    var slot=document.getElementById("newsSlot");
+    if(slot) slot.innerHTML=newsHTML(focusedKey,(f.properties&&f.properties.scene_banjir)||null);
+    return;
+  }
   showKecDetail(f);
 }
 function focusKec(key,scroll){
@@ -1758,7 +1763,8 @@ function showKecDetail(f){
     "<table class='detail'>"+
     "<tr><th>Luas kandidat genangan</th><td>"+fmtHa(p.luas_tergenang_ha)+" ha</td></tr>"+
     "<tr><th>Piksel genangan</th><td>"+fmtInt(p.piksel_banjir)+"</td></tr>"+
-    "<tr><th>Klaster genangan</th><td>"+gens.length+" ("+nKand+" kandidat · "+nLemah+" sinyal lemah)</td></tr>"+
+    "<tr><th>Klaster genangan</th><td>"+(gens.length?gens.length+" ("+nKand+" kandidat · "+nLemah+" sinyal lemah)":"0 klaster tercatat")+"</td></tr>"+
+    ((gens.length===0&&(p.piksel_banjir||0)>0)?"<tr><th>Catatan run</th><td>Luas di atas dihitung dari piksel, tetapi snapshot ini tidak menyimpan poligon klaster untuk kecamatan ini. Itu keterbatasan data lama, bukan berarti tidak ada genangan.</td></tr>":"")+
     "<tr><th>Desa/kelurahan dengan klaster</th><td>"+Object.keys(desaSet).length+"</td></tr>"+
     "<tr><th>Likelihood median</th><td>"+(p.likelihood_median==null?"-":p.likelihood_median+"%")+"</td></tr>"+
     "<tr><th>Scene terakhir pengamat</th><td class='txt'>"+fmtScene(p.scene_banjir)+"</td></tr>"+
@@ -1807,7 +1813,7 @@ function showKecDetail(f){
   }
   html+="<h3 class='section-title'>Berita terkait</h3>"+
     "<p class='titik-note' style='margin:0 2px 10px'><span id='newsBotNote'>Pengumpulan berita dilakukan manual, belum diperbarui oleh bot satelit</span>, dan hanya artikel kejadian <b style='color:var(--muted)'>baru</b> yang terverifikasi yang ditambahkan; liputan ulang media atas kejadian lama tidak dimasukkan lagi sebagai kartu baru, melainkan digabung ke kartu kejadiannya. Banjir yang diberitakan adalah <b style='color:var(--muted)'>kejadian yang sudah berlalu</b>, bukan kondisi saat ini. Karena itu tiap kartu memisahkan <b style='color:var(--muted)'>tiga tanggal</b>: tanggal <b style='color:var(--muted)'>kejadian</b> (disebut di isi artikel), tanggal <b style='color:var(--muted)'>diterbitkan</b>, dan tanggal <b style='color:var(--muted)'>scene satelit</b> kecamatan ini. Bila artikel tidak menyebut tanggal kejadian, kartunya ditandai <b style='color:var(--muted)'>“Kejadian tidak disebut di artikel”</b> dan tanggal itu tidak dipakai memvalidasi scene.</p>"+
-    newsHTML(key,p.scene_banjir);
+    "<div id='newsSlot'>"+newsHTML(key,p.scene_banjir)+"</div>";
   showDetail(html);
   document.getElementById("dtBack").addEventListener("click",unfocusKec);
   detailView.querySelectorAll("[data-gen]").forEach(function(b){
