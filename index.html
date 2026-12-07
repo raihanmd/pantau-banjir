@@ -854,7 +854,7 @@ function buildProv(){
     f._path=path; f._fill=provFill(p.luas_kandidat_ha);
     path.addEventListener("click",function(ev){ ev.stopPropagation(); if(Date.now()-lastDragEnd<200) return; openProvince(p.provinsi,{scroll:true}); });
     kbActivate(path,"Provinsi "+p.provinsi+": "+fmtInt(p.jumlah_kecamatan)+" kecamatan, total kandidat genangan "+fmtHa(p.luas_kandidat_ha)+" hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini.",function(){ openProvince(p.provinsi,{scroll:true}); });
-    path.addEventListener("mousemove",function(ev){ showTipProv(ev,f); });
+    path.addEventListener("pointermove",function(ev){ if(ev.pointerType!=="mouse") return; showTipProv(ev,f); });
     path.addEventListener("mouseleave",hideTip);
     var b=geomBBox(f.geometry); f._bbox=b;
     /* Label ditaruh di tengah poligon terbesar (daratan utama), bukan di
@@ -877,7 +877,7 @@ function buildKec(){
     f._path=path;
     path.addEventListener("click",function(ev){ ev.stopPropagation(); if(Date.now()-lastDragEnd<200) return; focusKec(keyKec(p),true); });
     kbActivate(path,"Kecamatan "+p.kecamatan+", "+p.kabupaten+": status "+p.status_banjir+(p.luas_tergenang_ha>0?", luas genangan "+fmtHa(p.luas_tergenang_ha)+" hektare":"")+". Tekan Enter untuk fokus dan membuka detail kecamatan ini.",function(){ focusKec(keyKec(p),true); });
-    path.addEventListener("mousemove",function(ev){ showTipKec(ev,f); });
+    path.addEventListener("pointermove",function(ev){ if(ev.pointerType!=="mouse") return; showTipKec(ev,f); });
     path.addEventListener("mouseleave",hideTip);
   });
 }
@@ -889,7 +889,7 @@ function buildGenGroup(features,parent){
     f._path=path;
     path.addEventListener("click",function(ev){ ev.stopPropagation(); if(Date.now()-lastDragEnd<200) return; selectGen(f,true); });
     kbActivate(path,"Klaster genangan di "+(f.properties.desa||"desa tidak tercatat")+", Kecamatan "+f.properties.kecamatan+": "+fmtHa(f.properties.luas_ha)+" hektare, tingkat bukti "+f.properties.tingkat_bukti+". Tekan Enter untuk membuka detail klaster.",function(){ selectGen(f,true); });
-    path.addEventListener("mousemove",function(ev){ showTipGen(ev,f); });
+    path.addEventListener("pointermove",function(ev){ if(ev.pointerType!=="mouse") return; showTipGen(ev,f); });
     path.addEventListener("mouseleave",hideTip);
   });
 }
@@ -975,7 +975,7 @@ function buildLap(){
     f._hit=el("circle",{cx:0,cy:-9,r:12,fill:"transparent","class":"lap-hit"},g);
     g.addEventListener("click",function(ev){ ev.stopPropagation(); if(Date.now()-lastDragEnd<200) return; selectLap(f,true); });
     kbActivate(g,"Laporan banjir di "+f.properties.desa+", Kecamatan "+f.properties.kecamatan+", diterbitkan "+fmtTgl(f.properties.tanggal)+" oleh "+f.properties.sumber+". Tekan Enter untuk membuka detail laporan.",function(){ selectLap(f,true); });
-    g.addEventListener("mousemove",function(ev){ showTipLap(ev,f); });
+    g.addEventListener("pointermove",function(ev){ if(ev.pointerType!=="mouse") return; showTipLap(ev,f); });
     g.addEventListener("mouseleave",hideTip);
   });
   updateLapScale();
@@ -1010,7 +1010,8 @@ function moveTip(ev){
   if(y+th>r.height-8) y=ev.clientY-r.top-th-10;
   tip.style.left=x+"px"; tip.style.top=y+"px";
 }
-function showTip(html,ev){ tip.innerHTML=html; tip.classList.add("show"); moveTip(ev); }
+function canHover(){ return !!(window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches); }
+function showTip(html,ev){ if(!canHover()) return; tip.innerHTML=html; tip.classList.add("show"); moveTip(ev); }
 function hideTip(){ tip.classList.remove("show"); hovPath.setAttribute("d",""); }
 function showTipProv(ev,f){
   var p=f.properties;
@@ -1307,6 +1308,7 @@ map.addEventListener("wheel",function(ev){
 },{passive:false});
 var drag=null;
 map.addEventListener("pointerdown",function(ev){
+  if(ev.pointerType!=="mouse") hideTip();
   /* JANGAN setPointerCapture di sini: capture yang dipasang sejak
      pointerdown menargetkan ulang event click ke elemen <svg> itu
      sendiri, sehingga klik pada path provinsi/kecamatan/genangan tidak

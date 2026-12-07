@@ -1,0 +1,1130 @@
+- generic [active] [ref=e1]:
+  - navigation "Lewati ke bagian halaman":
+    - link "Lewati peta, ke panel status & detail" [ref=e2] [cursor=pointer]:
+      - /url: "#sidebar"
+    - link "Lewati ke daftar teks kecamatan" [ref=e3] [cursor=pointer]:
+      - /url: "#daftarTeks"
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - banner [ref=e6]:
+        - heading "Pantau Genangan Pulau Jawa" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Snapshot GFM 2 Des 2026
+      - 'group "Peta interaktif enam provinsi di Pulau Jawa. Tekan Tab untuk mencapai poligon provinsi lalu Enter untuk membukanya. Saat peta terfokus, tombol panah menggeser tampilan dan tombol plus atau minus mengubah zoom. Seluruh isi peta tersedia setara sebagai teks: ringkasan dan daftar provinsi di panel kanan, serta daftar kecamatan di bawah peta." [ref=e9]':
+        - generic [ref=e10]:
+          - 'button "Provinsi Banten: 155 kecamatan, total kandidat genangan 2.560,18 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e11] [cursor=pointer]'
+          - 'button "Provinsi DI Yogyakarta: 78 kecamatan, total kandidat genangan 16,37 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e12] [cursor=pointer]'
+          - 'button "Provinsi DKI Jakarta: 46 kecamatan, total kandidat genangan 0,35 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e13] [cursor=pointer]'
+          - 'button "Provinsi Jawa Barat: 630 kecamatan, total kandidat genangan 4.145,39 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e14] [cursor=pointer]'
+          - 'button "Provinsi Jawa Tengah: 577 kecamatan, total kandidat genangan 22.281,71 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e15] [cursor=pointer]'
+          - 'button "Provinsi Jawa Timur: 667 kecamatan, total kandidat genangan 2.086,75 hektare. Tekan Enter untuk membuka poligon dan daftar kecamatan provinsi ini." [ref=e16] [cursor=pointer]'
+        - generic [ref=e17]:
+          - generic: Banten
+          - generic: 2.560,18 ha · 1.256 klaster
+          - generic: DI Yogyakarta
+          - generic: 16,37 ha · 41 klaster
+          - generic: DKI Jakarta
+          - generic: 0,35 ha · 4 klaster
+          - generic: Jawa Barat
+          - generic: 4.145,39 ha · 2.309 klaster
+          - generic: Jawa Tengah
+          - generic: 22.281,71 ha · 4.516 klaster
+          - generic: Jawa Timur
+          - generic: 2.086,75 ha · 2.941 klaster
+      - paragraph [ref=e18]: "Alternatif teks peta: Pulau Jawa terdiri dari 6 provinsi dan 2.153 kecamatan. Total kandidat genangan satelit pada pengamatan terakhir adalah 31.090,75 hektare dalam 11.067 klaster: 200 kecamatan berstatus Kandidat genangan satelit, 304 kecamatan hanya Sinyal lemah, 1.644 tidak terdeteksi, dan 5 belum teramati. Genangan terluas berada di Jawa Tengah, 22.281,71 hektare. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya sebagai daftar teks; pilih kecamatan untuk membuka daftar klaster dan daftar desa atau kelurahannya sebagai teks. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna."
+      - group "Kontrol zoom peta" [ref=e19]:
+        - button "Perbesar" [ref=e20] [cursor=pointer]
+        - button "Perkecil" [ref=e23] [cursor=pointer]
+        - button "Kembali ke tampilan seluruh Pulau Jawa" [ref=e25] [cursor=pointer]
+    - complementary "Panel status dan detail kecamatan" [ref=e28]:
+      - generic [ref=e29]:
+        - button "Ketuk atau tarik untuk membuka panel" [ref=e30]
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]: Tampilkan di peta
+            - group "Tampilkan di peta" [ref=e36]:
+              - button "Data satelit" [pressed] [ref=e37] [cursor=pointer]
+              - button "Laporan banjir" [ref=e38] [cursor=pointer]
+              - button "Keduanya" [ref=e39] [cursor=pointer]
+          - group [ref=e41]:
+            - generic "Navigasi papan ketik" [ref=e42] [cursor=pointer]
+          - generic [ref=e43]:
+            - generic [ref=e44]: Cari kecamatan
+            - searchbox "Cari kecamatan" [ref=e45]
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - generic [ref=e48]: Status satelit
+              - combobox "Status satelit" [ref=e49]:
+                - option "Semua status" [selected]
+                - option "Kandidat genangan satelit"
+                - option "Sinyal lemah satelit"
+                - option "Tidak terdeteksi satelit"
+                - option "Belum teramati"
+            - generic [ref=e50]:
+              - generic [ref=e51]: Provinsi
+              - combobox "Provinsi" [ref=e52]:
+                - option "Semua provinsi" [selected]
+                - option "Banten"
+                - option "DKI Jakarta"
+                - option "Jawa Barat"
+                - option "Jawa Tengah"
+                - option "DI Yogyakarta"
+                - option "Jawa Timur"
+        - group "Legenda peta" [ref=e53]:
+          - generic [ref=e54]: Pulau Jawa, pilih provinsi
+          - generic [ref=e55]:
+            - text: Genangan terluas, Jawa Tengah
+            - generic [ref=e57]: 22.281,71 ha
+          - generic [ref=e58]:
+            - text: Genangan menengah, Jawa Barat
+            - generic [ref=e60]: 4.145,39 ha
+          - generic [ref=e61]:
+            - text: Genangan terkecil, DKI Jakarta
+            - generic [ref=e63]: 0,35 ha
+          - generic [ref=e64]: Tampilan awal hanya menggambar 6 provinsi, tidak ada poligon kecamatan atau genangan yang dimuat. Warna provinsi makin pekat bila total genangan satelitnya makin luas. Klik provinsi untuk membuka seluruh poligon kecamatan dan genangannya; provinsi lain tetap tidak dimuat sampai diklik.
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - heading "Status pengamatan terakhir" [level=2] [ref=e67]
+            - paragraph [ref=e68]: Berdasarkan 51 scene Sentinel-1 dalam jendela 19 November – 2 Desember 2026. Scene terbaru melintas 30 November 2026 pukul 17.49 WIB, run 2 Desember tidak membawa scene baru, dan 159 kecamatan turun dari Kandidat ke Sinyal lemah karena scene 28 November kini berumur 4 hari. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. Ini kandidat genangan satelit, bukan kepastian banjir di lapangan, dan bukan data realtime.
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - generic [ref=e71]: 30 Nov 2026
+              - generic [ref=e72]: scene GFM terbaru · pukul 17.49 WIB · Sentinel-1
+            - generic [ref=e73]:
+              - generic [ref=e74]: 51 scene
+              - generic [ref=e75]: dalam jendela pengamatan 19 Nov – 2 Des 2026 (14 hari)
+            - generic [ref=e76]:
+              - generic [ref=e77]: 31.090,75 ha
+              - generic [ref=e78]: total piksel kandidat genangan pada pengamatan terakhir · 11.067 klaster
+            - generic [ref=e79]:
+              - generic [ref=e80]: "2.153"
+              - generic [ref=e81]: kecamatan dipantau · Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur
+            - generic [ref=e82]:
+              - generic [ref=e83]: "200"
+              - generic [ref=e85]: kecamatan dengan kandidat genangan satelit
+            - generic [ref=e86]:
+              - generic [ref=e87]: "304"
+              - generic [ref=e89]: kecamatan hanya sinyal lemah · 1.644 tidak terdeteksi · 5 belum teramati
+          - heading "Pilih provinsi, klik untuk membuka poligonnya" [level=3] [ref=e90]
+          - generic [ref=e91]:
+            - button "Jawa Tengah 577 kecamatan · 65 kandidat · 107 sinyal lemah 22.281,71 ha 4.516 klaster" [ref=e92] [cursor=pointer]:
+              - generic [ref=e93]:
+                - generic [ref=e94]: Jawa Tengah
+                - generic [ref=e95]: 577 kecamatan · 65 kandidat · 107 sinyal lemah
+              - generic [ref=e96]: 22.281,71 ha4.516 klaster
+              - generic [aria-hidden] [ref=e97]: ›
+            - button "Jawa Barat 630 kecamatan · 0 kandidat · 107 sinyal lemah 4.145,39 ha 2.309 klaster" [ref=e98] [cursor=pointer]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: Jawa Barat
+                - generic [ref=e101]: 630 kecamatan · 0 kandidat · 107 sinyal lemah
+              - generic [ref=e102]: 4.145,39 ha2.309 klaster
+              - generic [aria-hidden] [ref=e103]: ›
+            - button "Banten 155 kecamatan · 0 kandidat · 66 sinyal lemah 2.560,18 ha 1.256 klaster" [ref=e104] [cursor=pointer]:
+              - generic [ref=e105]:
+                - generic [ref=e106]: Banten
+                - generic [ref=e107]: 155 kecamatan · 0 kandidat · 66 sinyal lemah
+              - generic [ref=e108]: 2.560,18 ha1.256 klaster
+              - generic [aria-hidden] [ref=e109]: ›
+            - button "Jawa Timur 667 kecamatan · 131 kandidat · 18 sinyal lemah 2.086,75 ha 2.941 klaster" [ref=e110] [cursor=pointer]:
+              - generic [ref=e111]:
+                - generic [ref=e112]: Jawa Timur
+                - generic [ref=e113]: 667 kecamatan · 131 kandidat · 18 sinyal lemah
+              - generic [ref=e114]: 2.086,75 ha2.941 klaster
+              - generic [aria-hidden] [ref=e115]: ›
+            - button "DI Yogyakarta 78 kecamatan · 4 kandidat · 4 sinyal lemah 16,37 ha 41 klaster" [ref=e116] [cursor=pointer]:
+              - generic [ref=e117]:
+                - generic [ref=e118]: DI Yogyakarta
+                - generic [ref=e119]: 78 kecamatan · 4 kandidat · 4 sinyal lemah
+              - generic [ref=e120]: 16,37 ha41 klaster
+              - generic [aria-hidden] [ref=e121]: ›
+            - button "DKI Jakarta 46 kecamatan · 0 kandidat · 2 sinyal lemah 0,35 ha 4 klaster" [ref=e122] [cursor=pointer]:
+              - generic [ref=e123]:
+                - generic [ref=e124]: DKI Jakarta
+                - generic [ref=e125]: 46 kecamatan · 0 kandidat · 2 sinyal lemah
+              - generic [ref=e126]: 0,35 ha4 klaster
+              - generic [aria-hidden] [ref=e127]: ›
+          - paragraph [ref=e128]: Poligon kecamatan dan genangan hanya dimuat untuk provinsi yang dipilih; provinsi lain tidak digambar sama sekali sampai diklik.
+          - heading "Kandidat genangan terluas" [level=3] [ref=e129]
+          - generic [ref=e130]:
+            - button "1 Undaan Kudus · Jawa Tengah 551,95 ha likelihood 84%" [ref=e131] [cursor=pointer]:
+              - generic [ref=e132]: "1"
+              - generic [ref=e133]:
+                - generic [ref=e134]: Undaan
+                - generic [ref=e135]: Kudus · Jawa Tengah
+              - generic [ref=e136]: 551,95 halikelihood 84%
+            - button "2 Sukolilo Pati · Jawa Tengah 480,49 ha likelihood 80%" [ref=e137] [cursor=pointer]:
+              - generic [ref=e138]: "2"
+              - generic [ref=e139]:
+                - generic [ref=e140]: Sukolilo
+                - generic [ref=e141]: Pati · Jawa Tengah
+              - generic [ref=e142]: 480,49 halikelihood 80%
+            - button "3 Brati Grobogan · Jawa Tengah 381,81 ha likelihood 86%" [ref=e143] [cursor=pointer]:
+              - generic [ref=e144]: "3"
+              - generic [ref=e145]:
+                - generic [ref=e146]: Brati
+                - generic [ref=e147]: Grobogan · Jawa Tengah
+              - generic [ref=e148]: 381,81 halikelihood 86%
+            - button "4 Wedung Demak · Jawa Tengah 371,11 ha likelihood 75%" [ref=e149] [cursor=pointer]:
+              - generic [ref=e150]: "4"
+              - generic [ref=e151]:
+                - generic [ref=e152]: Wedung
+                - generic [ref=e153]: Demak · Jawa Tengah
+              - generic [ref=e154]: 371,11 halikelihood 75%
+            - button "5 Bonang Demak · Jawa Tengah 341,36 ha likelihood 73%" [ref=e155] [cursor=pointer]:
+              - generic [ref=e156]: "5"
+              - generic [ref=e157]:
+                - generic [ref=e158]: Bonang
+                - generic [ref=e159]: Demak · Jawa Tengah
+              - generic [ref=e160]: 341,36 halikelihood 73%
+            - button "6 Kayen Pati · Jawa Tengah 212,53 ha likelihood 82%" [ref=e161] [cursor=pointer]:
+              - generic [ref=e162]: "6"
+              - generic [ref=e163]:
+                - generic [ref=e164]: Kayen
+                - generic [ref=e165]: Pati · Jawa Tengah
+              - generic [ref=e166]: 212,53 halikelihood 82%
+            - button "7 Jombang Jember · Jawa Timur 212,14 ha likelihood 79%" [ref=e167] [cursor=pointer]:
+              - generic [ref=e168]: "7"
+              - generic [ref=e169]:
+                - generic [ref=e170]: Jombang
+                - generic [ref=e171]: Jember · Jawa Timur
+              - generic [ref=e172]: 212,14 halikelihood 79%
+            - button "8 Sreseh Sampang · Jawa Timur 198,22 ha likelihood 71%" [ref=e173] [cursor=pointer]:
+              - generic [ref=e174]: "8"
+              - generic [ref=e175]:
+                - generic [ref=e176]: Sreseh
+                - generic [ref=e177]: Sampang · Jawa Timur
+              - generic [ref=e178]: 198,22 halikelihood 71%
+            - button "9 Widang Tuban · Jawa Timur 195,53 ha likelihood 73%" [ref=e179] [cursor=pointer]:
+              - generic [ref=e180]: "9"
+              - generic [ref=e181]:
+                - generic [ref=e182]: Widang
+                - generic [ref=e183]: Tuban · Jawa Timur
+              - generic [ref=e184]: 195,53 halikelihood 73%
+            - button "10 Jrengik Sampang · Jawa Timur 191,84 ha likelihood 77%" [ref=e185] [cursor=pointer]:
+              - generic [ref=e186]: "10"
+              - generic [ref=e187]:
+                - generic [ref=e188]: Jrengik
+                - generic [ref=e189]: Sampang · Jawa Timur
+              - generic [ref=e190]: 191,84 halikelihood 77%
+          - heading "Laporan banjir terpetakan" [level=3] [ref=e191]
+          - paragraph [ref=e193]: "39 titik laporan dari berita terverifikasi SearXNG, terpetakan sebagai pin laporan di peta pada mode Laporan banjir / Keduanya: 3 titik di Kota Semarang (Tugu dan Semarang Selatan), 10 titik di Kabupaten Cilacap (Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut), 10 titik di Kabupaten Banyumas (Banyumas, Sumpiuh, Kebasen, Kemranjen), 5 titik di Kabupaten Pemalang (Pulosari dan Moga), 6 titik di Kota Malang (Blimbing, Klojen, Lowokwaru), 2 titik di Jakarta Selatan (Cilandak dan Jagakarsa), 1 titik di Kota Depok (Cimanggis), 1 titik di Andir, Bandung, dan 1 titik di Padaherang, Pangandaran, yang terakhir adalah genangan sawah, bukan banjir permukiman. Berita mencakup 35 kecamatan; 13 kecamatan berberita tanpa titik terpetakan (Sayung, Cilodong, dan 11 kecamatan/kemantren di Sleman dan Kota Yogyakarta dari laporan BNPB 1 Desember 2026) karena artikelnya tidak menyebut desa/kelurahan lokasi banjirnya. Klik titiknya di peta atau namanya di daftar untuk detail dan hubungannya ke klaster satelit."
+          - paragraph [ref=e194]: "Daftar di atas digabung per artikel: satu artikel yang memetakan beberapa desa atau kecamatan tampil satu baris, jumlah titiknya tetap 39, artikelnya tidak diulang. Di detail kecamatan, liputan beberapa media atas kejadian yang sama juga digabung menjadi satu kartu kejadian dengan tautan “Sumber lain”, dan tiap kartu memisahkan tanggal kejadian, tanggal terbit, dan tanggal scene satelit."
+          - generic [ref=e195]: Cara membaca status. Kandidat genangan satelit berarti GFM menemukan piksel air pada scene terakhir yang mengamati kecamatan itu, dengan likelihood dan ukuran klaster yang cukup. Sinyal lemah berarti pikselnya ada tetapi kecil, likelihood-nya rendah, atau scenenya sudah berumur lebih dari 3 hari. Tidak terdeteksi berarti tidak ada genangan yang tertangkap pada pengamatan terakhirnya, bukan jaminan bebas banjir, terutama untuk genangan drainase perkotaan yang singkat. Di peta, genangan digambar sebagai poligon mengikuti bentuk pikselnya, bukan blok warna satu kecamatan dan bukan titik penanda.
+          - generic [ref=e196]: "Cakupan run ini: 2.153 kecamatan di seluruh 6 provinsi Pulau Jawa. Pada run 2 Desember 2026, Banten dan Jawa Barat tidak lagi memiliki kecamatan berstatus Kandidat, seluruh kecamatan tergenangnya (66 di Banten, 107 di Jawa Barat) turun ke Sinyal lemah karena scene pengamatnya berumur lebih dari 3 hari, bukan karena genangannya hilang. Kandidat terluas di DI Yogyakarta tetap Galur, Kulon Progo seluas 6,58 ha, sedangkan dua kecamatan di Kepulauan Seribu (DKI Jakarta) hanya berstatus sinyal lemah dari scene 21 November 2026 yang sudah berumur 11 hari, perlakukan sebagai petunjuk awal, bukan temuan."
+  - main [ref=e197]:
+    - region "Daftar kecamatan kandidat genangan terluas" [ref=e198]:
+      - heading "Kecamatan kandidat genangan terluas" [level=2] [ref=e199]
+      - paragraph [ref=e200]: "200 kecamatan berstatus Kandidat genangan satelit, diurutkan dari yang terluas. Daftar teks ini setara dengan peta: klik nama kecamatan atau tekan Enter saat namanya terfokus untuk membuka provinsinya, fokus ke petanya, dan membuka detailnya. Daftar seluruh kecamatan per provinsi, termasuk yang tidak terdeteksi dan belum teramati, muncul di panel kanan setelah provinsinya dipilih."
+      - list [ref=e201]:
+        - listitem [ref=e202]:
+          - button [ref=e203] [cursor=pointer]:
+            - generic [ref=e205]: UndaanKudus · Jawa Tengah
+            - generic [ref=e206]: 551,95 halikelihood 84%
+        - listitem [ref=e207]:
+          - button [ref=e208] [cursor=pointer]:
+            - generic [ref=e210]: SukoliloPati · Jawa Tengah
+            - generic [ref=e211]: 480,49 halikelihood 80%
+        - listitem [ref=e212]:
+          - button [ref=e213] [cursor=pointer]:
+            - generic [ref=e215]: BratiGrobogan · Jawa Tengah
+            - generic [ref=e216]: 381,81 halikelihood 86%
+        - listitem [ref=e217]:
+          - button [ref=e218] [cursor=pointer]:
+            - generic [ref=e220]: WedungDemak · Jawa Tengah
+            - generic [ref=e221]: 371,11 halikelihood 75%
+        - listitem [ref=e222]:
+          - button [ref=e223] [cursor=pointer]:
+            - generic [ref=e225]: BonangDemak · Jawa Tengah
+            - generic [ref=e226]: 341,36 halikelihood 73%
+        - listitem [ref=e227]:
+          - button [ref=e228] [cursor=pointer]:
+            - generic [ref=e230]: KayenPati · Jawa Tengah
+            - generic [ref=e231]: 212,53 halikelihood 82%
+        - listitem [ref=e232]:
+          - button [ref=e233] [cursor=pointer]:
+            - generic [ref=e235]: JombangJember · Jawa Timur
+            - generic [ref=e236]: 212,14 halikelihood 79%
+        - listitem [ref=e237]:
+          - button [ref=e238] [cursor=pointer]:
+            - generic [ref=e240]: SresehSampang · Jawa Timur
+            - generic [ref=e241]: 198,22 halikelihood 71%
+        - listitem [ref=e242]:
+          - button [ref=e243] [cursor=pointer]:
+            - generic [ref=e245]: WidangTuban · Jawa Timur
+            - generic [ref=e246]: 195,53 halikelihood 73%
+        - listitem [ref=e247]:
+          - button [ref=e248] [cursor=pointer]:
+            - generic [ref=e250]: JrengikSampang · Jawa Timur
+            - generic [ref=e251]: 191,84 halikelihood 77%
+        - listitem [ref=e252]:
+          - button [ref=e253] [cursor=pointer]:
+            - generic [ref=e255]: SayungDemak · Jawa Tengah
+            - generic [ref=e256]: 166,42 halikelihood 80%
+        - listitem [ref=e257]:
+          - button [ref=e258] [cursor=pointer]:
+            - generic [ref=e260]: DemakDemak · Jawa Tengah
+            - generic [ref=e261]: 155,99 halikelihood 71%
+        - listitem [ref=e262]:
+          - button [ref=e263] [cursor=pointer]:
+            - generic [ref=e265]: Karang TengahDemak · Jawa Tengah
+            - generic [ref=e266]: 98,02 halikelihood 74%
+        - listitem [ref=e267]:
+          - button [ref=e268] [cursor=pointer]:
+            - generic [ref=e270]: JabonSidoarjo · Jawa Timur
+            - generic [ref=e271]: 94,27 halikelihood 57%
+        - listitem [ref=e272]:
+          - button [ref=e273] [cursor=pointer]:
+            - generic [ref=e275]: MaduranLamongan · Jawa Timur
+            - generic [ref=e276]: 77,68 halikelihood 73%
+        - listitem [ref=e277]:
+          - button [ref=e278] [cursor=pointer]:
+            - generic [ref=e280]: Kota KendalKendal · Jawa Tengah
+            - generic [ref=e281]: 70,66 halikelihood 81%
+        - listitem [ref=e282]:
+          - button [ref=e283] [cursor=pointer]:
+            - generic [ref=e285]: SedatiSidoarjo · Jawa Timur
+            - generic [ref=e286]: 68,97 halikelihood 66%
+        - listitem [ref=e287]:
+          - button [ref=e288] [cursor=pointer]:
+            - generic [ref=e290]: UjungpangkahGresik · Jawa Timur
+            - generic [ref=e291]: 62,94 halikelihood 59%
+        - listitem [ref=e292]:
+          - button [ref=e293] [cursor=pointer]:
+            - generic [ref=e295]: BurnehBangkalan · Jawa Timur
+            - generic [ref=e296]: 57,69 halikelihood 75%
+        - listitem [ref=e297]:
+          - button [ref=e298] [cursor=pointer]:
+            - generic [ref=e300]: WonosalamDemak · Jawa Tengah
+            - generic [ref=e301]: 48,18 halikelihood 72%
+        - listitem [ref=e302]:
+          - button [ref=e303] [cursor=pointer]:
+            - generic [ref=e305]: BaurenoBojonegoro · Jawa Timur
+            - generic [ref=e306]: 43,52 halikelihood 70%
+        - listitem [ref=e307]:
+          - button [ref=e308] [cursor=pointer]:
+            - generic [ref=e310]: SekaranLamongan · Jawa Timur
+            - generic [ref=e311]: 37,71 halikelihood 74%
+        - listitem [ref=e312]:
+          - button [ref=e313] [cursor=pointer]:
+            - generic [ref=e315]: KaranganyarDemak · Jawa Tengah
+            - generic [ref=e316]: 37,00 halikelihood 84%
+        - listitem [ref=e317]:
+          - button [ref=e318] [cursor=pointer]:
+            - generic [ref=e320]: PlumpangTuban · Jawa Timur
+            - generic [ref=e321]: 35,66 halikelihood 72%
+        - listitem [ref=e322]:
+          - button [ref=e323] [cursor=pointer]:
+            - generic [ref=e325]: SukoliloKota Surabaya · Jawa Timur
+            - generic [ref=e326]: 35,49 halikelihood 67%
+        - listitem [ref=e327]:
+          - button [ref=e328] [cursor=pointer]:
+            - generic [ref=e330]: PecangaanJepara · Jawa Tengah
+            - generic [ref=e331]: 33,09 halikelihood 81%
+        - listitem [ref=e332]:
+          - button [ref=e333] [cursor=pointer]:
+            - generic [ref=e335]: KaliwunguKendal · Jawa Tengah
+            - generic [ref=e336]: 31,17 halikelihood 81%
+        - listitem [ref=e337]:
+          - button [ref=e338] [cursor=pointer]:
+            - generic [ref=e340]: Kepoh BaruBojonegoro · Jawa Timur
+            - generic [ref=e341]: 30,91 halikelihood 73%
+        - listitem [ref=e342]:
+          - button [ref=e343] [cursor=pointer]:
+            - generic [ref=e345]: TegowanuGrobogan · Jawa Tengah
+            - generic [ref=e346]: 29,95 halikelihood 71%
+        - listitem [ref=e347]:
+          - button [ref=e348] [cursor=pointer]:
+            - generic [ref=e350]: BungahGresik · Jawa Timur
+            - generic [ref=e351]: 25,89 halikelihood 60%
+        - listitem [ref=e352]:
+          - button [ref=e353] [cursor=pointer]:
+            - generic [ref=e355]: MijenDemak · Jawa Tengah
+            - generic [ref=e356]: 25,12 halikelihood 71%
+        - listitem [ref=e357]:
+          - button [ref=e358] [cursor=pointer]:
+            - generic [ref=e360]: ManyarGresik · Jawa Timur
+            - generic [ref=e361]: 25,06 halikelihood 55%
+        - listitem [ref=e362]:
+          - button [ref=e363] [cursor=pointer]:
+            - generic [ref=e365]: TanggulanginSidoarjo · Jawa Timur
+            - generic [ref=e366]: 24,59 halikelihood 65%
+        - listitem [ref=e367]:
+          - button [ref=e368] [cursor=pointer]:
+            - generic [ref=e370]: BuduranSidoarjo · Jawa Timur
+            - generic [ref=e371]: 24,35 halikelihood 59%
+        - listitem [ref=e372]:
+          - button [ref=e373] [cursor=pointer]:
+            - generic [ref=e375]: MejoboKudus · Jawa Tengah
+            - generic [ref=e376]: 24,34 halikelihood 71%
+        - listitem [ref=e377]:
+          - button [ref=e378] [cursor=pointer]:
+            - generic [ref=e380]: MerakurakTuban · Jawa Timur
+            - generic [ref=e381]: 24,24 halikelihood 85%
+        - listitem [ref=e382]:
+          - button [ref=e383] [cursor=pointer]:
+            - generic [ref=e385]: SidoarjoSidoarjo · Jawa Timur
+            - generic [ref=e386]: 23,91 halikelihood 58%
+        - listitem [ref=e387]:
+          - button [ref=e388] [cursor=pointer]:
+            - generic [ref=e390]: SidayuGresik · Jawa Timur
+            - generic [ref=e391]: 23,11 halikelihood 56%
+        - listitem [ref=e392]:
+          - button [ref=e393] [cursor=pointer]:
+            - generic [ref=e395]: TembelangJombang · Jawa Timur
+            - generic [ref=e396]: 22,40 halikelihood 74%
+        - listitem [ref=e397]:
+          - button [ref=e398] [cursor=pointer]:
+            - generic [ref=e400]: YosowilangunLumajang · Jawa Timur
+            - generic [ref=e401]: 22,36 halikelihood 80%
+        - listitem [ref=e402]:
+          - button [ref=e403] [cursor=pointer]:
+            - generic [ref=e405]: PatebonKendal · Jawa Tengah
+            - generic [ref=e406]: 21,01 halikelihood 80%
+        - listitem [ref=e407]:
+          - button [ref=e408] [cursor=pointer]:
+            - generic [ref=e410]: JatirotoLumajang · Jawa Timur
+            - generic [ref=e411]: 20,76 halikelihood 77%
+        - listitem [ref=e412]:
+          - button [ref=e413] [cursor=pointer]:
+            - generic [ref=e415]: TemayangBojonegoro · Jawa Timur
+            - generic [ref=e416]: 19,57 halikelihood 99%
+        - listitem [ref=e417]:
+          - button [ref=e418] [cursor=pointer]:
+            - generic [ref=e420]: KratonPasuruan · Jawa Timur
+            - generic [ref=e421]: 19,32 halikelihood 67%
+        - listitem [ref=e422]:
+          - button [ref=e423] [cursor=pointer]:
+            - generic [ref=e425]: BatuwarnoWonogiri · Jawa Tengah
+            - generic [ref=e426]: 19,15 halikelihood 74%
+        - listitem [ref=e427]:
+          - button [ref=e428] [cursor=pointer]:
+            - generic [ref=e430]: RungkutKota Surabaya · Jawa Timur
+            - generic [ref=e431]: 18,89 halikelihood 66%
+        - listitem [ref=e432]:
+          - button [ref=e433] [cursor=pointer]:
+            - generic [ref=e435]: LarenLamongan · Jawa Timur
+            - generic [ref=e436]: 18,47 halikelihood 74%
+        - listitem [ref=e437]:
+          - button [ref=e438] [cursor=pointer]:
+            - generic [ref=e440]: Karang GenengLamongan · Jawa Timur
+            - generic [ref=e441]: 18,08 halikelihood 71%
+        - listitem [ref=e442]:
+          - button [ref=e443] [cursor=pointer]:
+            - generic [ref=e445]: PangarenganSampang · Jawa Timur
+            - generic [ref=e446]: 18,07 halikelihood 70%
+        - listitem [ref=e447]:
+          - button [ref=e448] [cursor=pointer]:
+            - generic [ref=e450]: BlegaBangkalan · Jawa Timur
+            - generic [ref=e451]: 18,02 halikelihood 76%
+        - listitem [ref=e452]:
+          - button [ref=e453] [cursor=pointer]:
+            - generic [ref=e455]: TempursariLumajang · Jawa Timur
+            - generic [ref=e456]: 17,34 halikelihood 57%
+        - listitem [ref=e457]:
+          - button [ref=e458] [cursor=pointer]:
+            - generic [ref=e460]: KebonagungDemak · Jawa Tengah
+            - generic [ref=e461]: 16,46 halikelihood 70%
+        - listitem [ref=e462]:
+          - button [ref=e463] [cursor=pointer]:
+            - generic [ref=e465]: RejosoNganjuk · Jawa Timur
+            - generic [ref=e466]: 16,15 halikelihood 100%
+        - listitem [ref=e467]:
+          - button [ref=e468] [cursor=pointer]:
+            - generic [ref=e470]: JatiKudus · Jawa Tengah
+            - generic [ref=e471]: 15,98 halikelihood 71%
+        - listitem [ref=e472]:
+          - button [ref=e473] [cursor=pointer]:
+            - generic [ref=e475]: TuguKota Semarang · Jawa Tengah
+            - generic [ref=e476]: 15,20 halikelihood 81%
+        - listitem [ref=e477]:
+          - button [ref=e478] [cursor=pointer]:
+            - generic [ref=e480]: PorongSidoarjo · Jawa Timur
+            - generic [ref=e481]: 14,93 halikelihood 62%
+        - listitem [ref=e482]:
+          - button [ref=e483] [cursor=pointer]:
+            - generic [ref=e485]: RengelTuban · Jawa Timur
+            - generic [ref=e486]: 13,97 halikelihood 71%
+        - listitem [ref=e487]:
+          - button [ref=e488] [cursor=pointer]:
+            - generic [ref=e490]: KlambuGrobogan · Jawa Tengah
+            - generic [ref=e491]: 13,44 halikelihood 67%
+        - listitem [ref=e492]:
+          - button [ref=e493] [cursor=pointer]:
+            - generic [ref=e495]: PringapusSemarang · Jawa Tengah
+            - generic [ref=e496]: 13,33 halikelihood 95%
+        - listitem [ref=e497]:
+          - button [ref=e498] [cursor=pointer]:
+            - generic [ref=e500]: KradenanBlora · Jawa Tengah
+            - generic [ref=e501]: 12,89 halikelihood 78%
+        - listitem [ref=e502]:
+          - button [ref=e503] [cursor=pointer]:
+            - generic [ref=e505]: GodongGrobogan · Jawa Tengah
+            - generic [ref=e506]: 12,60 halikelihood 70%
+        - listitem [ref=e507]:
+          - button [ref=e508] [cursor=pointer]:
+            - generic [ref=e510]: GapuraSumenep · Jawa Timur
+            - generic [ref=e511]: 12,21 halikelihood 70%
+        - listitem [ref=e512]:
+          - button [ref=e513] [cursor=pointer]:
+            - generic [ref=e515]: GiriwoyoWonogiri · Jawa Tengah
+            - generic [ref=e516]: 11,84 halikelihood 66%
+        - listitem [ref=e517]:
+          - button [ref=e518] [cursor=pointer]:
+            - generic [ref=e520]: KedungJepara · Jawa Tengah
+            - generic [ref=e521]: 11,68 halikelihood 82%
+        - listitem [ref=e522]:
+          - button [ref=e523] [cursor=pointer]:
+            - generic [ref=e525]: CandiSidoarjo · Jawa Timur
+            - generic [ref=e526]: 11,42 halikelihood 59%
+        - listitem [ref=e527]:
+          - button [ref=e528] [cursor=pointer]:
+            - generic [ref=e530]: MangaranSitubondo · Jawa Timur
+            - generic [ref=e531]: 11,37 halikelihood 62%
+        - listitem [ref=e532]:
+          - button [ref=e533] [cursor=pointer]:
+            - generic [ref=e535]: BalenBojonegoro · Jawa Timur
+            - generic [ref=e536]: 10,94 halikelihood 71%
+        - listitem [ref=e537]:
+          - button [ref=e538] [cursor=pointer]:
+            - generic [ref=e540]: Tanah MerahBangkalan · Jawa Timur
+            - generic [ref=e541]: 10,94 halikelihood 75%
+        - listitem [ref=e542]:
+          - button [ref=e543] [cursor=pointer]:
+            - generic [ref=e545]: JatiyosoKaranganyar · Jawa Tengah
+            - generic [ref=e546]: 10,00 halikelihood 91%
+        - listitem [ref=e547]:
+          - button [ref=e548] [cursor=pointer]:
+            - generic [ref=e550]: SukodonoLumajang · Jawa Timur
+            - generic [ref=e551]: 9,26 halikelihood 75%
+        - listitem [ref=e552]:
+          - button [ref=e553] [cursor=pointer]:
+            - generic [ref=e555]: KedungtubanBlora · Jawa Tengah
+            - generic [ref=e556]: 8,99 halikelihood 80%
+        - listitem [ref=e557]:
+          - button [ref=e558] [cursor=pointer]:
+            - generic [ref=e560]: DukunGresik · Jawa Timur
+            - generic [ref=e561]: 8,89 halikelihood 68%
+        - listitem [ref=e562]:
+          - button [ref=e563] [cursor=pointer]:
+            - generic [ref=e565]: MojosariMojokerto · Jawa Timur
+            - generic [ref=e566]: 8,69 halikelihood 77%
+        - listitem [ref=e567]:
+          - button [ref=e568] [cursor=pointer]:
+            - generic [ref=e570]: MargoyosoPati · Jawa Tengah
+            - generic [ref=e571]: 8,31 halikelihood 72%
+        - listitem [ref=e572]:
+          - button [ref=e573] [cursor=pointer]:
+            - generic [ref=e575]: GunturDemak · Jawa Tengah
+            - generic [ref=e576]: 8,21 halikelihood 71%
+        - listitem [ref=e577]:
+          - button [ref=e578] [cursor=pointer]:
+            - generic [ref=e580]: Semarang UtaraKota Semarang · Jawa Tengah
+            - generic [ref=e581]: 8,11 halikelihood 82%
+        - listitem [ref=e582]:
+          - button [ref=e583] [cursor=pointer]:
+            - generic [ref=e585]: KanorBojonegoro · Jawa Timur
+            - generic [ref=e586]: 8,06 halikelihood 70%
+        - listitem [ref=e587]:
+          - button [ref=e588] [cursor=pointer]:
+            - generic [ref=e590]: JenuTuban · Jawa Timur
+            - generic [ref=e591]: 7,97 halikelihood 81%
+        - listitem [ref=e592]:
+          - button [ref=e593] [cursor=pointer]:
+            - generic [ref=e595]: KamalBangkalan · Jawa Timur
+            - generic [ref=e596]: 7,77 halikelihood 73%
+        - listitem [ref=e597]:
+          - button [ref=e598] [cursor=pointer]:
+            - generic [ref=e600]: GendingProbolinggo · Jawa Timur
+            - generic [ref=e601]: 7,71 halikelihood 75%
+        - listitem [ref=e602]:
+          - button [ref=e603] [cursor=pointer]:
+            - generic [ref=e605]: SawooPonorogo · Jawa Timur
+            - generic [ref=e606]: 7,70 halikelihood 87%
+        - listitem [ref=e607]:
+          - button [ref=e608] [cursor=pointer]:
+            - generic [ref=e610]: PakisajiMalang · Jawa Timur
+            - generic [ref=e611]: 7,70 halikelihood 73%
+        - listitem [ref=e612]:
+          - button [ref=e613] [cursor=pointer]:
+            - generic [ref=e615]: TorjunSampang · Jawa Timur
+            - generic [ref=e616]: 7,03 halikelihood 77%
+        - listitem [ref=e617]:
+          - button [ref=e618] [cursor=pointer]:
+            - generic [ref=e620]: JapahBlora · Jawa Tengah
+            - generic [ref=e621]: 6,99 halikelihood 100%
+        - listitem [ref=e622]:
+          - button [ref=e623] [cursor=pointer]:
+            - generic [ref=e625]: PademawuPamekasan · Jawa Timur
+            - generic [ref=e626]: 6,93 halikelihood 67%
+        - listitem [ref=e627]:
+          - button [ref=e628] [cursor=pointer]:
+            - generic [ref=e630]: TayuPati · Jawa Tengah
+            - generic [ref=e631]: 6,89 halikelihood 73%
+        - listitem [ref=e632]:
+          - button [ref=e633] [cursor=pointer]:
+            - generic [ref=e635]: BrangsongKendal · Jawa Tengah
+            - generic [ref=e636]: 6,60 halikelihood 74%
+        - listitem [ref=e637]:
+          - button [ref=e638] [cursor=pointer]:
+            - generic [ref=e640]: GalurKulon Progo · DI Yogyakarta
+            - generic [ref=e641]: 6,58 halikelihood 81%
+        - listitem [ref=e642]:
+          - button [ref=e643] [cursor=pointer]:
+            - generic [ref=e645]: PurwodadiGrobogan · Jawa Tengah
+            - generic [ref=e646]: 6,20 halikelihood 70%
+        - listitem [ref=e647]:
+          - button [ref=e648] [cursor=pointer]:
+            - generic [ref=e650]: KenjeranKota Surabaya · Jawa Timur
+            - generic [ref=e651]: 5,81 halikelihood 66%
+        - listitem [ref=e652]:
+          - button [ref=e653] [cursor=pointer]:
+            - generic [ref=e655]: KerekTuban · Jawa Timur
+            - generic [ref=e656]: 5,52 halikelihood 72%
+        - listitem [ref=e657]:
+          - button [ref=e658] [cursor=pointer]:
+            - generic [ref=e660]: DuduksampeyanGresik · Jawa Timur
+            - generic [ref=e661]: 5,37 halikelihood 58%
+        - listitem [ref=e662]:
+          - button [ref=e663] [cursor=pointer]:
+            - generic [ref=e665]: RowokangkungLumajang · Jawa Timur
+            - generic [ref=e666]: 5,26 halikelihood 76%
+        - listitem [ref=e667]:
+          - button [ref=e668] [cursor=pointer]:
+            - generic [ref=e670]: TawangharjoGrobogan · Jawa Tengah
+            - generic [ref=e671]: 5,08 halikelihood 70%
+        - listitem [ref=e672]:
+          - button [ref=e673] [cursor=pointer]:
+            - generic [ref=e675]: LamonganLamongan · Jawa Timur
+            - generic [ref=e676]: 4,98 halikelihood 71%
+        - listitem [ref=e677]:
+          - button [ref=e678] [cursor=pointer]:
+            - generic [ref=e680]: LumajangLumajang · Jawa Timur
+            - generic [ref=e681]: 4,92 halikelihood 75%
+        - listitem [ref=e682]:
+          - button [ref=e683] [cursor=pointer]:
+            - generic [ref=e685]: TanggulJember · Jawa Timur
+            - generic [ref=e686]: 4,77 halikelihood 75%
+        - listitem [ref=e687]:
+          - button [ref=e688] [cursor=pointer]:
+            - generic [ref=e690]: GajahDemak · Jawa Tengah
+            - generic [ref=e691]: 4,69 halikelihood 78%
+        - listitem [ref=e692]:
+          - button [ref=e693] [cursor=pointer]:
+            - generic [ref=e695]: GlagahLamongan · Jawa Timur
+            - generic [ref=e696]: 4,59 halikelihood 71%
+        - listitem [ref=e697]:
+          - button [ref=e698] [cursor=pointer]:
+            - generic [ref=e700]: BenjengGresik · Jawa Timur
+            - generic [ref=e701]: 4,54 halikelihood 70%
+        - listitem [ref=e702]:
+          - button [ref=e703] [cursor=pointer]:
+            - generic [ref=e705]: MaronProbolinggo · Jawa Timur
+            - generic [ref=e706]: 4,44 halikelihood 76%
+        - listitem [ref=e707]:
+          - button [ref=e708] [cursor=pointer]:
+            - generic [ref=e710]: SaronggiSumenep · Jawa Timur
+            - generic [ref=e711]: 4,30 halikelihood 62%
+        - listitem [ref=e712]:
+          - button [ref=e713] [cursor=pointer]:
+            - generic [ref=e715]: SubohSitubondo · Jawa Timur
+            - generic [ref=e716]: 4,15 halikelihood 74%
+        - listitem [ref=e717]:
+          - button [ref=e718] [cursor=pointer]:
+            - generic [ref=e720]: PasirianLumajang · Jawa Timur
+            - generic [ref=e721]: 3,85 halikelihood 56%
+        - listitem [ref=e722]:
+          - button [ref=e723] [cursor=pointer]:
+            - generic [ref=e725]: DukuhsetiPati · Jawa Tengah
+            - generic [ref=e726]: 3,82 halikelihood 71%
+        - listitem [ref=e727]:
+          - button [ref=e728] [cursor=pointer]:
+            - generic [ref=e730]: GenukKota Semarang · Jawa Tengah
+            - generic [ref=e731]: 3,76 halikelihood 83%
+        - listitem [ref=e732]:
+          - button [ref=e733] [cursor=pointer]:
+            - generic [ref=e735]: GiligentengSumenep · Jawa Timur
+            - generic [ref=e736]: 3,76 halikelihood 73%
+        - listitem [ref=e737]:
+          - button [ref=e738] [cursor=pointer]:
+            - generic [ref=e740]: PulungPonorogo · Jawa Timur
+            - generic [ref=e741]: 3,66 halikelihood 90%
+        - listitem [ref=e742]:
+          - button [ref=e743] [cursor=pointer]:
+            - generic [ref=e745]: SemampirKota Surabaya · Jawa Timur
+            - generic [ref=e746]: 3,56 halikelihood 69%
+        - listitem [ref=e747]:
+          - button [ref=e748] [cursor=pointer]:
+            - generic [ref=e750]: ArosbayaBangkalan · Jawa Timur
+            - generic [ref=e751]: 3,47 halikelihood 72%
+        - listitem [ref=e752]:
+          - button [ref=e753] [cursor=pointer]:
+            - generic [ref=e755]: Waduk RawapeningSemarang · Jawa Tengah
+            - generic [ref=e756]: 3,37 halikelihood 94%
+        - listitem [ref=e757]:
+          - button [ref=e758] [cursor=pointer]:
+            - generic [ref=e760]: PeteronganJombang · Jawa Timur
+            - generic [ref=e761]: 3,27 halikelihood 76%
+        - listitem [ref=e762]:
+          - button [ref=e763] [cursor=pointer]:
+            - generic [ref=e765]: PunggingMojokerto · Jawa Timur
+            - generic [ref=e766]: 3,22 halikelihood 75%
+        - listitem [ref=e767]:
+          - button [ref=e768] [cursor=pointer]:
+            - generic [ref=e770]: WiyungKota Surabaya · Jawa Timur
+            - generic [ref=e771]: 2,88 halikelihood 71%
+        - listitem [ref=e772]:
+          - button [ref=e773] [cursor=pointer]:
+            - generic [ref=e775]: SocahBangkalan · Jawa Timur
+            - generic [ref=e776]: 2,59 halikelihood 77%
+        - listitem [ref=e777]:
+          - button [ref=e778] [cursor=pointer]:
+            - generic [ref=e780]: BangsalsariJember · Jawa Timur
+            - generic [ref=e781]: 2,48 halikelihood 75%
+        - listitem [ref=e782]:
+          - button [ref=e783] [cursor=pointer]:
+            - generic [ref=e785]: SrandakanBantul · DI Yogyakarta
+            - generic [ref=e786]: 2,39 halikelihood 80%
+        - listitem [ref=e787]:
+          - button [ref=e788] [cursor=pointer]:
+            - generic [ref=e790]: BenowoKota Surabaya · Jawa Timur
+            - generic [ref=e791]: 2,39 halikelihood 61%
+        - listitem [ref=e792]:
+          - button [ref=e793] [cursor=pointer]:
+            - generic [ref=e795]: PlupuhSragen · Jawa Tengah
+            - generic [ref=e796]: 2,25 halikelihood 81%
+        - listitem [ref=e797]:
+          - button [ref=e798] [cursor=pointer]:
+            - generic [ref=e800]: KaliangetSumenep · Jawa Timur
+            - generic [ref=e801]: 2,25 halikelihood 58%
+        - listitem [ref=e802]:
+          - button [ref=e803] [cursor=pointer]:
+            - generic [ref=e805]: KalinyamatanJepara · Jawa Tengah
+            - generic [ref=e806]: 2,05 halikelihood 73%
+        - listitem [ref=e807]:
+          - button [ref=e808] [cursor=pointer]:
+            - generic [ref=e810]: KraksaanProbolinggo · Jawa Timur
+            - generic [ref=e811]: 2,05 halikelihood 54%
+        - listitem [ref=e812]:
+          - button [ref=e813] [cursor=pointer]:
+            - generic [ref=e815]: SukapuraProbolinggo · Jawa Timur
+            - generic [ref=e816]: 2,05 halikelihood 61%
+        - listitem [ref=e817]:
+          - button [ref=e818] [cursor=pointer]:
+            - generic [ref=e820]: BrondongLamongan · Jawa Timur
+            - generic [ref=e821]: 2,05 halikelihood 71%
+        - listitem [ref=e822]:
+          - button [ref=e823] [cursor=pointer]:
+            - generic [ref=e825]: TekungLumajang · Jawa Timur
+            - generic [ref=e826]: 1,95 halikelihood 76%
+        - listitem [ref=e827]:
+          - button [ref=e828] [cursor=pointer]:
+            - generic [ref=e830]: PancengGresik · Jawa Timur
+            - generic [ref=e831]: 1,95 halikelihood 72%
+        - listitem [ref=e832]:
+          - button [ref=e833] [cursor=pointer]:
+            - generic [ref=e835]: GroboganGrobogan · Jawa Tengah
+            - generic [ref=e836]: 1,91 halikelihood 73%
+        - listitem [ref=e837]:
+          - button [ref=e838] [cursor=pointer]:
+            - generic [ref=e840]: NalumsariJepara · Jawa Tengah
+            - generic [ref=e841]: 1,81 halikelihood 80%
+        - listitem [ref=e842]:
+          - button [ref=e843] [cursor=pointer]:
+            - generic [ref=e845]: MegaluhJombang · Jawa Timur
+            - generic [ref=e846]: 1,71 halikelihood 73%
+        - listitem [ref=e847]:
+          - button [ref=e848] [cursor=pointer]:
+            - generic [ref=e850]: Gumuk MasJember · Jawa Timur
+            - generic [ref=e851]: 1,56 halikelihood 53%
+        - listitem [ref=e852]:
+          - button [ref=e853] [cursor=pointer]:
+            - generic [ref=e855]: BangilPasuruan · Jawa Timur
+            - generic [ref=e856]: 1,56 halikelihood 58%
+        - listitem [ref=e857]:
+          - button [ref=e858] [cursor=pointer]:
+            - generic [ref=e860]: KesambenJombang · Jawa Timur
+            - generic [ref=e861]: 1,51 halikelihood 74%
+        - listitem [ref=e862]:
+          - button [ref=e863] [cursor=pointer]:
+            - generic [ref=e865]: KalitengahLamongan · Jawa Timur
+            - generic [ref=e866]: 1,47 halikelihood 69%
+        - listitem [ref=e867]:
+          - button [ref=e868] [cursor=pointer]:
+            - generic [ref=e870]: TuriLamongan · Jawa Timur
+            - generic [ref=e871]: 1,47 halikelihood 73%
+        - listitem [ref=e872]:
+          - button [ref=e873] [cursor=pointer]:
+            - generic [ref=e875]: SumbersukoLumajang · Jawa Timur
+            - generic [ref=e876]: 1,46 halikelihood 76%
+        - listitem [ref=e877]:
+          - button [ref=e878] [cursor=pointer]:
+            - generic [ref=e880]: ArjosariPacitan · Jawa Timur
+            - generic [ref=e881]: 1,41 halikelihood 63%
+        - listitem [ref=e882]:
+          - button [ref=e883] [cursor=pointer]:
+            - generic [ref=e885]: DringuProbolinggo · Jawa Timur
+            - generic [ref=e886]: 1,41 halikelihood 65%
+        - listitem [ref=e887]:
+          - button [ref=e888] [cursor=pointer]:
+            - generic [ref=e890]: RowosariKendal · Jawa Tengah
+            - generic [ref=e891]: 1,37 halikelihood 71%
+        - listitem [ref=e892]:
+          - button [ref=e893] [cursor=pointer]:
+            - generic [ref=e895]: GresikGresik · Jawa Timur
+            - generic [ref=e896]: 1,37 halikelihood 75%
+        - listitem [ref=e897]:
+          - button [ref=e898] [cursor=pointer]:
+            - generic [ref=e900]: KebomasGresik · Jawa Timur
+            - generic [ref=e901]: 1,37 halikelihood 65%
+        - listitem [ref=e902]:
+          - button [ref=e903] [cursor=pointer]:
+            - generic [ref=e905]: BlimbingsariBanyuwangi · Jawa Timur
+            - generic [ref=e906]: 1,36 halikelihood 53%
+        - listitem [ref=e907]:
+          - button [ref=e908] [cursor=pointer]:
+            - generic [ref=e910]: CermeGresik · Jawa Timur
+            - generic [ref=e911]: 1,32 halikelihood 67%
+        - listitem [ref=e912]:
+          - button [ref=e913] [cursor=pointer]:
+            - generic [ref=e915]: KedungpringLamongan · Jawa Timur
+            - generic [ref=e916]: 1,27 halikelihood 63%
+        - listitem [ref=e917]:
+          - button [ref=e918] [cursor=pointer]:
+            - generic [ref=e920]: GedanganSidoarjo · Jawa Timur
+            - generic [ref=e921]: 1,22 halikelihood 75%
+        - listitem [ref=e922]:
+          - button [ref=e923] [cursor=pointer]:
+            - generic [ref=e925]: BanyuatesSampang · Jawa Timur
+            - generic [ref=e926]: 1,22 halikelihood 80%
+        - listitem [ref=e927]:
+          - button [ref=e928] [cursor=pointer]:
+            - generic [ref=e930]: ModoLamongan · Jawa Timur
+            - generic [ref=e931]: 1,17 halikelihood 71%
+        - listitem [ref=e932]:
+          - button [ref=e933] [cursor=pointer]:
+            - generic [ref=e935]: BesukiSitubondo · Jawa Timur
+            - generic [ref=e936]: 1,12 halikelihood 64%
+        - listitem [ref=e937]:
+          - button [ref=e938] [cursor=pointer]:
+            - generic [ref=e940]: MulyorejoKota Surabaya · Jawa Timur
+            - generic [ref=e941]: 1,07 halikelihood 80%
+        - listitem [ref=e942]:
+          - button [ref=e943] [cursor=pointer]:
+            - generic [ref=e945]: ModungBangkalan · Jawa Timur
+            - generic [ref=e946]: 1,03 halikelihood 57%
+        - listitem [ref=e947]:
+          - button [ref=e948] [cursor=pointer]:
+            - generic [ref=e950]: WaruSidoarjo · Jawa Timur
+            - generic [ref=e951]: 0,98 halikelihood 54%
+        - listitem [ref=e952]:
+          - button [ref=e953] [cursor=pointer]:
+            - generic [ref=e955]: KesambenBlitar · Jawa Timur
+            - generic [ref=e956]: 0,93 halikelihood 71%
+        - listitem [ref=e957]:
+          - button [ref=e958] [cursor=pointer]:
+            - generic [ref=e960]: WonosariBondowoso · Jawa Timur
+            - generic [ref=e961]: 0,93 halikelihood 75%
+        - listitem [ref=e962]:
+          - button [ref=e963] [cursor=pointer]:
+            - generic [ref=e965]: PakalKota Surabaya · Jawa Timur
+            - generic [ref=e966]: 0,93 halikelihood 70%
+        - listitem [ref=e967]:
+          - button [ref=e968] [cursor=pointer]:
+            - generic [ref=e970]: BanyubiruSemarang · Jawa Tengah
+            - generic [ref=e971]: 0,88 halikelihood 83%
+        - listitem [ref=e972]:
+          - button [ref=e973] [cursor=pointer]:
+            - generic [ref=e975]: PanggungrejoKota Pasuruan · Jawa Timur
+            - generic [ref=e976]: 0,88 halikelihood 62%
+        - listitem [ref=e977]:
+          - button [ref=e978] [cursor=pointer]:
+            - generic [ref=e980]: SumberasihProbolinggo · Jawa Timur
+            - generic [ref=e981]: 0,83 halikelihood 90%
+        - listitem [ref=e982]:
+          - button [ref=e983] [cursor=pointer]:
+            - generic [ref=e985]: CepiringKendal · Jawa Tengah
+            - generic [ref=e986]: 0,78 halikelihood 74%
+        - listitem [ref=e987]:
+          - button [ref=e988] [cursor=pointer]:
+            - generic [ref=e990]: GalisPamekasan · Jawa Timur
+            - generic [ref=e991]: 0,78 halikelihood 59%
+        - listitem [ref=e992]:
+          - button [ref=e993] [cursor=pointer]:
+            - generic [ref=e995]: DempetDemak · Jawa Tengah
+            - generic [ref=e996]: 0,73 halikelihood 70%
+        - listitem [ref=e997]:
+          - button [ref=e998] [cursor=pointer]:
+            - generic [ref=e1000]: KaranganyarKaranganyar · Jawa Tengah
+            - generic [ref=e1001]: 0,68 halikelihood 71%
+        - listitem [ref=e1002]:
+          - button [ref=e1003] [cursor=pointer]:
+            - generic [ref=e1005]: KarangrayungGrobogan · Jawa Tengah
+            - generic [ref=e1006]: 0,68 halikelihood 74%
+        - listitem [ref=e1007]:
+          - button [ref=e1008] [cursor=pointer]:
+            - generic [ref=e1010]: DonorojoJepara · Jawa Tengah
+            - generic [ref=e1011]: 0,64 halikelihood 87%
+        - listitem [ref=e1012]:
+          - button [ref=e1013] [cursor=pointer]:
+            - generic [ref=e1015]: BanyuwangiBanyuwangi · Jawa Timur
+            - generic [ref=e1016]: 0,63 halikelihood 54%
+        - listitem [ref=e1017]:
+          - button [ref=e1018] [cursor=pointer]:
+            - generic [ref=e1020]: BanyuputihSitubondo · Jawa Timur
+            - generic [ref=e1021]: 0,63 halikelihood 53%
+        - listitem [ref=e1022]:
+          - button [ref=e1023] [cursor=pointer]:
+            - generic [ref=e1025]: JangkarSitubondo · Jawa Timur
+            - generic [ref=e1026]: 0,63 halikelihood 50%
+        - listitem [ref=e1027]:
+          - button [ref=e1028] [cursor=pointer]:
+            - generic [ref=e1030]: PanarukanSitubondo · Jawa Timur
+            - generic [ref=e1031]: 0,63 halikelihood 59%
+        - listitem [ref=e1032]:
+          - button [ref=e1033] [cursor=pointer]:
+            - generic [ref=e1035]: BatanganPati · Jawa Tengah
+            - generic [ref=e1036]: 0,59 halikelihood 80%
+        - listitem [ref=e1037]:
+          - button [ref=e1038] [cursor=pointer]:
+            - generic [ref=e1040]: BangkalanBangkalan · Jawa Timur
+            - generic [ref=e1041]: 0,59 halikelihood 72%
+        - listitem [ref=e1042]:
+          - button [ref=e1043] [cursor=pointer]:
+            - generic [ref=e1045]: KretekBantul · DI Yogyakarta
+            - generic [ref=e1046]: 0,58 halikelihood 71%
+        - listitem [ref=e1047]:
+          - button [ref=e1048] [cursor=pointer]:
+            - generic [ref=e1050]: SukodonoSragen · Jawa Tengah
+            - generic [ref=e1051]: 0,54 halikelihood 84%
+        - listitem [ref=e1052]:
+          - button [ref=e1053] [cursor=pointer]:
+            - generic [ref=e1055]: KabatBanyuwangi · Jawa Timur
+            - generic [ref=e1056]: 0,54 halikelihood 58%
+        - listitem [ref=e1057]:
+          - button [ref=e1058] [cursor=pointer]:
+            - generic [ref=e1060]: KarangbinangunLamongan · Jawa Timur
+            - generic [ref=e1061]: 0,54 halikelihood 72%
+        - listitem [ref=e1062]:
+          - button [ref=e1063] [cursor=pointer]:
+            - generic [ref=e1065]: PragaanSumenep · Jawa Timur
+            - generic [ref=e1066]: 0,54 halikelihood 61%
+        - listitem [ref=e1067]:
+          - button [ref=e1068] [cursor=pointer]:
+            - generic [ref=e1070]: CepuBlora · Jawa Tengah
+            - generic [ref=e1071]: 0,49 halikelihood 68%
+        - listitem [ref=e1072]:
+          - button [ref=e1073] [cursor=pointer]:
+            - generic [ref=e1075]: TirisProbolinggo · Jawa Timur
+            - generic [ref=e1076]: 0,49 halikelihood 62%
+        - listitem [ref=e1077]:
+          - button [ref=e1078] [cursor=pointer]:
+            - generic [ref=e1080]: BugulkidulKota Pasuruan · Jawa Timur
+            - generic [ref=e1081]: 0,49 halikelihood 62%
+        - listitem [ref=e1082]:
+          - button [ref=e1083] [cursor=pointer]:
+            - generic [ref=e1085]: KraganRembang · Jawa Tengah
+            - generic [ref=e1086]: 0,44 halikelihood 71%
+        - listitem [ref=e1087]:
+          - button [ref=e1088] [cursor=pointer]:
+            - generic [ref=e1090]: MlandinganSitubondo · Jawa Timur
+            - generic [ref=e1091]: 0,44 halikelihood 70%
+        - listitem [ref=e1092]:
+          - button [ref=e1093] [cursor=pointer]:
+            - generic [ref=e1095]: SampangSampang · Jawa Timur
+            - generic [ref=e1096]: 0,44 halikelihood 58%
+        - listitem [ref=e1097]:
+          - button [ref=e1098] [cursor=pointer]:
+            - generic [ref=e1100]: BatuputihSumenep · Jawa Timur
+            - generic [ref=e1101]: 0,44 halikelihood 52%
+        - listitem [ref=e1102]:
+          - button [ref=e1103] [cursor=pointer]:
+            - generic [ref=e1105]: WirosariGrobogan · Jawa Tengah
+            - generic [ref=e1106]: 0,39 halikelihood 73%
+        - listitem [ref=e1107]:
+          - button [ref=e1108] [cursor=pointer]:
+            - generic [ref=e1110]: KlakahLumajang · Jawa Timur
+            - generic [ref=e1111]: 0,39 halikelihood 54%
+        - listitem [ref=e1112]:
+          - button [ref=e1113] [cursor=pointer]:
+            - generic [ref=e1115]: RembangRembang · Jawa Tengah
+            - generic [ref=e1116]: 0,34 halikelihood 74%
+        - listitem [ref=e1117]:
+          - button [ref=e1118] [cursor=pointer]:
+            - generic [ref=e1120]: Semarang BaratKota Semarang · Jawa Tengah
+            - generic [ref=e1121]: 0,34 halikelihood 93%
+        - listitem [ref=e1122]:
+          - button [ref=e1123] [cursor=pointer]:
+            - generic [ref=e1125]: AmbuluJember · Jawa Timur
+            - generic [ref=e1126]: 0,34 halikelihood 50%
+        - listitem [ref=e1127]:
+          - button [ref=e1128] [cursor=pointer]:
+            - generic [ref=e1130]: SokoTuban · Jawa Timur
+            - generic [ref=e1131]: 0,34 halikelihood 74%
+        - listitem [ref=e1132]:
+          - button [ref=e1133] [cursor=pointer]:
+            - generic [ref=e1135]: JekuloKudus · Jawa Tengah
+            - generic [ref=e1136]: 0,29 halikelihood 65%
+        - listitem [ref=e1137]:
+          - button [ref=e1138] [cursor=pointer]:
+            - generic [ref=e1140]: LendahKulon Progo · DI Yogyakarta
+            - generic [ref=e1141]: 0,29 halikelihood 72%
+        - listitem [ref=e1142]:
+          - button [ref=e1143] [cursor=pointer]:
+            - generic [ref=e1145]: GratiPasuruan · Jawa Timur
+            - generic [ref=e1146]: 0,29 halikelihood 65%
+        - listitem [ref=e1147]:
+          - button [ref=e1148] [cursor=pointer]:
+            - generic [ref=e1150]: TrangkilPati · Jawa Tengah
+            - generic [ref=e1151]: 0,24 halikelihood 63%
+        - listitem [ref=e1152]:
+          - button [ref=e1153] [cursor=pointer]:
+            - generic [ref=e1155]: GayamBojonegoro · Jawa Timur
+            - generic [ref=e1156]: 0,24 halikelihood 62%
+        - listitem [ref=e1157]:
+          - button [ref=e1158] [cursor=pointer]:
+            - generic [ref=e1160]: GeyerGrobogan · Jawa Tengah
+            - generic [ref=e1161]: 0,20 halikelihood 65%
+        - listitem [ref=e1162]:
+          - button [ref=e1163] [cursor=pointer]:
+            - generic [ref=e1165]: JuwanaPati · Jawa Tengah
+            - generic [ref=e1166]: 0,20 halikelihood 83%
+        - listitem [ref=e1167]:
+          - button [ref=e1168] [cursor=pointer]:
+            - generic [ref=e1170]: ArjasaSitubondo · Jawa Timur
+            - generic [ref=e1171]: 0,20 halikelihood 63%
+        - listitem [ref=e1172]:
+          - button [ref=e1173] [cursor=pointer]:
+            - generic [ref=e1175]: KwanyarBangkalan · Jawa Timur
+            - generic [ref=e1176]: 0,20 halikelihood 57%
+        - listitem [ref=e1177]:
+          - button [ref=e1178] [cursor=pointer]:
+            - generic [ref=e1180]: GringsingBatang · Jawa Tengah
+            - generic [ref=e1181]: 0,15 halikelihood 71%
+        - listitem [ref=e1182]:
+          - button [ref=e1183] [cursor=pointer]:
+            - generic [ref=e1185]: RejosoPasuruan · Jawa Timur
+            - generic [ref=e1186]: 0,15 halikelihood 68%
+        - listitem [ref=e1187]:
+          - button [ref=e1188] [cursor=pointer]:
+            - generic [ref=e1190]: KalitiduBojonegoro · Jawa Timur
+            - generic [ref=e1191]: 0,15 halikelihood 72%
+        - listitem [ref=e1192]:
+          - button [ref=e1193] [cursor=pointer]:
+            - generic [ref=e1195]: BancarTuban · Jawa Timur
+            - generic [ref=e1196]: 0,15 halikelihood 73%
+        - listitem [ref=e1197]:
+          - button [ref=e1198] [cursor=pointer]:
+            - generic [ref=e1200]: BlutoSumenep · Jawa Timur
+            - generic [ref=e1201]: 0,15 halikelihood 62%
+    - generic [ref=e1202]:
+      - region "Batas bukti" [ref=e1203]:
+        - heading "Batas bukti, baca sebelum menyimpulkan" [level=2] [ref=e1204]
+        - paragraph [ref=e1205]:
+          - strong [ref=e1206]: Deteksi satelit bukan bukti banjir di lapangan.
+          - text: Yang tampil di peta ini adalah piksel yang ditandai produk Copernicus GFM sebagai air pada scene terakhir. Piksel itu terbukti ada di produk GFM; apakah semuanya banjir sungguhan di lapangan adalah pertanyaan terpisah.
+        - list [ref=e1207]:
+          - listitem [ref=e1208]:
+            - strong [ref=e1209]: "Tambak dan rob:"
+            - text: pesisir utara Jawa dipenuhi tambak dan rutin tergenang rob (pasang air laut). Sebagian piksel kandidat, terutama di pantura Jawa Tengah dan Jawa Timur, bisa saja air tambak atau genangan pasang, bukan banjir sungai.
+          - listitem [ref=e1210]:
+            - strong [ref=e1211]: "Banjir singkat bisa terlewat:"
+            - text: banjir drainase perkotaan di Jalan Hayam Wuruk, Wonodri (Semarang Selatan) pada 24 November 2026 dilaporkan setinggi betis sampai lutut, tetapi
+            - strong [ref=e1212]: tidak tertangkap satelit
+            - text: pada scene 29 November. Status "Tidak terdeteksi" tidak berarti tidak pernah banjir.
+          - listitem [ref=e1213]:
+            - strong [ref=e1214]: "Tiga tanggal yang berbeda, jangan dicampur:"
+            - text: tiap kartu berita dan laporan memisahkan
+            - strong [ref=e1215]: tanggal kejadian
+            - text: (kapan banjirnya terjadi, disebut di isi artikel),
+            - strong [ref=e1216]: tanggal diterbitkan
+            - text: (kapan artikelnya terbit), dan
+            - strong [ref=e1217]: tanggal scene satelit
+            - text: "(kapan satelit terakhir mengamati kecamatan itu). Contoh di Tugu, Kota Semarang: banjir Sungai Plumbon terjadi 18 November 2026, laporannya terbit 19 November 2026, sedangkan poligon satelit di kelurahan yang sama berasal dari scene 29 November 2026. Laporan itu mendukung bahwa lokasinya rawan, bukan membuktikan genangan pada tanggal scene. Bila sebuah artikel"
+            - strong [ref=e1218]: tidak menyebut tanggal kejadian
+            - text: ", kartunya ditandai “Kejadian tidak disebut di artikel” dan artikel itu tidak dipakai memvalidasi tanggal scene, tanggalnya tidak dikarang dari tanggal terbit."
+          - listitem [ref=e1219]:
+            - strong [ref=e1220]: "Likelihood adalah keyakinan model, bukan kepastian:"
+            - text: tiap klaster membawa likelihood median GFM. Klaster kecil (di bawah 3 piksel), likelihood median di bawah 50%, atau scene berumur lebih dari 3 hari ditandai
+            - strong [ref=e1221]: Sinyal lemah
+            - text: .
+          - listitem [ref=e1222]:
+            - strong [ref=e1223]: "Laporan tanpa klaster di desanya:"
+            - text: tanggul jebol di Ciwuni (Kesugihan) dan Tritih Lor (Jeruklegi) dilaporkan Espos.id pada 1 Desember 2026, tetapi kedua desa itu
+            - strong [ref=e1224]: tidak memiliki klaster satelit
+            - text: pada scene 28 November, kandidat satelit di kedua kecamatan itu berada di desa lain. Laporan dan satelit saling melengkapi, bukan saling membuktikan.
+          - listitem [ref=e1225]:
+            - strong [ref=e1226]: "Laporan yang tidak tertangkap satelit sama sekali:"
+            - text: banjir 29 November 2026 di Pulosari dan Moga (Pemalang) serta banjir 28 November 2026 di Cimanggis dan Cilodong (Depok) dilaporkan berita, tetapi keempat kecamatan itu berstatus
+            - strong [ref=e1227]: Tidak terdeteksi satelit
+            - text: "dengan cakupan pengamatan 98–100%, genangan singkatnya hanya tercatat dari laporan, bukan dari satelit. Pola yang sama berulang pada laporan 1 Desember 2026: genangan di Andir (Bandung), Cilandak dan Jagakarsa (Jakarta Selatan), serta Blimbing, Klojen, dan Lowokwaru (Malang) juga berstatus Tidak terdeteksi satelit dengan cakupan 100%."
+          - listitem [ref=e1228]:
+            - strong [ref=e1229]: "Status bisa turun tanpa genangan berubah:"
+            - text: pada run 2 Desember 2026 tidak ada scene baru, tetapi 159 kecamatan turun dari Kandidat ke Sinyal lemah hanya karena scene 28 November 2026 berumur 4 hari, melewati ambang kesegaran 3 hari. Luas dan jumlah klasternya tidak berubah sama sekali; yang berubah adalah kekuatan buktinya.
+      - region "Metode dan sumber" [ref=e1230]:
+        - heading "Metode & sumber" [level=2] [ref=e1231]
+        - paragraph [ref=e1232]:
+          - text: Piksel dinilai dari
+          - strong [ref=e1233]: scene terakhir yang mengamatinya
+          - text: dalam jendela 14 hari (19 November – 2 Desember 2026), memakai layer
+          - strong [ref=e1234]: ensemble_flood_extent
+          - text: dan
+          - strong [ref=e1235]: ensemble_likelihood
+          - text: dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada.
+        - heading "Angka kunci run ini" [level=3] [ref=e1236]
+        - list [ref=e1237]:
+          - listitem [ref=e1238]:
+            - strong [ref=e1239]: 51 scene
+            - text: GFM, terbaru
+            - strong [ref=e1240]: 30 November 2026 pukul 17.49 WIB
+            - text: (10.49 UTC). Run 2 Desember tidak membawa scene baru; scene 18 November keluar dari jendela 14 hari.
+          - listitem [ref=e1241]:
+            - strong [ref=e1242]: 11.067 klaster
+            - text: ": 2.478 Kandidat genangan dan 8.589 Sinyal lemah."
+          - listitem [ref=e1243]:
+            - text: Total kandidat genangan
+            - strong [ref=e1244]: 31.090,75 ha
+            - text: di
+            - strong [ref=e1245]: 504 kecamatan
+            - text: (200 kandidat + 304 sinyal lemah).
+          - listitem [ref=e1246]:
+            - text: "Terluas:"
+            - strong [ref=e1247]: Kedungreja, Cilacap 2.840,09 ha
+            - text: (likelihood median 82%, scene 28 November 2026), kini berstatus Sinyal lemah karena scenenya berumur 4 hari.
+          - listitem [ref=e1248]:
+            - text: "Cakupan:"
+            - strong [ref=e1249]: 2.153 kecamatan
+            - text: di seluruh 6 provinsi Pulau Jawa, Banten, DKI Jakarta (46 kecamatan), Jawa Barat, Jawa Tengah, DI Yogyakarta (78 kecamatan), dan Jawa Timur. DKI Jakarta dan DI Yogyakarta diproses dalam run pelengkap terpisah pada jendela yang sama.
+        - heading "Sumber" [level=3] [ref=e1250]
+        - list [ref=e1251]:
+          - listitem [ref=e1252]: Copernicus Emergency Management Service, Global Flood Monitoring (GFM), via STAC EODC.
+          - listitem [ref=e1253]: "Batas kecamatan dan desa/kelurahan: COD-AB Indonesia (HDX), 2.153 kecamatan dan 25.377 desa/kelurahan; batas desa/kelurahan tampil untuk setiap kecamatan yang difokuskan, digambar sebagai partisi yang menempel pas pada batas kecamatannya dan dimuat per kabupaten saat pertama dibutuhkan."
+          - listitem [ref=e1254]:
+            - text: Berita validasi dikumpulkan lewat pencarian SearXNG; hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Pencarian ini
+            - strong [ref=e1255]: berjalan terus
+            - text: ": dijalankan ulang pada setiap run pembaruan,"
+            - strong [ref=e1256]: tiap ±6 jam
+            - text: ", terakhir 2 Desember 2026, dan mengambil artikel terbaru yang lolos verifikasi. Hanya artikel kejadian"
+            - strong [ref=e1257]: baru
+            - text: yang ditambahkan; liputan ulang media atas kejadian lama
+            - strong [ref=e1258]: tidak
+            - text: dimasukkan lagi sebagai kartu baru.
+            - strong [ref=e1259]: "Anti-duplikat:"
+            - text: URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas
+            - strong [ref=e1260]: kejadian yang sama
+            - text: digabung menjadi
+            - strong [ref=e1261]: satu kartu kejadian
+            - text: dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama.
+            - strong [ref=e1262]: "Tanggal:"
+            - text: banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan
+            - strong [ref=e1263]: tanggal kejadian
+            - text: (dibaca dari isi artikel),
+            - strong [ref=e1264]: tanggal diterbitkan
+            - text: ", dan"
+            - strong [ref=e1265]: tanggal scene satelit
+            - text: kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai
+            - strong [ref=e1266]: “Kejadian tidak disebut di artikel”
+            - text: dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan
+            - strong [ref=e1267]: tidak punya berita kejadian spesifik
+            - text: ", bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan run ini: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja, genangan terluas, belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid."
+    - generic [ref=e1268]:
+      - strong [ref=e1269]: Pantau Genangan Pulau Jawa
+      - text: ", prototipe penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Peta dimuat per provinsi: tampilan awal hanya menggambar 6 provinsi, dan poligon kecamatan serta genangan satu provinsi hanya diunduh dan digambar setelah provinsi itu diklik. Data satelit adalah snapshot run GFM per 2 Desember 2026 (jendela 19 November – 2 Desember 2026, 51 scene; ID scene tercatat di data run). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi."
