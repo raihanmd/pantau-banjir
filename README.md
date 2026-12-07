@@ -109,5 +109,7 @@ Catatan penting:
   sedikit dari snapshot manual lama yang dibuat dengan perkakas lain.
 - Data hilang kembali ke bawaan image saat container dibuat ulang, kecuali kamu
   memakai folder lokal `./data:/srv/pantau/assets` (bind mount, bukan named volume).
+- Kalau folder mount itu kosong, entrypoint menyalin aset bawaan image ke sana
+  sebelum bot mulai, jadi situs tidak pernah menyajikan folder kosong.
 - Berita dan laporan masih berasal dari pengumpulan manual; bot saat ini hanya
   memperbarui lapisan satelit.

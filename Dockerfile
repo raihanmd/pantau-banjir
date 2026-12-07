@@ -25,9 +25,11 @@ COPY --from=botdeps /usr/local/lib/python3.12/site-packages /usr/local/lib/pytho
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html /srv/pantau/index.html
 COPY assets /srv/pantau/assets
+# Salinan bawaan untuk menambal DATA_DIR jika diarahkan ke folder kosong.
+COPY assets /app/seed/assets
 COPY bot /app/bot
 
-RUN chmod +x /app/bot/entrypoint.sh && chmod -R a+rX /srv/pantau
+RUN chmod +x /app/bot/entrypoint.sh && chmod -R a+rX /srv/pantau /app/seed
 
 EXPOSE 80
 

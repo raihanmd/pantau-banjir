@@ -388,7 +388,11 @@ def main_cycle():
     not_before = datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)
     now = datetime.now(timezone.utc)
 
-    prov_doc = read_json(DATA_DIR / "provinsi.json")
+    prov_path = DATA_DIR / "provinsi.json"
+    if not prov_path.exists():
+        log(f"{prov_path} tidak ada: DATA_DIR kosong atau salah mount, siklus dilewati")
+        return
+    prov_doc = read_json(prov_path)
     targets = [
         f for f in prov_doc["features"]
         if not PROVINCES or f["properties"]["provinsi"] in PROVINCES
