@@ -334,7 +334,7 @@
   <div class="map-wrap" id="mapwrap">
     <header class="map-head">
       <h1>Pantau Genangan Pulau Jawa</h1>
-      <p>Snapshot GFM 2 Des 2026</p>
+      <p id="metaHead">Snapshot GFM</p>
     </header>
     <svg id="map" viewBox="0 0 1000 336" preserveAspectRatio="xMidYMid meet" role="group" tabindex="0" aria-describedby="mapDesc" aria-label="Peta interaktif enam provinsi di Pulau Jawa. Tekan Tab untuk mencapai poligon provinsi lalu Enter untuk membukanya. Saat peta terfokus, tombol panah menggeser tampilan dan tombol plus atau minus mengubah zoom. Seluruh isi peta tersedia setara sebagai teks: ringkasan dan daftar provinsi di panel kanan, serta daftar kecamatan di bawah peta."></svg>
     <p class="sr-only" id="mapDesc">Alternatif teks peta: Pulau Jawa terdiri dari 6 provinsi dan 2.153 kecamatan. Total kandidat genangan satelit pada pengamatan terakhir adalah 31.090,75 hektare dalam 11.067 klaster: 200 kecamatan berstatus Kandidat genangan satelit, 304 kecamatan hanya Sinyal lemah, 1.644 tidak terdeteksi, dan 5 belum teramati. Genangan terluas berada di Jawa Tengah, 22.281,71 hektare. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya sebagai daftar teks; pilih kecamatan untuk membuka daftar klaster dan daftar desa atau kelurahannya sebagai teks. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna.</p>
@@ -361,7 +361,7 @@
     </button>
     <div class="controls" id="controlsPanel">
       <h1>Pantau Genangan Pulau Jawa</h1>
-      <p class="sub"><b>Klik satu provinsi</b> untuk memuat kecamatan dan genangannya. Kandidat piksel air Sentinel-1 dari Copernicus GFM, snapshot 2 Desember 2026, bukan banjir terverifikasi lapangan dan bukan realtime.</p>
+      <p class="sub" id="metaSub"><b>Klik satu provinsi</b> untuk memuat kecamatan dan genangannya. Kandidat piksel air Sentinel-1 dari Copernicus GFM, bukan banjir terverifikasi lapangan dan bukan realtime.</p>
       <div class="field">
         <label id="layerLabel">Tampilkan di peta</label>
         <div class="layer-switch" role="group" aria-labelledby="layerLabel">
@@ -409,10 +409,8 @@
 
     <div class="legend" role="group" aria-label="Legenda peta">
       <div class="lg-title" id="lgTitle">Pulau Jawa, pilih provinsi</div>
-      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.62);border-color:rgba(18,85,109,.7)"></span>Genangan terluas, Jawa Tengah <b>22.281,71 ha</b></div>
-      <div class="item" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.4);border-color:rgba(18,85,109,.55)"></span>Genangan menengah, Jawa Barat <b>4.145,39 ha</b></div>
-      <div class="item mob-hide" data-lg="prov"><span class="sw" style="background:rgba(31,127,168,.2);border-color:rgba(18,85,109,.35)"></span>Genangan terkecil, DKI Jakarta <b>0,35 ha</b></div>
-      <div class="item hidden" data-lg="sat"><span class="sw" style="background:rgba(31,127,168,.45);border-color:rgba(18,85,109,.6)"></span>Poligon genangan GFM, bentuk piksel <b>31.090,75 ha</b></div>
+      <div id="lgProv"></div>
+      <div class="item hidden" data-lg="sat"><span class="sw" style="background:rgba(31,127,168,.45);border-color:rgba(18,85,109,.6)"></span>Poligon genangan GFM, bentuk piksel <b id="lgLuas">-</b></div>
       <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(138,111,63,.3);border-color:rgba(107,83,34,.5)"></span>Genangan sinyal lemah (saat fokus) <b>8.589 klaster</b></div>
       <div class="item hidden" data-lg="lap"><svg class="pin-sw" width="13" height="17" viewBox="-8 -17.5 16 18.5" aria-hidden="true"><path d="M0 0 C-4.5 -6 -5.5 -8 -5.5 -11 A5.5 5.5 0 1 1 5.5 -11 C5.5 -8 4.5 -6 0 0 Z" fill="#a14a21" stroke="#fffefb"/><circle cx="0" cy="-11" r="2.2" fill="#fffefb"/></svg>Pin laporan banjir <b>39</b></div>
       <div class="item mob-hide hidden" data-lg="sat"><span class="sw" style="background:rgba(31,127,168,.42)"></span>Kecamatan kandidat genangan <b>200</b></div>
@@ -425,15 +423,15 @@
       <div id="summaryView">
         <div class="side-head">
           <h2>Status pengamatan terakhir</h2>
-          <p>Berdasarkan <b>51 scene</b> Sentinel-1 dalam jendela <b>19 November – 2 Desember 2026</b>. Scene terbaru melintas <b>30 November 2026 pukul 17.49 WIB</b>, run 2 Desember tidak membawa scene baru, dan 159 kecamatan turun dari Kandidat ke Sinyal lemah karena scene 28 November kini berumur 4 hari. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. Ini <b>kandidat genangan satelit</b>, bukan kepastian banjir di lapangan, dan <b>bukan data realtime</b>.</p>
+          <p id="metaSummary">Data dihitung ulang dari scene Copernicus GFM terakhir yang mengamati tiap kecamatan.</p>
         </div>
         <div class="stat-grid">
-          <div class="stat"><div class="v sm">30 Nov 2026</div><div class="l">scene GFM terbaru · pukul 17.49 WIB · Sentinel-1</div></div>
-          <div class="stat"><div class="v">51 scene</div><div class="l">dalam jendela pengamatan 19 Nov – 2 Des 2026 (14 hari)</div></div>
-          <div class="stat"><div class="v">31.090,75 ha</div><div class="l">total piksel kandidat genangan pada pengamatan terakhir · 11.067 klaster</div></div>
-          <div class="stat"><div class="v">2.153</div><div class="l">kecamatan dipantau · Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur</div></div>
-          <div class="stat"><div class="v" style="color:var(--kand-tx)"><span class="dot" style="background:var(--kand)"></span>200</div><div class="l">kecamatan dengan kandidat genangan satelit</div></div>
-          <div class="stat"><div class="v" style="color:var(--lemah-tx)"><span class="dot" style="background:var(--lemah)"></span>304</div><div class="l">kecamatan hanya sinyal lemah · 1.644 tidak terdeteksi · 5 belum teramati</div></div>
+          <div class="stat"><div class="v sm" id="stDate">-</div><div class="l" id="stDateNote">scene GFM terbaru</div></div>
+          <div class="stat"><div class="v" id="stScene">-</div><div class="l" id="stSceneNote">scene dalam jendela pengamatan</div></div>
+          <div class="stat"><div class="v" id="stLuas">-</div><div class="l" id="stLuasNote">total piksel kandidat genangan</div></div>
+          <div class="stat"><div class="v" id="stKec">-</div><div class="l" id="stKecNote">kecamatan dipantau</div></div>
+          <div class="stat"><div class="v" style="color:var(--kand-tx)"><span class="dot" style="background:var(--kand)"></span><span id="stKand">-</span></div><div class="l">kecamatan dengan kandidat genangan satelit</div></div>
+          <div class="stat"><div class="v" style="color:var(--lemah-tx)"><span class="dot" style="background:var(--lemah)"></span><span id="stLemah">-</span></div><div class="l" id="stLemahNote">kecamatan hanya sinyal lemah</div></div>
         </div>
 
         <h3 class="section-title">Pilih provinsi, klik untuk membuka poligonnya</h3>
@@ -451,9 +449,7 @@
         <div class="note" style="margin-top:14px">
           <b>Cara membaca status.</b> <b>Kandidat genangan satelit</b> berarti GFM menemukan piksel air pada scene terakhir yang mengamati kecamatan itu, dengan likelihood dan ukuran klaster yang cukup. <b>Sinyal lemah</b> berarti pikselnya ada tetapi kecil, likelihood-nya rendah, atau scenenya sudah berumur lebih dari 3 hari. <b>Tidak terdeteksi</b> berarti tidak ada genangan yang tertangkap pada pengamatan terakhirnya, <b>bukan</b> jaminan bebas banjir, terutama untuk genangan drainase perkotaan yang singkat. Di peta, genangan digambar sebagai <b>poligon mengikuti bentuk pikselnya</b>, bukan blok warna satu kecamatan dan bukan titik penanda.
         </div>
-        <div class="loc-note">
-          <b>Cakupan run ini:</b> 2.153 kecamatan di seluruh 6 provinsi Pulau Jawa. Pada run 2 Desember 2026, Banten dan Jawa Barat tidak lagi memiliki kecamatan berstatus Kandidat, seluruh kecamatan tergenangnya (66 di Banten, 107 di Jawa Barat) turun ke Sinyal lemah karena scene pengamatnya berumur lebih dari 3 hari, bukan karena genangannya hilang. Kandidat terluas di DI Yogyakarta tetap Galur, Kulon Progo seluas 6,58 ha, sedangkan dua kecamatan di Kepulauan Seribu (DKI Jakarta) hanya berstatus sinyal lemah dari scene 21 November 2026 yang sudah berumur 11 hari, perlakukan sebagai petunjuk awal, bukan temuan.
-        </div>
+        <div class="loc-note" id="metaCakupan"></div>
       </div>
 
       <div id="detailView" class="hidden" aria-live="polite"></div>
@@ -479,32 +475,26 @@
         <li><strong>Likelihood adalah keyakinan model, bukan kepastian:</strong> tiap klaster membawa likelihood median GFM. Klaster kecil (di bawah 3 piksel), likelihood median di bawah 50%, atau scene berumur lebih dari 3 hari ditandai <strong>Sinyal lemah</strong>.</li>
         <li><strong>Laporan tanpa klaster di desanya:</strong> tanggul jebol di Ciwuni (Kesugihan) dan Tritih Lor (Jeruklegi) dilaporkan Espos.id pada 1 Desember 2026, tetapi kedua desa itu <strong>tidak memiliki klaster satelit</strong> pada scene 28 November, kandidat satelit di kedua kecamatan itu berada di desa lain. Laporan dan satelit saling melengkapi, bukan saling membuktikan.</li>
         <li><strong>Laporan yang tidak tertangkap satelit sama sekali:</strong> banjir 29 November 2026 di Pulosari dan Moga (Pemalang) serta banjir 28 November 2026 di Cimanggis dan Cilodong (Depok) dilaporkan berita, tetapi keempat kecamatan itu berstatus <strong>Tidak terdeteksi satelit</strong> dengan cakupan pengamatan 98–100%, genangan singkatnya hanya tercatat dari laporan, bukan dari satelit. Pola yang sama berulang pada laporan 1 Desember 2026: genangan di Andir (Bandung), Cilandak dan Jagakarsa (Jakarta Selatan), serta Blimbing, Klojen, dan Lowokwaru (Malang) juga berstatus Tidak terdeteksi satelit dengan cakupan 100%.</li>
-        <li><strong>Status bisa turun tanpa genangan berubah:</strong> pada run 2 Desember 2026 tidak ada scene baru, tetapi 159 kecamatan turun dari Kandidat ke Sinyal lemah hanya karena scene 28 November 2026 berumur 4 hari, melewati ambang kesegaran 3 hari. Luas dan jumlah klasternya tidak berubah sama sekali; yang berubah adalah kekuatan buktinya.</li>
+        <li><strong>Status bisa turun tanpa genangan berubah:</strong> kalau scene pengamat berumur lebih dari 3 hari, kecamatan turun dari Kandidat ke Sinyal lemah walau luas dan jumlah klasternya sama. Yang berubah adalah kekuatan buktinya, bukan genangannya.</li>
       </ul>
     </section>
 
     <section class="card2 panel" aria-label="Metode dan sumber">
       <h2>Metode &amp; sumber</h2>
-      <p>Piksel dinilai dari <strong>scene terakhir yang mengamatinya</strong> dalam jendela 14 hari (19 November – 2 Desember 2026), memakai layer <strong>ensemble_flood_extent</strong> dan <strong>ensemble_likelihood</strong> dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada.</p>
+      <p id="metaMetode">Piksel dinilai dari <strong>scene terakhir yang mengamati tiap kecamatan</strong>, memakai layer <strong>ensemble_flood_extent</strong> dan <strong>ensemble_likelihood</strong> dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada.</p>
       <h3>Angka kunci run ini</h3>
-      <ul>
-        <li><strong>51 scene</strong> GFM, terbaru <strong>30 November 2026 pukul 17.49 WIB</strong> (10.49 UTC). Run 2 Desember tidak membawa scene baru; scene 18 November keluar dari jendela 14 hari.</li>
-        <li><strong>11.067 klaster</strong>: 2.478 Kandidat genangan dan 8.589 Sinyal lemah.</li>
-        <li>Total kandidat genangan <strong>31.090,75 ha</strong> di <strong>504 kecamatan</strong> (200 kandidat + 304 sinyal lemah).</li>
-        <li>Terluas: <strong>Kedungreja, Cilacap 2.840,09 ha</strong> (likelihood median 82%, scene 28 November 2026), kini berstatus Sinyal lemah karena scenenya berumur 4 hari.</li>
-        <li>Cakupan: <strong>2.153 kecamatan</strong> di seluruh 6 provinsi Pulau Jawa, Banten, DKI Jakarta (46 kecamatan), Jawa Barat, Jawa Tengah, DI Yogyakarta (78 kecamatan), dan Jawa Timur. DKI Jakarta dan DI Yogyakarta diproses dalam run pelengkap terpisah pada jendela yang sama.</li>
-      </ul>
+      <ul id="metaAngka"></ul>
       <h3>Sumber</h3>
       <ul>
         <li>Copernicus Emergency Management Service, Global Flood Monitoring (GFM), via STAC EODC.</li>
         <li>Batas kecamatan dan desa/kelurahan: COD-AB Indonesia (HDX), 2.153 kecamatan dan 25.377 desa/kelurahan; batas desa/kelurahan tampil untuk setiap kecamatan yang difokuskan, digambar sebagai partisi yang menempel pas pada batas kecamatannya dan dimuat per kabupaten saat pertama dibutuhkan.</li>
-        <li>Berita validasi dikumpulkan lewat pencarian SearXNG; hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Pencarian ini <strong>berjalan terus</strong>: dijalankan ulang pada setiap run pembaruan, <strong>tiap ±6 jam</strong>, terakhir 2 Desember 2026, dan mengambil artikel terbaru yang lolos verifikasi. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan run ini: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja, genangan terluas, belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid.</li>
+        <li>Berita validasi dikumpulkan lewat pencarian SearXNG; hanya kecamatan yang disebut artikel yang ditampilkan, dan peringatan dibedakan dari laporan kejadian. Kumpulan berita dan laporan pada halaman ini berasal dari pengumpulan manual terakhir, belum diperbarui oleh bot satelit di container. Hanya artikel kejadian <strong>baru</strong> yang ditambahkan; liputan ulang media atas kejadian lama <strong>tidak</strong> dimasukkan lagi sebagai kartu baru. <strong>Anti-duplikat:</strong> URL yang sama tidak pernah tampil dua kali dalam satu tampilan, daftar gabungan laporan digabung per artikel, artikel yang sudah menjadi titik laporan tampil sekali sebagai kartu Laporan lapangan (salinan beritanya dilipat ke kartu itu), dan liputan media yang berbeda atas <strong>kejadian yang sama</strong> digabung menjadi <strong>satu kartu kejadian</strong> dengan media lainnya sebagai tautan “Sumber lain”. Artikel multi-kecamatan (mis. liputan enam kecamatan Cilacap) memang muncul di detail tiap kecamatan yang disebutnya, dan kartunya menyatakan itu artikel yang sama. <strong>Tanggal:</strong> banjir yang diberitakan adalah kejadian yang sudah berlalu, bukan kondisi saat ini, jadi tiap kartu memisahkan <strong>tanggal kejadian</strong> (dibaca dari isi artikel), <strong>tanggal diterbitkan</strong>, dan <strong>tanggal scene satelit</strong> kecamatan itu. Bila artikel tidak menyebut tanggal kejadian, kartu ditandai <strong>“Kejadian tidak disebut di artikel”</strong> dan tidak dipakai memvalidasi tanggal scene; bila tanggal terbit tidak tercantum, kartu ditandai apa adanya, tidak ada tanggal karangan. Bila sebuah kecamatan <strong>tidak punya berita kejadian spesifik</strong>, bagian beritanya menampilkan teks kosong itu apa adanya dan tidak diisi berita dari kecamatan lain. Cakupan pengumpulan berita: 35 kecamatan berberita (Tugu, Semarang Selatan, Sayung, Kroya, Bantarsari, Gandrungmangu, Kesugihan, Jeruklegi, Kampung Laut, Padaherang, Pulosari, Moga, Cimanggis, Cilodong, Banyumas, Kebasen, Sumpiuh, Kemranjen, Andir, Cilandak, Jagakarsa, Blimbing, Klojen, Lowokwaru, Cangkringan, Ngemplak, Pakem, Depok, Kalasan, Mantrijeron, Ngampilan, Umbulharjo, Kotagede, Gondokusuman, Jetis) dan 39 titik laporan terpetakan di 22 kecamatan. Kedungreja, genangan terluas, belum punya artikel kejadian yang valid, jadi temuannya belum terverifikasi berita; Kawunganten, Patimuan, Nusawungu, dan Puring juga tetap tanpa berita kejadian valid.</li>
       </ul>
     </section>
   </div>
 
   <footer>
-    <strong>Pantau Genangan Pulau Jawa</strong>, prototipe penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Peta dimuat per provinsi: tampilan awal hanya menggambar 6 provinsi, dan poligon kecamatan serta genangan satu provinsi hanya diunduh dan digambar setelah provinsi itu diklik. Data satelit adalah snapshot run GFM per 2 Desember 2026 (jendela 19 November – 2 Desember 2026, 51 scene; ID scene tercatat di data run). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi.
+    <strong>Pantau Genangan Pulau Jawa</strong>, <span id="metaFooter">penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime.</span>
   </footer>
 </main>
 
@@ -1155,7 +1145,7 @@ function teardownProvince(){
 }
 function updateCountChip(){
   if(!activeProv){
-    countChip.innerHTML="<b>6</b> provinsi · <b>2.153</b> kecamatan · <b>31.090,75 ha</b>, klik provinsi untuk membuka poligonnya";
+    countChip.innerHTML="<b>"+(PROV?PROV.features.length:6)+"</b> provinsi · <b>"+fmtInt(IDX.length)+"</b> kecamatan · <b>"+fmtHa(totalLuas())+" ha</b>, klik provinsi untuk membuka poligonnya";
     return;
   }
   var p=provFeatByName[activeProv].properties;
@@ -1667,7 +1657,7 @@ function newsDatesHTML(ev,pubIso,sceneIso){
 }
 function newsHTML(kecKey,sceneIso){
   var res=newsGroupsFor(kecKey);
-  if(!res.total) return "<div class='news-none'>Tidak ada berita kejadian spesifik untuk kecamatan ini pada pencarian terakhir (2 Desember 2026). Bagian ini memang dikosongkan, tidak diisi berita dari kecamatan lain atau berita umum, karena hanya artikel yang menyebut kecamatan ini yang ditampilkan. Bila nanti ada artikel kejadian baru yang terverifikasi untuk kecamatan ini, artikel itu muncul di sini pada run pembaruan berikutnya.</div>";
+  if(!res.total) return "<div class='news-none'>Tidak ada berita kejadian spesifik untuk kecamatan ini pada pencarian terakhir. Bagian ini memang dikosongkan, tidak diisi berita dari kecamatan lain atau berita umum, karena hanya artikel yang menyebut kecamatan ini yang ditampilkan. Bila nanti ada artikel kejadian baru yang terverifikasi untuk kecamatan ini, artikel itu muncul di sini pada run pembaruan berikutnya.</div>";
   var html="";
   if(res.groups.length){
     html+="<p class='titik-note' style='margin:0 2px 10px'>"+res.artikel+" artikel ditampilkan sebagai <b style='color:var(--muted)'>"+res.groups.length+" kartu kejadian</b>: liputan media yang berbeda atas kejadian yang sama digabung ke satu kartu, artikel selain sumber utama ada di tautan “Sumber lain” pada kartu itu, bukan kartu terpisah.</p>";
@@ -1767,7 +1757,7 @@ function showKecDetail(f){
     }).join("");
   }
   html+="<h3 class='section-title'>Berita terkait</h3>"+
-    "<p class='titik-note' style='margin:0 2px 10px'>Pencarian berita <b style='color:var(--muted)'>berjalan terus</b>: dicari ulang lewat SearXNG pada setiap run pembaruan, <b style='color:var(--muted)'>tiap ±6 jam</b>, terakhir <b style='color:var(--muted)'>2 Desember 2026</b>, dan hanya artikel kejadian <b style='color:var(--muted)'>baru</b> yang terverifikasi yang ditambahkan; liputan ulang media atas kejadian lama tidak dimasukkan lagi sebagai kartu baru, melainkan digabung ke kartu kejadiannya. Banjir yang diberitakan adalah <b style='color:var(--muted)'>kejadian yang sudah berlalu</b>, bukan kondisi saat ini. Karena itu tiap kartu memisahkan <b style='color:var(--muted)'>tiga tanggal</b>: tanggal <b style='color:var(--muted)'>kejadian</b> (disebut di isi artikel), tanggal <b style='color:var(--muted)'>diterbitkan</b>, dan tanggal <b style='color:var(--muted)'>scene satelit</b> kecamatan ini. Bila artikel tidak menyebut tanggal kejadian, kartunya ditandai <b style='color:var(--muted)'>“Kejadian tidak disebut di artikel”</b> dan tanggal itu tidak dipakai memvalidasi scene.</p>"+
+    "<p class='titik-note' style='margin:0 2px 10px'>Pengumpulan berita dilakukan manual, belum diperbarui oleh bot, dan hanya artikel kejadian <b style='color:var(--muted)'>baru</b> yang terverifikasi yang ditambahkan; liputan ulang media atas kejadian lama tidak dimasukkan lagi sebagai kartu baru, melainkan digabung ke kartu kejadiannya. Banjir yang diberitakan adalah <b style='color:var(--muted)'>kejadian yang sudah berlalu</b>, bukan kondisi saat ini. Karena itu tiap kartu memisahkan <b style='color:var(--muted)'>tiga tanggal</b>: tanggal <b style='color:var(--muted)'>kejadian</b> (disebut di isi artikel), tanggal <b style='color:var(--muted)'>diterbitkan</b>, dan tanggal <b style='color:var(--muted)'>scene satelit</b> kecamatan ini. Bila artikel tidak menyebut tanggal kejadian, kartunya ditandai <b style='color:var(--muted)'>“Kejadian tidak disebut di artikel”</b> dan tanggal itu tidak dipakai memvalidasi scene.</p>"+
     newsHTML(key,p.scene_banjir);
   showDetail(html);
   document.getElementById("dtBack").addEventListener("click",unfocusKec);
@@ -1951,14 +1941,109 @@ function ensureDesaKab(key){
     }
   });
 }
-fetchJSON("assets/provinsi.json").then(function(d){
-  PROV=d;
+/* ---------- Metadata run: tanggal dan angka tidak hardcode ---------- */
+var META=null, IDX_READY=false;
+var BULAN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function setText(id,val){ var el=document.getElementById(id); if(el) el.textContent=val; }
+function setHTML(id,val){ var el=document.getElementById(id); if(el) el.innerHTML=val; }
+function wibDate(iso){ var d=iso?new Date(iso):new Date(); return isNaN(d.getTime())?new Date():new Date(d.getTime()+7*3600*1000); }
+function fmtHari(d){ return d.getUTCDate()+" "+BULAN[d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+function fmtJam(d){ return ("0"+d.getUTCHours()).slice(-2)+"."+("0"+d.getUTCMinutes()).slice(-2); }
+function metaRun(){ var d=wibDate(META&&META.tanggal_run); return {d:d, tgl:fmtHari(d), jam:fmtJam(d)}; }
+function metaWindow(){
+  var run=wibDate(META&&META.tanggal_run), days=(META&&META.jendela_hari)||14;
+  var start=new Date(run.getTime()-days*86400000);
+  return {days:days, start:fmtHari(start), end:fmtHari(run)};
+}
+function metaSceneTotal(){
+  if(META&&META.scene_total) return META.scene_total;
+  if(META&&META.provinsi&&META.provinsi.length) return META.provinsi.reduce(function(a,p){ return a+(p.scene||0); },0);
+  return null;
+}
+function metaLatestISO(){
+  var best=(META&&META.scene_terbaru)||null;
+  if(META&&META.provinsi) META.provinsi.forEach(function(p){ if(p.terbaru&&(!best||p.terbaru>best)) best=p.terbaru; });
+  return best;
+}
+function totalLuas(){ return IDX.reduce(function(a,e){ return a+(e.luas_tergenang_ha||0); },0); }
+function totalKlaster(){ return PROV?PROV.features.reduce(function(a,f){ return a+(f.properties.jumlah_klaster||0); },0):((META&&META.klaster_total)||0); }
+function countStatus(st){ return IDX.filter(function(e){ return e.status_banjir===st; }).length; }
+function topKecamatan(){
+  var pick=null;
+  IDX.forEach(function(e){ if(!pick||e.luas_tergenang_ha>pick.luas_tergenang_ha) pick=e; });
+  return pick;
+}
+function applyMeta(){
+  if(!META) return;
+  var run=metaRun(), win=metaWindow(), scenes=metaSceneTotal();
+  var latestIso=metaLatestISO();
+  var latest=latestIso?(fmtHari(wibDate(latestIso))+" "+fmtJam(wibDate(latestIso))+" WIB"):"-";
+  var kand=countStatus("Kandidat genangan satelit"), lemah=countStatus("Sinyal lemah satelit");
+  var tidak=countStatus("Tidak terdeteksi satelit"), belum=countStatus("Belum teramati");
+  var luas=totalLuas(), klaster=totalKlaster(), top=topKecamatan();
+  var provNames=PROV?PROV.features.map(function(f){ return f.properties.provinsi; }):[];
+
+  setText("metaHead","Snapshot GFM "+run.tgl);
+  setHTML("metaSub","<b>Klik satu provinsi</b> untuk memuat kecamatan dan genangannya. Kandidat piksel air Sentinel-1 dari Copernicus GFM, dihitung bot "+run.tgl+" "+run.jam+" WIB. Bukan banjir terverifikasi lapangan dan bukan realtime.");
+
+  setText("stDate", latestIso?fmtHari(wibDate(latestIso)):"-");
+  setText("stDateNote", latestIso?("scene GFM terbaru · pukul "+fmtJam(wibDate(latestIso))+" WIB · Sentinel-1"):"scene GFM terbaru");
+  setText("stScene", (scenes==null?"-":fmtInt(scenes))+" scene");
+  setText("stSceneNote", "dalam jendela pengamatan "+win.start+" – "+win.end+" ("+win.days+" hari)");
+  setText("stLuas", fmtHa(luas)+" ha");
+  setText("stLuasNote", "total piksel kandidat genangan · "+fmtInt(klaster)+" klaster");
+  setText("stKec", fmtInt(IDX.length));
+  setText("stKecNote", "kecamatan dipantau · "+provNames.join(", "));
+  setText("stKand", fmtInt(kand));
+  setText("stLemah", fmtInt(lemah));
+  setText("stLemahNote", "kecamatan hanya sinyal lemah · "+fmtInt(tidak)+" tidak terdeteksi · "+fmtInt(belum)+" belum teramati");
+
+  setHTML("metaSummary","Berdasarkan <b>"+(scenes==null?"-":fmtInt(scenes))+" scene</b> Sentinel-1 dalam jendela <b>"+win.start+" – "+win.end+"</b>. Scene terbaru <b>"+latest+"</b>. Status tiap kecamatan mengikuti scene terakhir yang mengamati wilayahnya, satelit tidak memotret tiap wilayah setiap hari, jadi status berubah hanya saat lintasan baru diproses GFM. "+((META.engine==="gfm-bot")?("Data dihitung ulang otomatis setiap "+(META.interval_jam||6)+" jam dari STAC Copernicus."):"Data berasal dari snapshot manual terakhir, belum diperbarui oleh bot.")+" Ini <b>kandidat genangan satelit</b>, bukan kepastian banjir di lapangan, dan <b>bukan data realtime</b>.");
+
+  setHTML("lgLuas", fmtHa(luas)+" ha");
+  var lg=document.getElementById("lgProv");
+  if(lg&&PROV){
+    var top3=PROV.features.slice().sort(function(a,b){ return b.properties.luas_kandidat_ha-a.properties.luas_kandidat_ha; }).slice(0,3);
+    var alphas=[".62|.7",".4|.55",".2|.35"];
+    lg.innerHTML=top3.map(function(f,i){
+      var a=alphas[i].split("|");
+      var cls=i===2?"item mob-hide":"item";
+      return "<div class='"+cls+"' data-lg='prov'><span class='sw' style='background:rgba(31,127,168,"+a[0]+");border-color:rgba(18,85,109,"+a[1]+")'></span>Genangan "+(i===0?"terluas":i===1?"menengah":"terkecil")+", "+esc(f.properties.provinsi)+" <b>"+fmtHa(f.properties.luas_kandidat_ha)+" ha</b></div>";
+    }).join("");
+  }
+
+  setHTML("metaCakupan","<b>Cakupan run ini:</b> "+fmtInt(IDX.length)+" kecamatan di seluruh "+provNames.length+" provinsi Pulau Jawa. "+fmtInt(kand)+" kandidat, "+fmtInt(lemah)+" sinyal lemah, "+fmtInt(tidak)+" tidak terdeteksi, "+fmtInt(belum)+" belum teramati."+(top?" Kandidat terluas: <b>"+esc(top.kecamatan)+", "+esc(top.kabupaten)+"</b> seluas "+fmtHa(top.luas_tergenang_ha)+" ha.":"")+" Status dihitung bot pada "+run.tgl+" "+run.jam+" WIB.");
+
+  setHTML("metaMetode","Piksel dinilai dari <strong>scene terakhir yang mengamati tiap kecamatan</strong> dalam jendela <b>"+win.days+" hari</b> ("+win.start+" – "+win.end+"), memakai layer <strong>ensemble_flood_extent</strong> dan <strong>ensemble_likelihood</strong> dari katalog STAC GFM. Piksel banjir yang bersebelahan dikelompokkan menjadi klaster; tiap klaster ditempelkan ke poligon kecamatan dan desa/kelurahan tempat ia berada.");
+
+  var angka=[];
+  angka.push("<li><strong>"+(scenes==null?"-":fmtInt(scenes))+" scene</strong> GFM dalam jendela "+win.start+" – "+win.end+", terbaru <strong>"+latest+"</strong>.</li>");
+  angka.push("<li><strong>"+fmtInt(klaster)+" klaster</strong> genangan pada pengamatan terakhir.</li>");
+  angka.push("<li>Total kandidat genangan <strong>"+fmtHa(luas)+" ha</strong> di <strong>"+fmtInt(kand+lemah)+" kecamatan</strong> ("+fmtInt(kand)+" kandidat + "+fmtInt(lemah)+" sinyal lemah).</li>");
+  if(top) angka.push("<li>Terluas: <strong>"+esc(top.kecamatan)+", "+esc(top.kabupaten)+" "+fmtHa(top.luas_tergenang_ha)+" ha</strong>"+(top.scene_banjir?" (scene "+fmtHari(wibDate(top.scene_banjir))+")":"")+".</li>");
+  angka.push("<li>Cakupan: <strong>"+fmtInt(IDX.length)+" kecamatan</strong> di "+provNames.length+" provinsi Pulau Jawa ("+provNames.join(", ")+").</li>");
+  setHTML("metaAngka", angka.join(""));
+
+  setHTML("metaFooter", "penampil kandidat genangan satelit, bukan pemantau banjir terverifikasi lapangan dan bukan sistem peringatan realtime. Data satelit dihitung bot GFM pada <b>"+run.tgl+" "+run.jam+" WIB</b> (jendela "+win.start+" – "+win.end+", "+(scenes==null?"-":fmtInt(scenes))+" scene). Angka luas adalah luas piksel yang ditandai GFM, bukan luas banjir terverifikasi.");
+
+  setHTML("mapDesc","Alternatif teks peta: Pulau Jawa terdiri dari "+provNames.length+" provinsi dan "+fmtInt(IDX.length)+" kecamatan. Total kandidat genangan satelit pada pengamatan terakhir adalah "+fmtHa(luas)+" hektare: "+fmtInt(kand)+" kecamatan berstatus Kandidat genangan satelit, "+fmtInt(lemah)+" hanya Sinyal lemah, "+fmtInt(tidak)+" tidak terdeteksi, dan "+fmtInt(belum)+" belum teramati. Pilih provinsi dari daftar teks di panel kanan untuk membuka seluruh kecamatannya sebagai daftar teks; pilih kecamatan untuk membuka daftar klaster dan daftar desa atau kelurahannya sebagai teks. Status setiap wilayah selalu ditulis sebagai teks, tidak hanya ditunjukkan dengan warna.");
+
+  if(PROV) applyLayer();
+  updateCountChip();
+}
+
+Promise.all([
+  fetchJSON("assets/meta.json").catch(function(){ return null; }),
+  fetchJSON("assets/provinsi.json")
+]).then(function(boot){
+  META=boot[0]; PROV=boot[1];
   buildProv(); applyLayer(); renderProvList(); updateCountChip();
   return fetchJSON("assets/index-kec.json");
 }).then(function(idx){
-  IDX=idx;
+  IDX=idx; IDX_READY=true;
   IDX.forEach(function(e){ idxByKey[keyKec(e)]=e; });
   renderPrio(); renderKecList();
+  applyMeta();
   hideLoading();
   fetchJSON("assets/laporan.json").then(function(ld){
     LAP=ld;

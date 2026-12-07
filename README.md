@@ -80,3 +80,34 @@ login.
 Kandidat genangan berasal dari produk satelit GFM Copernicus dan berlabel
 bukti bertingkat (kandidat/sinyal lemah), bukan status banjir resmi. Berita
 dan laporan adalah lapisan bukti terpisah dari data satelit.
+
+## Bot data di dalam container
+
+Image menjalankan dua proses: nginx (port 80) dan bot Python (`bot/refresh.py`).
+Bot mengambil scene Copernicus GFM dari STAC EODC, menghitung ulang status tiap
+kecamatan dan klaster genangan memakai batas wilayah yang sudah ada di image,
+lalu menulis JSON baru ke `/srv/pantau/assets`. Tidak ada volume Docker, tidak
+ada fetch dari browser: data tetap di filesystem container dan disajikan nginx
+dari folder yang sama.
+
+Setelan lewat environment (lihat `docker-compose.yml`):
+
+| Variabel | Default | Arti |
+|---|---|---|
+| `REFRESH_ENABLED` | `1` | jalankan bot bersama nginx |
+| `REFRESH_INTERVAL_HOURS` | `6` | jeda antar siklus |
+| `WINDOW_DAYS` | `14` | jendela scene yang dipertimbangkan |
+| `REFRESH_PROVINCES` | semua | batasi provinsi, mis. `DI Yogyakarta` |
+| `REFRESH_MAX_SECONDS` | `0` | batas durasi satu siklus, `0` tanpa batas |
+
+Catatan penting:
+
+- Siklus pertama memakan waktu paling lama (enam provinsi, sekitar 10 sampai 20
+  menit tergantung VPS dan jaringan), karena semua kecamatan dihitung dari COG.
+  Selama itu nginx tetap menyajikan data bawaan image.
+- Angka luas dihitung dari piksel GFM 20 m (0,04 ha per piksel) dan bisa berbeda
+  sedikit dari snapshot manual lama yang dibuat dengan perkakas lain.
+- Data hilang kembali ke bawaan image saat container dibuat ulang, kecuali kamu
+  memakai folder lokal `./data:/srv/pantau/assets` (bind mount, bukan named volume).
+- Berita dan laporan masih berasal dari pengumpulan manual; bot saat ini hanya
+  memperbarui lapisan satelit.

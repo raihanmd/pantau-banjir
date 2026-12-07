@@ -1,0 +1,19 @@
+{
+ "tanggal_run": "2026-12-01T18:32:00Z",
+ "jendela_hari": 14,
+ "engine": "manual-snapshot",
+ "provinsi": [],
+ "total_kecamatan": 2153,
+ "kandidat": 200,
+ "sinyal_lemah": 304,
+ "tidak_terdeteksi": 1644,
+ "belum_teramati": 5,
+ "luas_ha": 31090.75,
+ "scene_total": 51,
+ "scene_terbaru": "2026-11-30T10:49:00Z",
+ "klaster_total": 11067,
+ "news": {
+  "engine": "manual",
+  "terakhir": "2026-12-02"
+ }
+}

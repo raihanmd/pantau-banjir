@@ -4,11 +4,24 @@ services:
     ports:
       - "4928:80"
     restart: unless-stopped
+    environment:
+      # Bot data ikut jalan di dalam container yang sama.
+      REFRESH_ENABLED: "1"
+      REFRESH_INTERVAL_HOURS: "6"
+      WINDOW_DAYS: "14"
+      # Batasi provinsi untuk uji cepat:
+      # REFRESH_PROVINCES: "DI Yogyakarta"
+      # Batasi durasi satu siklus (detik), sisa provinsi lanjut siklus berikutnya:
+      # REFRESH_MAX_SECONDS: "1800"
     healthcheck:
-      # Image hanya berisi nginx + busybox, tidak ada node/python.
-      # Situs dilayani di port 80 di dalam container.
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      # Image hanya berisi nginx + python, tanpa node.
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/ || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 5s
+      start_period: 20s
+    # Data hasil bot hidup di filesystem container (default).
+    # Kalau ingin tahan saat container dibuat ulang, arahkan ke folder lokal,
+    # bukan named volume:
+    # volumes:
+    #   - ./data:/srv/pantau/assets

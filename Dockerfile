@@ -1,20 +1,37 @@
 # syntax=docker/dockerfile:1
-FROM nginx:1.27-alpine
 
-# Konfigurasi server statis (port 80, gzip, cache aset, fallback ke index.html)
+# ---- dependensi bot (rasterio + GDAL wheel) ----
+FROM python:3.12-slim AS botdeps
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 \
+ && rm -rf /var/lib/apt/lists/*
+COPY bot/requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+
+# ---- image akhir: nginx + bot dalam satu container ----
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    DATA_DIR=/srv/pantau/assets \
+    REFRESH_ENABLED=1 \
+    REFRESH_INTERVAL_HOURS=6 \
+    WINDOW_DAYS=14
+
+RUN apt-get update && apt-get install -y --no-install-recommends nginx libexpat1 curl \
+ && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
+
+COPY --from=botdeps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY index.html /srv/pantau/index.html
+COPY assets /srv/pantau/assets
+COPY bot /app/bot
 
-# Aplikasi statis: halaman utama + seluruh aset data peta
-COPY index.html /usr/share/nginx/html/index.html
-COPY assets /usr/share/nginx/html/assets
-
-# Berkas sumber bisa memiliki mode 660 (tidak terbaca user nginx) -> 403 pada aset.
-# Pastikan worker nginx dapat membaca seluruh berkas statis.
-RUN chmod -R a+rX /usr/share/nginx/html
+RUN chmod +x /app/bot/entrypoint.sh && chmod -R a+rX /srv/pantau
 
 EXPOSE 80
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
+  CMD curl -fsS -o /dev/null http://127.0.0.1/ || exit 1
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/app/bot/entrypoint.sh"]
