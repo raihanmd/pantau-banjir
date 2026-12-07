@@ -22,6 +22,7 @@ import os
 import sys
 import time
 import traceback
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -411,6 +412,12 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
 
     # Baris indeks dibangun dari SELURUH kecamatan, termasuk yang dilewati
     # karena batas waktu, supaya tidak ada wilayah yang hilang dari daftar.
+    # Jumlah klaster per kecamatan ikut disimpan supaya asisten bisa menjawab
+    # tanpa membuka gen-*.json yang besar.
+    klaster_per = Counter(
+        (f["properties"].get("kecamatan"), f["properties"].get("kabupaten"))
+        for f in gen_features
+    )
     index_rows = []
     for feat in kec_doc["features"]:
         q = feat["properties"]
@@ -425,6 +432,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             "scene_banjir": q.get("scene_banjir"),
             "umur_scene_hari": q.get("umur_scene_hari"),
             "cakupan_pct": q.get("cakupan_pct"),
+            "klaster": klaster_per.get((q.get("kecamatan"), q.get("kabupaten")), 0),
         })
 
     # Klaster lama dipakai lagi untuk setiap kecamatan yang TIDAK diperbarui

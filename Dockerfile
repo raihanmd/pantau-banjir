@@ -15,7 +15,9 @@ ENV PYTHONUNBUFFERED=1 \
     DATA_DIR=/srv/pantau/assets \
     REFRESH_ENABLED=1 \
     REFRESH_INTERVAL_HOURS=6 \
-    WINDOW_DAYS=14
+    WINDOW_DAYS=14 \
+    AI_ENABLED=1 \
+    AI_LISTEN_PORT=8081
 
 RUN apt-get update && apt-get install -y --no-install-recommends nginx libexpat1 curl \
  && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
@@ -28,6 +30,7 @@ COPY assets /srv/pantau/assets
 # Salinan bawaan untuk menambal DATA_DIR jika diarahkan ke folder kosong.
 COPY assets /app/seed/assets
 COPY bot /app/bot
+COPY ai /app/ai
 
 RUN chmod +x /app/bot/entrypoint.sh && chmod -R a+rX /srv/pantau /app/seed
 

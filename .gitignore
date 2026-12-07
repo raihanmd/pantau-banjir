@@ -4,3 +4,4 @@ __pycache__/
 
 # artefak alat browser
 .playwright-mcp/
+.env

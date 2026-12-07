@@ -150,3 +150,57 @@ Akibatnya UI menampilkan kondisi sebenarnya, bukan klaim tetap:
 - bot tertinggal: "run terakhir sudah 3 hari lalu, jadi data ini lebih lama dari jadwalnya"
 - siklus gagal: "Siklus bot terakhir gagal: <sebab>, lihat log container"
 - berita: selalu ditandai pengumpulan manual selama bot berita belum ada
+
+## Asisten data (proxy AI di container yang sama)
+
+Container menjalankan proses ketiga: `ai/proxy.py`, hanya mendengar di
+`127.0.0.1:8081`. nginx meneruskan `/api/` ke situ, jadi **API key tidak pernah
+sampai ke browser** dan port proxy tidak terbuka ke luar container.
+
+Isi lewat `.env` (contoh di `.env.example`), lalu `docker compose up -d`:
+
+```
+AI_BASE_URL=https://api.openai.com/v1
+AI_API_KEY=...
+AI_MODEL=...
+```
+
+`AI_BASE_URL` harus kompatibel OpenAI (`POST /chat/completions`).
+
+Kalau key belum diisi, asisten tetap jalan dalam **mode lokal**: jawaban disusun
+langsung dari `meta.json` dan `index-kec.json`, tanpa memanggil model. Jadi fitur
+tidak mati total saat kredensial belum siap atau provider sedang gangguan.
+
+### Batas dan pengamanan
+
+| Kontrol | Nilai default | Env |
+|---|---|---|
+| Rate limit per IP | 10 pertanyaan/menit | `AI_RATE_PER_MIN` |
+| Kuota harian per IP | 200 pertanyaan | `AI_DAILY_PER_IP` |
+| Ukuran badan permintaan | 16 KB (nginx 32 KB) | tetap |
+| Panjang pertanyaan | 1.200 karakter | tetap |
+| Token jawaban model | 500 | `AI_MAX_TOKENS` |
+| Timeout ke provider | 30 detik | `AI_TIMEOUT` |
+
+Tambahan:
+
+- Endpoint menolak `Origin` yang berbeda dari `Host` (anti CSRF lintas situs).
+- Key tidak pernah ditulis ke log, tidak masuk respons, tidak ada di HTML/JS.
+- Konteks model dibaca dari `assets/` di server, bukan dari request, jadi tidak
+  ada URL arbitrer yang bisa dipanggil (anti SSRF).
+- Model tidak menghitung status banjir; status dikutip dari data. Prompt sistem
+  melarang mengarang angka, nama kecamatan, atau tanggal.
+- Jawaban dirender sebagai teks (`textContent`), jadi tidak ada HTML dari model
+  yang dieksekusi.
+
+Verifikasi cepat setelah deploy:
+
+```bash
+curl -s localhost:4928/api/health
+curl -s -X POST localhost:4928/api/chat -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"Ringkas status terbaru"}]}'
+grep -ri "$AI_API_KEY" /srv/pantau 2>/dev/null || echo "key tidak ada di folder situs"
+```
+
+Catatan: kuota disimpan di memori proses, jadi ter-reset saat container dibuat
+ulang. Untuk banyak client, tetap pisahkan kuota per client di sisi Anda.

@@ -13,6 +13,17 @@ services:
       # REFRESH_PROVINCES: "DI Yogyakarta"
       # Batasi durasi satu siklus (detik), sisa provinsi lanjut siklus berikutnya:
       # REFRESH_MAX_SECONDS: "1800"
+      # --- Asisten AI (opsional) ---
+      # Isi lewat .env di samping berkas ini. Key hanya hidup di server;
+      # browser memanggil /api/chat dan tidak pernah menerima key.
+      AI_ENABLED: "${AI_ENABLED:-1}"
+      AI_BASE_URL: "${AI_BASE_URL:-}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      AI_MAX_TOKENS: "${AI_MAX_TOKENS:-500}"
+      AI_RATE_PER_MIN: "${AI_RATE_PER_MIN:-10}"
+      AI_DAILY_PER_IP: "${AI_DAILY_PER_IP:-200}"
+      # Kunci API tidak masuk Dockerfile maupun image; hanya env runtime.
     healthcheck:
       # Image hanya berisi nginx + python, tanpa node.
       test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/ || exit 1"]
