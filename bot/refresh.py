@@ -284,8 +284,9 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     touched = 0
     gagal_baca = 0
     diproses = 0
-    dipindai_keys = set()
-    diproses_keys = set()
+    # kecamatan yang barisnya benar-benar ditulis ulang siklus ini; klaster
+    # lama hanya dipertahankan untuk kecamatan yang TIDAK ada di sini
+    ditulis_keys = set()
     parsial = False
     scenes_used = set()
     started = time.time()
@@ -306,9 +307,6 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
         geom = feat["geometry"]
         picked, errors = choose_scene(geom, scenes, cache)
         touched += 1
-        # semua kecamatan yang benar-benar dipindai, termasuk yang hasilnya
-        # "Belum teramati", supaya klaster lamanya tidak ikut dipertahankan.
-        dipindai_keys.add((p.get("kecamatan"), p.get("kabupaten")))
 
         if not picked:
             if errors:
@@ -334,10 +332,13 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             })
             p.pop("basi", None)
             p.pop("catatan", None)
+            # baris ini ditulis ulang jadi 0 ha, jadi klaster lamanya harus
+            # dibuang; jangan sampai poligon lama tertinggal di peta.
+            ditulis_keys.add((p.get("kecamatan"), p.get("kabupaten")))
             counts["Belum teramati"] += 1
         else:
             diproses += 1
-            diproses_keys.add((p.get("kecamatan"), p.get("kabupaten")))
+            ditulis_keys.add((p.get("kecamatan"), p.get("kabupaten")))
             item, ds, win, arr, mask, coverage = picked
             iso = item["properties"]["datetime"]
             age = scene_age_days(iso)
@@ -429,13 +430,13 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     # Klaster lama dipakai lagi untuk setiap kecamatan yang TIDAK diperbarui
     # siklus ini: yang dilewati batas waktu maupun yang gagal dibaca. Tanpa ini
     # tabel tetap menyebut luas lama sementara poligonnya hilang dari peta.
-    if diproses and len(diproses_keys) < len(kec_doc["features"]):
+    if diproses and len(ditulis_keys) < len(kec_doc["features"]):
         gen_path = DATA_DIR / f"gen-{slug}.json"
         if gen_path.exists():
             try:
                 for f in read_json(gen_path).get("features", []):
                     q = f.get("properties") or {}
-                    if (q.get("kecamatan"), q.get("kabupaten")) not in diproses_keys:
+                    if (q.get("kecamatan"), q.get("kabupaten")) not in ditulis_keys:
                         gen_features.append(f)
             except Exception:
                 pass

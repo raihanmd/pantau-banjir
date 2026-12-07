@@ -1257,8 +1257,11 @@ function unfocusKec(){
 /* ---------- Fokus kecamatan ---------- */
 function renderDetailIfOpen(){
   /* berita/laporan dimuat async: kalau detail kecamatan sudah terbuka,
-     render ulang supaya tidak tertahan di pesan "memuat" atau "gagal". */
+     render ulang supaya tidak tertahan di pesan "memuat" atau "gagal".
+     Lewati kalau pengguna sedang membuka detail klaster/desa/laporan,
+     supaya pilihannya tidak tertimpa dan scroll tidak melompat. */
   if(!focusedKey) return;
+  if(selectedGen||selectedLap||selectedDesa) return;
   var f=kecByKey[focusedKey];
   if(!f||detailView.classList.contains("hidden")) return;
   showKecDetail(f);
