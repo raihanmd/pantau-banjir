@@ -271,6 +271,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
     touched = 0
     gagal_baca = 0
     diproses = 0
+    diproses_keys = set()
     parsial = False
     scenes_used = set()
     started = time.time()
@@ -321,6 +322,7 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             counts["Belum teramati"] += 1
         else:
             diproses += 1
+            diproses_keys.add((p.get("kecamatan"), p.get("kabupaten")))
             item, ds, win, arr, mask, coverage = picked
             iso = item["properties"]["datetime"]
             age = scene_age_days(iso)
@@ -374,10 +376,6 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                     or cl["likelihood_median"] < MIN_LIKELIHOOD
                     or age > MAX_COVERAGE_DAYS
                 )
-                if weak:
-                    cluster_lemah += 1
-                else:
-                    cluster_kandidat += 1
                 gen_features.append({
                     "type": "Feature",
                     "geometry": cl["geometry"],
@@ -394,7 +392,6 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
                         "scene": iso,
                     },
                 })
-                cluster_total += 1
 
     # Baris indeks dibangun dari SELURUH kecamatan, termasuk yang dilewati
     # karena batas waktu, supaya tidak ada wilayah yang hilang dari daftar.
@@ -413,6 +410,22 @@ def refresh_province(prov_feature, scenes, cache, deadline=None):
             "umur_scene_hari": q.get("umur_scene_hari"),
             "cakupan_pct": q.get("cakupan_pct"),
         })
+
+    # Pada siklus parsial, klaster milik kecamatan yang dilewati tetap dipakai
+    # supaya jumlah klaster dan poligon di peta tidak saling bertentangan.
+    if parsial:
+        gen_path = DATA_DIR / f"gen-{slug}.json"
+        if gen_path.exists():
+            try:
+                for f in read_json(gen_path).get("features", []):
+                    q = f.get("properties") or {}
+                    if (q.get("kecamatan"), q.get("kabupaten")) not in diproses_keys:
+                        gen_features.append(f)
+            except Exception:
+                pass
+    cluster_kandidat = sum(1 for f in gen_features if f["properties"].get("tingkat_bukti") == "Kandidat genangan")
+    cluster_lemah = sum(1 for f in gen_features if f["properties"].get("tingkat_bukti") == "Sinyal lemah")
+    cluster_total = len(gen_features)
 
     if diproses:
         write_json_atomic(kec_path, kec_doc)
