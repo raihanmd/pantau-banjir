@@ -187,6 +187,10 @@ tidak mati total saat kredensial belum siap atau provider sedang gangguan.
 Tambahan:
 
 - Endpoint menolak `Origin` yang berbeda dari `Host` (anti CSRF lintas situs).
+  Origin yang cocok persis dengan `AI_ALLOWED_ORIGIN` selalu diterima, termasuk
+  saat TLS diterminasi reverse proxy (nginx melihat `http`, browser memakai
+  `https`). Isi `AI_ALLOWED_ORIGIN` dengan origin publik lengkap, mis.
+  `https://pantau.example.com`.
 - Key tidak pernah ditulis ke log, tidak masuk respons, tidak ada di HTML/JS.
 - Redirect upstream ditolak dan proxy environment diabaikan, supaya header
   `Authorization` tidak bisa dibawa ke host lain.

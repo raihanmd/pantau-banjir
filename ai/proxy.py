@@ -789,6 +789,16 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def _origin_ok(self) -> bool:
+        """Tolak permintaan lintas situs.
+
+        Dua jalur diterima:
+        1. Origin cocok persis dengan AI_ALLOWED_ORIGIN (skema + host + port).
+        2. Origin punya host:port yang sama dengan Host request.
+
+        Skema tidak dibandingkan pada jalur kedua: TLS sering diterminasi
+        reverse proxy di depan nginx, sehingga nginx melihat http padahal
+        browser memakai https. Skema bukan batas CSRF; host yang menentukan.
+        """
         sfs = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
         if sfs and sfs not in ("same-origin", "none"):
             return False
@@ -798,21 +808,21 @@ class Handler(BaseHTTPRequestHandler):
         if origin == "null":
             return False
         try:
-            o = urllib.parse.urlparse(origin)
+            o = urllib.parse.urlparse(origin.strip())
         except Exception:
             return False
         if not o.scheme or not o.netloc:
             return False
-        boleh = {self.headers.get("Host", "").lower()}
+        host = (self.headers.get("Host") or "").strip().lower()
+        if host and o.netloc.lower() == host:
+            return True
         if ALLOWED_ORIGIN:
-            boleh.add(urllib.parse.urlparse(ALLOWED_ORIGIN).netloc.lower())
-        if o.netloc.lower() not in boleh:
-            return False
-        # Skema ikut dibandingkan bila nginx memberi tahu skema aslinya.
-        proto = (self.headers.get("X-Forwarded-Proto") or "").strip().lower()
-        if proto and o.scheme != proto:
-            return False
-        return True
+            for item in ALLOWED_ORIGIN.split(","):
+                p = urllib.parse.urlparse(item.strip().rstrip("/"))
+                if p.scheme and p.netloc and p.scheme.lower() == o.scheme.lower() and p.netloc.lower() == o.netloc.lower():
+                    return True
+        log(f"origin ditolak: {origin[:80]} (host={host[:80]})")
+        return False
 
     def do_GET(self):
         if self.path.split("?")[0] == "/api/health":
