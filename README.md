@@ -219,3 +219,23 @@ docker history --no-trunc ghcr.io/raihanmd/pantau-banjir:latest | grep -i "$AI_A
 
 Catatan: kuota disimpan di memori proses, jadi ter-reset saat container dibuat
 ulang. Untuk banyak client, tetap pisahkan kuota per client di sisi Anda.
+
+### Uji mandiri
+
+Setelah container berjalan:
+
+```bash
+python3 ai/selftest.py --url http://localhost:4928
+```
+
+Skrip ini menguji 51 kasus: pertanyaan faktual, peringkat, kode, topik luar,
+ekstraksi prompt, injeksi format, dan giliran "assistant" palsu. Keluar dengan
+kode 1 bila ada yang gagal. Tidak butuh API key.
+
+### Perilaku yang disengaja
+
+- Pertanyaan faktual (wilayah, angka, peringkat, definisi) dijawab deterministik
+  dari data, bukan oleh model. Model hanya dipakai untuk penjelasan bebas.
+- Giliran `assistant` dari klien dibuang; hanya pesan pengguna yang dipercaya.
+- Jawaban model yang memuat kode, markup, bocoran prompt, atau angka di luar
+  data otomatis diganti jawaban dari data.
