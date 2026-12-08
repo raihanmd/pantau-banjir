@@ -20,7 +20,7 @@ laporan. Ini versi full aplikasi (satu berkas `index.html` plus data di
   - `meta.json` : metadata run untuk UI (tanggal, jumlah scene, status parsial,
     sebab kegagalan).
 - `DESIGN.md` : arah visual (tema terang, palet, dial ENERGY/RHYTHM/MOTION).
-- `Dockerfile` : image nginx (Alpine) yang menyajikan situs di port 80.
+- `Dockerfile` : image `python:3.12-slim` berisi nginx, bot data, dan proxy asisten.
 - `nginx.conf` : konfigurasi server statis (gzip, cache aset, fallback).
 - `docker-compose.yml` : jalankan image hasil CI di port 4928 (container port 80).
 - `.github/workflows/docker.yml` : CI/CD GitHub Actions ke GHCR.
@@ -85,7 +85,8 @@ dan laporan adalah lapisan bukti terpisah dari data satelit.
 
 ## Bot data di dalam container
 
-Image menjalankan dua proses: nginx (port 80) dan bot Python (`bot/refresh.py`).
+Image menjalankan tiga proses: nginx (port 80), bot data (`bot/refresh.py`), dan
+proxy asisten (`ai/proxy.py`, hanya `127.0.0.1:8081`) bila fitur chat dipakai.
 Bot mengambil scene Copernicus GFM dari STAC EODC, menghitung ulang status tiap
 kecamatan dan klaster genangan memakai batas wilayah yang sudah ada di image,
 lalu menulis JSON baru ke `/srv/pantau/assets`. Tidak ada volume Docker, tidak
@@ -181,11 +182,19 @@ tidak mati total saat kredensial belum siap atau provider sedang gangguan.
 | Panjang pertanyaan | 1.200 karakter | tetap |
 | Token jawaban model | 500 | `AI_MAX_TOKENS` |
 | Timeout ke provider | 30 detik | `AI_TIMEOUT` |
+| Kuota harian seluruh server | 2.000 pertanyaan | `AI_GLOBAL_DAILY` |
 
 Tambahan:
 
 - Endpoint menolak `Origin` yang berbeda dari `Host` (anti CSRF lintas situs).
 - Key tidak pernah ditulis ke log, tidak masuk respons, tidak ada di HTML/JS.
+- Redirect upstream ditolak dan proxy environment diabaikan, supaya header
+  `Authorization` tidak bisa dibawa ke host lain.
+- `AI_BASE_URL` wajib `https` (kecuali host loopback; `AI_ALLOW_HTTP=1` untuk
+  host tepercaya).
+- Jawaban model yang memuat angka di luar data otomatis diganti jawaban lokal.
+- `AI_ENABLED=0` mematikan pemanggilan model, bukan endpoint: chat tetap
+  menjawab dari data (mode lokal).
 - Konteks model dibaca dari `assets/` di server, bukan dari request, jadi tidak
   ada URL arbitrer yang bisa dipanggil (anti SSRF).
 - Model tidak menghitung status banjir; status dikutip dari data. Prompt sistem
@@ -199,7 +208,9 @@ Verifikasi cepat setelah deploy:
 curl -s localhost:4928/api/health
 curl -s -X POST localhost:4928/api/chat -H 'Content-Type: application/json' \
   -d '{"messages":[{"role":"user","content":"Ringkas status terbaru"}]}'
-grep -ri "$AI_API_KEY" /srv/pantau 2>/dev/null || echo "key tidak ada di folder situs"
+# pastikan key tidak ada di berkas yang disajikan dan tidak di image:
+docker compose exec pantau-banjir sh -c 'grep -rl "$AI_API_KEY" /srv/pantau || echo "key tidak ada di folder situs"'
+docker history --no-trunc ghcr.io/raihanmd/pantau-banjir:latest | grep -i "$AI_API_KEY" || echo "key tidak ada di image"
 ```
 
 Catatan: kuota disimpan di memori proses, jadi ter-reset saat container dibuat

@@ -5,3 +5,8 @@ __pycache__/
 # artefak alat browser
 .playwright-mcp/
 .env
+
+# rahasia lokal
+.env
+.env.local
+.env.*.local

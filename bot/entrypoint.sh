@@ -34,15 +34,26 @@ fi
 
 # Proxy asisten AI. Hanya mendengar di 127.0.0.1; nginx yang meneruskan /api.
 # API key tetap di process ini dan tidak pernah dikirim ke browser.
-if [ "${AI_ENABLED:-1}" = "1" ]; then
+# AI_ENABLED=0 mematikan pemanggilan model, bukan endpoint: jawaban tetap
+# disusun dari data (mode lokal). Proses dijaga supaya mati tidak senyap.
+AI_ON="$(printf '%s' "${AI_ENABLED:-1}" | tr 'A-Z' 'a-z')"
+case "$AI_ON" in 0|false|off|no)
+  echo "[entrypoint] asisten mode lokal (AI_ENABLED=$AI_ENABLED): model tidak dipanggil"
+  ;;
+*)
   if [ -n "${AI_BASE_URL:-}" ] && [ -n "${AI_API_KEY:-}" ] && [ -n "${AI_MODEL:-}" ]; then
     echo "[entrypoint] asisten AI aktif: model ${AI_MODEL}"
   else
-    echo "[entrypoint] asisten AI tanpa model (mode lokal): isi AI_BASE_URL, AI_API_KEY, AI_MODEL untuk mengaktifkan"
+    echo "[entrypoint] asisten tanpa model (mode lokal): isi AI_BASE_URL, AI_API_KEY, AI_MODEL untuk mengaktifkan"
   fi
-  python /app/ai/proxy.py &
-else
-  echo "[entrypoint] proxy asisten dimatikan (AI_ENABLED=0)"
-fi
+  ;;
+esac
+(
+  while true; do
+    python /app/ai/proxy.py || true
+    echo "[entrypoint] proxy asisten berhenti, mencoba lagi 2 detik"
+    sleep 2
+  done
+) &
 
 exec nginx -g "daemon off;"

@@ -8,3 +8,9 @@ README.md
 *.zip
 *.md
 .DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.playwright-mcp/
